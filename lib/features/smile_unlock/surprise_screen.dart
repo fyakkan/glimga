@@ -76,18 +76,20 @@ class _SurpriseScreenState extends ConsumerState<SurpriseScreen> {
   }
 }
 
-class _UnlockedView extends StatelessWidget {
+class _UnlockedView extends ConsumerWidget {
   const _UnlockedView();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
+    // Strength 0 = unlocked with Skip; > 0 = a real smile (or demo).
+    final smiled = ref.watch(surpriseUnlockProvider.select((u) => u.strength > 0));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
           children: [
-            const IconTile(icon: GlimgaIcons.sparkle, size: 56, background: GlimgaColors.glimmer),
+            const IconTile(icon: GlimgaIcons.smile, size: 56, background: GlimgaColors.glimmer),
             const SizedBox(width: GlimgaSpace.lg),
             Expanded(
               child: Column(
@@ -101,6 +103,12 @@ class _UnlockedView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: GlimgaSpace.xl),
+        Text(
+          smiled ? s.unlockedBySmile : s.todaysSecretIntro,
+          key: const Key('secret-intro'),
+          style: GlimgaText.navTitle,
+        ),
+        const SizedBox(height: GlimgaSpace.md),
         const FadeSlideIn(child: SecretOfDayCard()),
       ],
     );

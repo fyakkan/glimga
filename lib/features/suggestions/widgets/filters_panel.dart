@@ -16,13 +16,12 @@ import '../suggestions_controller.dart';
 /// Opens the filter sheet (from Today's filter button and the Me menu).
 /// Every change re-ranks the deck immediately; "Apply" just closes.
 Future<void> showFiltersSheet(BuildContext context) => showGlimgaSheet<void>(
-      context,
-      size: 0.85,
-      builder: (_, controller) => GlimgaSheetBody(controller: controller, child: const FiltersPanel()),
-    );
+  context,
+  size: 0.85,
+  builder: (_, controller) => GlimgaSheetBody(controller: controller, child: const FiltersPanel()),
+);
 
-/// Round filter button for the top right of Today, with a small dot when
-/// any filter is set.
+/// Round filter button for the top right of Today.
 class FiltersButton extends ConsumerWidget {
   const FiltersButton({super.key});
 
@@ -49,21 +48,6 @@ class FiltersButton extends ConsumerWidget {
               ),
               child: const Icon(GlimgaIcons.filters, size: 26, color: GlimgaColors.ink),
             ),
-            if (active)
-              Positioned(
-                top: 6,
-                right: 6,
-                child: Container(
-                  key: const Key('filters-badge'),
-                  width: 14,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: GlimgaColors.glimmer,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: GlimgaColors.ink, width: GlimgaSize.controlBorder),
-                  ),
-                ),
-              ),
           ],
         ),
       ),

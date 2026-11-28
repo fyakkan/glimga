@@ -370,6 +370,9 @@ class AppStrings {
   String get smileMeter => _t('Lächel-Meter', 'Smile meter');
   String get unlockedTitle => _t('Freigeschaltet!', 'Unlocked!');
   String get unlockedBody => _t('Morgen wartet ein neues Geheimnis.', 'A new secret is waiting tomorrow.');
+  String get unlockedBySmile =>
+      _t('Freigeschaltet durch dein schönes Lächeln', 'Unlocked by your beautiful smile');
+  String get todaysSecretIntro => _t('Hier ist das Geheimnis des Tages', "Here's today's secret");
   String get secretTitle => _t('Münchner Geheimnis des Tages', 'Munich secret of the day');
   String get showOnMap => _t('Auf der Karte zeigen', 'Show on map');
   String get secretSource => _t('Quelle', 'Source');

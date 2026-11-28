@@ -65,10 +65,11 @@ abstract final class GlimgaIcons {
   static const IconData privacy = PhosphorIconsRegular.shieldCheck;
 
   // Navigation: regular when unselected, fill when selected.
+  // Surprise = smiley (smile to unlock).
   static const IconData tabToday = PhosphorIconsRegular.sun;
   static const IconData tabTodaySelected = PhosphorIconsFill.sun;
-  static const IconData tabSurprise = PhosphorIconsRegular.gift;
-  static const IconData tabSurpriseSelected = PhosphorIconsFill.gift;
+  static const IconData tabSurprise = PhosphorIconsRegular.smiley;
+  static const IconData tabSurpriseSelected = PhosphorIconsFill.smiley;
   static const IconData tabWalk = PhosphorIconsRegular.footprints;
   static const IconData tabWalkSelected = PhosphorIconsFill.footprints;
   static const IconData tabMe = PhosphorIconsRegular.user;
