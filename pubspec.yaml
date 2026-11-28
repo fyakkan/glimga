@@ -51,7 +51,6 @@ dependencies:
   url_launcher: ^6.3.3
   material_symbols_icons: ^4.2960.0
   clock: ^1.1.2
-  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +62,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  image: ^4.13.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -77,6 +77,8 @@ flutter:
 
   assets:
     - assets/data/
+    # Bundled place photos (tools/place_photos), so cards never need the network.
+    - assets/images/places/
     # Nunito TTFs, picked up by google_fonts so no font is fetched at runtime.
     - assets/google_fonts/
 

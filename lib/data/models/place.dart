@@ -75,36 +75,37 @@ class Place {
   final PlacePhoto photo;
 }
 
-/// A free Wikimedia Commons photo, found by tools/place_photos (never
-/// guessed). Only shown with its attribution; empty when anything is off.
+/// A free Wikimedia Commons photo, bundled by tools/place_photos as
+/// `assets/images/places/{id}.jpg` (never loaded from the network). Only shown
+/// with its attribution; empty when anything is off.
 class PlacePhoto {
-  const PlacePhoto({this.imageUrl = '', this.author = '', this.licence = '', this.sourceUrl = ''});
+  const PlacePhoto({this.imageAsset = '', this.author = '', this.licence = '', this.sourceUrl = ''});
 
   static const none = PlacePhoto();
 
-  /// Accepts only https Wikimedia image hosts and a Commons source page;
-  /// a photo without author or licence is dropped (attribution is required).
+  static final _assetPattern = RegExp(r'^assets/images/places/[a-z0-9-]+\.jpg$');
+
+  /// Accepts only a bundled asset path and a Commons source page; a photo
+  /// without author or licence is dropped (attribution is required).
   static PlacePhoto fromJson(Object? raw) {
     final json = asJsonMap(raw);
     if (json == null) return none;
-    final url = readString(json, 'image_url');
+    final asset = readString(json, 'image_asset');
     final source = readString(json, 'source_url');
     final author = readString(json, 'author');
     final licence = readString(json, 'licence');
-    final uri = Uri.tryParse(url);
     final sourceUri = Uri.tryParse(source);
-    final okImage = uri != null &&
-        uri.scheme == 'https' &&
-        (uri.host == 'upload.wikimedia.org' || uri.host == 'thumb.wikimedia.org');
+    final okAsset = _assetPattern.hasMatch(asset);
     final okSource = sourceUri != null && sourceUri.scheme == 'https' && sourceUri.host == 'commons.wikimedia.org';
-    if (!okImage || !okSource || author.isEmpty || licence.isEmpty) return none;
-    return PlacePhoto(imageUrl: url, author: author, licence: licence, sourceUrl: source);
+    if (!okAsset || !okSource || author.isEmpty || licence.isEmpty) return none;
+    return PlacePhoto(imageAsset: asset, author: author, licence: licence, sourceUrl: source);
   }
 
-  final String imageUrl;
+  /// Bundled asset path, e.g. assets/images/places/monopteros.jpg.
+  final String imageAsset;
   final String author;
   final String licence;
   final String sourceUrl;
 
-  bool get isEmpty => imageUrl.isEmpty;
+  bool get isEmpty => imageAsset.isEmpty;
 }

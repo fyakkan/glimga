@@ -1,9 +1,17 @@
 // Finds ONE free photo per place in assets/data/places.json via the
-// Wikimedia APIs (no key) and writes it into places.json as "photo".
+// Wikimedia APIs (no key), BUNDLES it into the app as
+// assets/images/places/<id>.jpg (max 800 px wide, JPEG ~80) and writes the
+// attribution into places.json as "photo": {image_asset, author, licence,
+// source_url}. The app never loads photos from the network.
 //
 // Run from the repo root (on a dev machine, NOT part of the app):
-//   dart run tools/place_photos/fetch_place_photos.dart            (all places)
-//   dart run tools/place_photos/fetch_place_photos.dart id1 id2    (only these)
+//   dart run tools/place_photos/fetch_place_photos.dart            (pick + bundle, all places)
+//   dart run tools/place_photos/fetch_place_photos.dart id1 id2    (pick + bundle, only these)
+//   dart run tools/place_photos/fetch_place_photos.dart --bundle   (NO new picks: re-download
+//                                                                   the photos already chosen)
+//
+// Wikimedia's User-Agent policy wants contact info. Default: the project's
+// repository URL; override with GLIMGA_CONTACT=<url or e-mail>.
 //
 // Rules:
 // - The photo is the lead image of the place's German Wikipedia article,
@@ -16,14 +24,22 @@
 // - The ~800 px thumbnail URL must answer HTTP 200, otherwise skipped.
 // - Nothing is ever guessed: no result = empty photo fields.
 //
-// Only dart:io / dart:convert, so it runs with the plain Dart SDK.
+// dart:io / dart:convert + package:image (dev dependency) for resizing.
 
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
-const _userAgent = 'GlimgaPlacePhotos/0.1 (hackaTUM 2026 student project; offline data script)';
+import 'package:image/image.dart' as img;
+
+const _defaultContact = 'https://github.com/fyakkan/glimga';
+final _userAgent = 'GlimgaPlacePhotos/0.2 (${Platform.environment['GLIMGA_CONTACT'] ?? _defaultContact}; '
+    'hackaTUM 2026 student project; offline data script) dart:io';
 const _placesPath = 'assets/data/places.json';
+const _assetDir = 'assets/images/places';
+const _maxWidth = 800;
+const _jpegQuality = 80;
 // Wikimedia snaps thumbnails to standard widths (800 is served as 960).
 const _thumbWidths = [800, 960];
 
@@ -181,17 +197,92 @@ bool _freeLicence(String short) {
 class Photo {
   Photo(this.imageUrl, this.author, this.licence, this.sourceUrl);
 
+  /// Wikimedia thumbnail to download (never stored in places.json).
   final String imageUrl;
   final String author;
   final String licence;
   final String sourceUrl;
+}
 
-  Map<String, String> toJson() => {
-        'image_url': imageUrl,
-        'author': author,
-        'licence': licence,
-        'source_url': sourceUrl,
-      };
+const _emptyPhoto = {'image_asset': '', 'author': '', 'licence': '', 'source_url': ''};
+
+Map<String, String> _photoJson(String assetPath, Photo p) => {
+      'image_asset': assetPath,
+      'author': p.author,
+      'licence': p.licence,
+      'source_url': p.sourceUrl,
+    };
+
+Future<Uint8List?> _download(String url) async {
+  for (var attempt = 0; attempt < 4; attempt++) {
+    await Future<void>.delayed(_pause);
+    try {
+      final req = await _client.getUrl(Uri.parse(url));
+      final res = await req.close().timeout(const Duration(seconds: 30));
+      final builder = BytesBuilder(copy: false);
+      await res.forEach(builder.add);
+      if (res.statusCode == 200) return builder.takeBytes();
+      final retryAfter = int.tryParse(res.headers.value('retry-after') ?? '') ?? 15 * (attempt + 1);
+      stderr.writeln('  download HTTP ${res.statusCode}, waiting ${retryAfter}s');
+      await Future<void>.delayed(Duration(seconds: retryAfter));
+    } on Object catch (e) {
+      stderr.writeln('  download failed ($e), retrying');
+      await Future<void>.delayed(Duration(seconds: 5 * (attempt + 1)));
+    }
+  }
+  return null;
+}
+
+/// Downloads [photo], scales it to at most [_maxWidth] px wide, saves it as
+/// JPEG and returns the asset path (null when anything fails).
+Future<String?> bundlePhoto(String placeId, Photo photo) async {
+  final bytes = await _download(photo.imageUrl);
+  if (bytes == null) return null;
+  final decoded = img.decodeImage(bytes);
+  if (decoded == null) {
+    stderr.writeln('  could not decode the image');
+    return null;
+  }
+  // Max 800 px wide; tall photos also max 800 px high (cards crop to a wide
+  // band anyway, so extra height is only bytes).
+  final img.Image scaled;
+  if (decoded.height > decoded.width && decoded.height > _maxWidth) {
+    scaled = img.copyResize(decoded, height: _maxWidth, interpolation: img.Interpolation.average);
+  } else if (decoded.width > _maxWidth) {
+    scaled = img.copyResize(decoded, width: _maxWidth, interpolation: img.Interpolation.average);
+  } else {
+    scaled = decoded;
+  }
+  final path = '$_assetDir/$placeId.jpg';
+  await Directory(_assetDir).create(recursive: true);
+  await File(path).writeAsBytes(img.encodeJpg(scaled, quality: _jpegQuality));
+  stdout.writeln('  saved $path (${scaled.width}x${scaled.height}, ${(File(path).lengthSync() / 1024).round()} KB)');
+  return path;
+}
+
+/// Thumbnail URL (~960 px) of a Commons file page – used by --bundle to
+/// re-download a photo that was already picked, without picking again.
+Future<String?> _thumbOf(String sourceUrl) async {
+  const prefix = 'https://commons.wikimedia.org/wiki/';
+  if (!sourceUrl.startsWith(prefix)) return null;
+  final title = Uri.decodeComponent(sourceUrl.substring(prefix.length));
+  final uri = Uri.https('commons.wikimedia.org', '/w/api.php', {
+    'action': 'query',
+    'prop': 'imageinfo',
+    'iiprop': 'url',
+    'iiurlwidth': '960',
+    'titles': title,
+    'format': 'json',
+    'formatversion': '2',
+  });
+  final pages = _map(_map(await _getJson(uri))['query'])['pages'];
+  if (pages is! List || pages.isEmpty) return null;
+  final infos = _map(pages.first)['imageinfo'];
+  if (infos is! List || infos.isEmpty) return null;
+  final info = _map(infos.first);
+  final thumb = _str(info['thumburl']);
+  final url = thumb.isNotEmpty ? thumb : _str(info['url']);
+  return _isWikimediaImage(url) ? url : null;
 }
 
 Future<Photo?> _commonsPhoto(String fileName, int width) async {
@@ -312,13 +403,13 @@ Future<Photo?> findPhoto(String placeId) async {
 
 /// Writes/replaces one `"photo": {...}` line per place, keeping the rest of
 /// the hand-formatted file untouched.
-String writePhoto(String source, String placeId, Photo? photo) {
+String writePhoto(String source, String placeId, Map<String, String> photo) {
   final start = source.indexOf('"id": "$placeId"');
   if (start < 0) return source;
   final next = source.indexOf('"id": "', start + 1);
   final end = next < 0 ? source.length : next;
   var block = source.substring(start, end);
-  final value = jsonEncode(photo?.toJson() ?? const {'image_url': '', 'author': '', 'licence': '', 'source_url': ''});
+  final value = jsonEncode(photo);
   final photoLine = RegExp(r',\n      "photo": \{[^\n]*\}');
   block = block.replaceAll(photoLine, '');
   final urlLine = RegExp(r'("muenchen_de_url": "[^"\n]*")');
@@ -332,6 +423,9 @@ String writePhoto(String source, String placeId, Photo? photo) {
 }
 
 Future<void> main(List<String> args) async {
+  final bundleOnly = args.contains('--bundle');
+  final ids = args.where((a) => !a.startsWith('--')).toList();
+  stdout.writeln('User-Agent: $_userAgent');
   final file = File(_placesPath);
   var source = await file.readAsString();
   final decoded = _map(jsonDecode(source));
@@ -339,23 +433,42 @@ Future<void> main(List<String> args) async {
   if (items is! List) throw StateError('places.json has no items');
 
   var found = 0;
+  var total = 0;
   final missing = <String>[];
   for (final item in items) {
-    final id = _str(_map(item)['id']);
-    if (id.isEmpty || (args.isNotEmpty && !args.contains(id))) continue;
+    final map = _map(item);
+    final id = _str(map['id']);
+    if (id.isEmpty || (ids.isNotEmpty && !ids.contains(id))) continue;
+    total++;
     stdout.writeln(id);
-    final photo = await findPhoto(id);
-    if (photo != null) {
+    Photo? photo;
+    if (bundleOnly) {
+      // Same file as before: keep author/licence/source, only re-download.
+      final old = _map(map['photo']);
+      final sourceUrl = _str(old['source_url']);
+      if (sourceUrl.isEmpty) {
+        stdout.writeln('  no photo picked, skipped');
+        missing.add(id);
+        continue;
+      }
+      final thumb = await _thumbOf(sourceUrl);
+      if (thumb != null) photo = Photo(thumb, _str(old['author']), _str(old['licence']), sourceUrl);
+    } else {
+      photo = await findPhoto(id);
+    }
+    final asset = photo == null ? null : await bundlePhoto(id, photo);
+    if (photo != null && asset != null) {
       found++;
       stdout.writeln('  OK ${photo.licence} – ${photo.author}');
+      source = writePhoto(source, id, _photoJson(asset, photo));
     } else {
       missing.add(id);
+      // In --bundle mode a failed download keeps the old entry untouched.
+      if (!bundleOnly) source = writePhoto(source, id, _emptyPhoto);
     }
-    source = writePhoto(source, id, photo);
   }
   jsonDecode(source); // still valid JSON?
   await file.writeAsString(source);
   _client.close();
-  final total = args.isEmpty ? items.length : args.length;
-  stdout.writeln('\n$found/$total places have a photo. Without: ${missing.join(', ')}');
+  stdout.writeln('\n$found/$total places have a bundled photo. Without: ${missing.join(', ')}');
 }

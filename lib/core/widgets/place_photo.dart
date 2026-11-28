@@ -1,23 +1,21 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/place.dart';
 import '../../theme/glimga_theme.dart';
-import 'skeleton.dart';
 
-/// Wikimedia asks clients to identify themselves (requests without a
-/// User-Agent get HTTP 403).
-const _photoHeaders = {'User-Agent': 'Glimga/1.0 (hackaTUM 2026 Munich app; de.glimga.glimga)'};
-
-/// Builds the image for a photo URL. Network + disk cache in the app;
-/// overridden in tests (no platform plugins there).
-final photoImageProvider = Provider<ImageProvider Function(String url)>(
-  (ref) => (url) => CachedNetworkImageProvider(url, headers: _photoHeaders),
+/// Builds the image for a bundled photo asset (photos ship inside the app,
+/// so they also work offline). Overridable in tests.
+final photoImageProvider = Provider<ImageProvider Function(String asset)>(
+  (ref) => (asset) => AssetImage(asset),
 );
 
-/// A place photo with a shimmer while loading and a drawn fallback (theme
-/// colour + icon) for an empty URL or a load error – never a broken image.
+/// How long a photo takes to fade in once decoded.
+const photoFadeDuration = Duration(milliseconds: 200);
+
+/// A bundled place photo with a short fade-in and a drawn fallback (theme
+/// colour + icon) for no photo or a missing/broken asset – never a broken
+/// image.
 class PlacePhotoView extends ConsumerWidget {
   const PlacePhotoView({
     super.key,
@@ -43,7 +41,7 @@ class PlacePhotoView extends ConsumerWidget {
     } else {
       child = Image(
         key: const Key('photo-image'),
-        image: ref.watch(photoImageProvider)(photo.imageUrl),
+        image: ref.watch(photoImageProvider)(photo.imageAsset),
         fit: BoxFit.cover,
         width: double.infinity,
         height: height,
@@ -51,10 +49,17 @@ class PlacePhotoView extends ConsumerWidget {
         excludeFromSemantics: semanticLabel == null,
         gaplessPlayback: true,
         frameBuilder: (context, image, frame, wasSynchronouslyLoaded) {
-          if (wasSynchronouslyLoaded || frame != null) return image;
-          return const Skeleton(
-            key: Key('photo-loading'),
-            child: SkeletonBox(height: double.infinity, radius: 0),
+          if (wasSynchronouslyLoaded) return image;
+          // Soft teal underneath while the asset decodes, then a short fade.
+          return ColoredBox(
+            color: GlimgaColors.tealSoft,
+            child: AnimatedOpacity(
+              key: const Key('photo-fade'),
+              opacity: frame == null ? 0 : 1,
+              duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : photoFadeDuration,
+              curve: Curves.easeOut,
+              child: image,
+            ),
           );
         },
         errorBuilder: (context, error, stackTrace) => fallback,

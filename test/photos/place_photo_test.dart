@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -15,7 +16,7 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   const photo = PlacePhoto(
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/960px-X.jpg',
+    imageAsset: 'assets/images/places/monopteros.jpg',
     author: 'Jane Doe',
     licence: 'CC BY-SA 4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
@@ -37,7 +38,7 @@ void main() {
   group('PlacePhoto.fromJson', () {
     test('valid Wikimedia photo is kept', () {
       final p = PlacePhoto.fromJson({
-        'image_url': photo.imageUrl,
+        'image_asset': photo.imageAsset,
         'author': 'Jane Doe',
         'licence': 'CC BY-SA 4.0',
         'source_url': photo.sourceUrl,
@@ -49,11 +50,21 @@ void main() {
     test('anything off gives no photo (never a broken image)', () {
       expect(PlacePhoto.fromJson(null).isEmpty, isTrue);
       expect(PlacePhoto.fromJson('x').isEmpty, isTrue);
-      expect(PlacePhoto.fromJson({'image_url': ''}).isEmpty, isTrue);
-      // Not a Wikimedia host.
+      expect(PlacePhoto.fromJson({'image_asset': ''}).isEmpty, isTrue);
+      // Old network format is no longer accepted (photos are bundled).
       expect(
         PlacePhoto.fromJson({
-          'image_url': 'https://example.com/a.jpg',
+          'image_url': 'https://upload.wikimedia.org/a.jpg',
+          'author': 'A',
+          'licence': 'CC0',
+          'source_url': photo.sourceUrl,
+        }).isEmpty,
+        isTrue,
+      );
+      // Not a bundled place photo path.
+      expect(
+        PlacePhoto.fromJson({
+          'image_asset': 'https://example.com/a.jpg',
           'author': 'A',
           'licence': 'CC0',
           'source_url': photo.sourceUrl,
@@ -63,20 +74,30 @@ void main() {
       // No author: attribution impossible.
       expect(
         PlacePhoto.fromJson({
-          'image_url': photo.imageUrl,
+          'image_asset': photo.imageAsset,
           'author': '',
           'licence': 'CC0',
           'source_url': photo.sourceUrl,
         }).isEmpty,
         isTrue,
       );
-      // http, not https.
+      // Path escaping the photo folder.
       expect(
         PlacePhoto.fromJson({
-          'image_url': 'http://upload.wikimedia.org/a.jpg',
+          'image_asset': 'assets/images/places/../../data/x.jpg',
           'author': 'A',
           'licence': 'CC0',
           'source_url': photo.sourceUrl,
+        }).isEmpty,
+        isTrue,
+      );
+      // Source page not on Commons.
+      expect(
+        PlacePhoto.fromJson({
+          'image_asset': photo.imageAsset,
+          'author': 'A',
+          'licence': 'CC0',
+          'source_url': 'https://example.com/File:X.jpg',
         }).isEmpty,
         isTrue,
       );
@@ -92,6 +113,22 @@ void main() {
         expect(p.photo.licence, isNot(contains('ND')), reason: p.id);
         expect(p.photo.sourceUrl, startsWith('https://commons.wikimedia.org/'), reason: p.id);
       }
+    });
+
+    test('shipped places: every image_asset exists, is a small JPEG, and is bundled', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      expect(pubspec, contains('- assets/images/places/'));
+      final withPhoto = realContent().places.where((p) => !p.photo.isEmpty).toList();
+      var total = 0;
+      for (final p in withPhoto) {
+        final f = File(p.photo.imageAsset);
+        expect(f.existsSync(), isTrue, reason: '${p.id}: ${p.photo.imageAsset}');
+        final bytes = f.readAsBytesSync();
+        expect(bytes.take(2), [0xFF, 0xD8], reason: '${p.id} is not a JPEG');
+        expect(bytes.length, lessThan(400 * 1024), reason: '${p.id} too big');
+        total += bytes.length;
+      }
+      expect(total, lessThan(5 * 1024 * 1024), reason: 'bundled photos should stay under ~5 MB');
     });
   });
 
@@ -113,14 +150,42 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('while loading: skeleton, then the image', (tester) async {
+    testWidgets('fades in, then shows the image (no fallback)', (tester) async {
       await pumpPhoto(tester, photo, (_) => MemoryImage(transparentPng));
-      expect(find.byKey(const Key('photo-loading')), findsOneWidget);
-      for (var i = 0; i < 20 && find.byKey(const Key('photo-loading')).evaluate().isNotEmpty; i++) {
+      expect(find.byKey(const Key('photo-fade')), findsOneWidget);
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final fade = tester.widget<AnimatedOpacity>(find.byKey(const Key('photo-fade')));
+      expect(fade.opacity, 1);
+      expect(find.byKey(const Key('photo-fallback')), findsNothing);
+    });
+
+    testWidgets('missing asset: drawn fallback, no exception', (tester) async {
+      const missing = PlacePhoto(
+        imageAsset: 'assets/images/places/does-not-exist.jpg',
+        author: 'A',
+        licence: 'CC0',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
+      );
+      await pumpPhoto(tester, missing, AssetImage.new);
+      for (var i = 0; i < 20 && find.byKey(const Key('photo-fallback')).evaluate().isEmpty; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await tester.pump();
       }
-      expect(find.byKey(const Key('photo-loading')), findsNothing);
+      expect(find.byKey(const Key('photo-fallback')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('real bundled asset decodes and shows', (tester) async {
+      await pumpPhoto(tester, photo, AssetImage.new);
+      for (var i = 0; i < 40; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final fade = tester.widget<AnimatedOpacity>(find.byKey(const Key('photo-fade')));
+      expect(fade.opacity, 1);
       expect(find.byKey(const Key('photo-fallback')), findsNothing);
     });
   });
@@ -133,7 +198,7 @@ void main() {
     expect(find.text("I'll do it!").hitTestable(), findsOneWidget);
     expect(find.text('Next').hitTestable(), findsOneWidget);
 
-    await tester.tap(find.text('More info').first);
+    await tester.tap(find.text('More info').hitTestable().first);
     await tester.pumpAndSettle();
     final attribution = find.byKey(const Key('photo-attribution'));
     expect(attribution, findsOneWidget);
