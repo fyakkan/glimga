@@ -43,17 +43,49 @@ void main() {
       expect(single.queryParameters.containsKey('waypoints'), isFalse);
     });
 
-    test('every shipped walk and route builds a URL with all of its stops', () {
+    test('stop names: "<name>, München" instead of coordinates; empty name keeps coordinates', () {
+      final uri = googleMapsWalkingRoute(const [a, b, c], names: const ['Asamkirche', '', "Müller'sches Volksbad"]);
+      expect(uri.queryParameters['destination'], "Müller'sches Volksbad, München");
+      expect(uri.queryParameters['waypoints'], 'Asamkirche, München|48.13510,11.57621');
+      // Still a single valid URL: separator and spaces are encoded.
+      expect(uri.toString(), isNot(contains('|')));
+      expect(uri.toString(), isNot(contains(' ')));
+      expect(uri.toString(), contains('%7C'));
+      expect(googleMapsWalkingTo(b, name: 'Fischbrunnen').queryParameters['destination'], 'Fischbrunnen, München');
+      expect(googleMapsWalkingTo(b, name: '').queryParameters['destination'], '48.13510,11.57621');
+    });
+
+    test('every shipped walk and route builds a URL with all of its stops, by name where checked', () {
       final content = realContent();
       for (final w in [...resolveWalks(content), ...resolveWalks(content, routes: true)]) {
-        final uri = googleMapsWalkingRoute([for (final st in w.stops) st.point]);
-        final dest = uri.queryParameters['destination'] ?? '';
-        final waypoints = (uri.queryParameters['waypoints'] ?? '').split('|');
-        expect(waypoints.length + 1, w.stops.length, reason: w.walk.id);
-        final last = w.stops.last.point;
-        expect(dest, '${last.latitude.toStringAsFixed(5)},${last.longitude.toStringAsFixed(5)}');
+        final uri = googleMapsWalkingRoute(
+          [for (final st in w.stops) st.point],
+          names: [for (final st in w.stops) st.stop.mapsName],
+        );
+        final targets = [
+          ...(uri.queryParameters['waypoints'] ?? '').split('|'),
+          uri.queryParameters['destination'] ?? '',
+        ];
+        expect(targets.length, w.stops.length, reason: w.walk.id);
+        for (var i = 0; i < w.stops.length; i++) {
+          final st = w.stops[i];
+          final p = st.point;
+          final expected = st.stop.mapsName.isEmpty
+              ? '${p.latitude.toStringAsFixed(5)},${p.longitude.toStringAsFixed(5)}'
+              : '${st.stop.mapsName}, München';
+          expect(targets[i], expected, reason: '${w.walk.id} stop ${i + 1}');
+        }
         expect(uri.host, 'www.google.com');
       }
+    });
+
+    test('shipped stops: names checked in Maps; only Olympiaberg uses coordinates (its name found the whole park)', () {
+      final content = realContent();
+      final stops = [
+        for (final w in [...resolveWalks(content), ...resolveWalks(content, routes: true)]) ...w.stops,
+      ];
+      final byCoords = stops.where((s) => s.stop.mapsName.isEmpty).map((s) => s.stop.placeId).toSet();
+      expect(byCoords, {'olympiaberg'});
     });
 
     test('directions to one stop: walking, destination only, no origin', () {

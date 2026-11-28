@@ -143,20 +143,26 @@ String _ll(LatLng p) => '${p.latitude.toStringAsFixed(5)},${p.longitude.toString
 /// the last stop is the destination, the others are waypoints separated by
 /// an encoded "|" (%7C). Opens the Google Maps app if installed, otherwise
 /// the browser – on iOS too (Apple Maps URLs cannot do several stops).
-Uri googleMapsWalkingRoute(List<LatLng> stops) {
+Uri googleMapsWalkingRoute(List<LatLng> stops, {List<String> names = const []}) {
   if (stops.isEmpty) return googleMapsWalkingTo(null);
-  final destination = _ll(stops.last);
-  final waypoints = stops.sublist(0, stops.length - 1).map(_ll).join('%7C');
+  String at(int i) => _mapsPlace(stops[i], i < names.length ? names[i] : '');
+  final destination = at(stops.length - 1);
+  final waypoints = [for (var i = 0; i < stops.length - 1; i++) at(i)].join('%7C');
   final buffer = StringBuffer('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=$destination');
   if (waypoints.isNotEmpty) buffer.write('&waypoints=$waypoints');
   return Uri.parse(buffer.toString());
 }
 
 /// Walking directions from the user's location to one stop.
-Uri googleMapsWalkingTo(LatLng? stop) => Uri.parse(
+Uri googleMapsWalkingTo(LatLng? stop, {String name = ''}) => Uri.parse(
       'https://www.google.com/maps/dir/?api=1&travelmode=walking'
-      '${stop == null ? '' : '&destination=${_ll(stop)}'}',
+      '${stop == null ? '' : '&destination=${_mapsPlace(stop, name)}'}',
     );
+
+/// "Asamkirche, München" (so Maps shows the place's real name instead of a
+/// nearby shop), or the coordinates when no checked name exists.
+String _mapsPlace(LatLng point, String name) =>
+    name.isEmpty ? _ll(point) : Uri.encodeQueryComponent('$name, München');
 
 /// Map tile source; null = flutter_map's default network provider (OSM).
 /// Overridden in tests to simulate being offline.

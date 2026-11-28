@@ -15,9 +15,9 @@
       "area": "Altstadt",
       "duration_minutes": 35,
       "stops": [
-        {"place_id": "asamkirche", "name": {"de": "Asamkirche", "en": "Asamkirche"}, "kind": "church", "note": {"de": "Kurz rein und nach oben schauen.", "en": "Pop in and look up."}},
-        {"place_id": "viktualienmarkt", "name": {"de": "Maibaum am Viktualienmarkt", "en": "Maypole at Viktualienmarkt"}, "kind": "market", "note": {"de": "Welche Handwerke zeigen die Figuren?", "en": "Which trades do the figures show?"}},
-        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Fischbrunnen am Marienplatz", "en": "Fish Fountain at Marienplatz"}, "kind": "fountain", "note": {"de": "Ein Münchner Treffpunkt seit Generationen.", "en": "A Munich meeting point for generations."}}
+        {"place_id": "asamkirche", "name": {"de": "Asamkirche", "en": "Asamkirche"}, "maps_name": "Asamkirche", "kind": "church", "note": {"de": "Kurz rein und nach oben schauen.", "en": "Pop in and look up."}},
+        {"place_id": "viktualienmarkt", "name": {"de": "Maibaum am Viktualienmarkt", "en": "Maypole at Viktualienmarkt"}, "maps_name": "Viktualienmarkt", "kind": "market", "note": {"de": "Welche Handwerke zeigen die Figuren?", "en": "Which trades do the figures show?"}},
+        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Fischbrunnen am Marienplatz", "en": "Fish Fountain at Marienplatz"}, "maps_name": "Fischbrunnen", "kind": "fountain", "note": {"de": "Ein Münchner Treffpunkt seit Generationen.", "en": "A Munich meeting point for generations."}}
       ]
     },
     {
@@ -33,9 +33,9 @@
       "area": "Englischer Garten",
       "duration_minutes": 50,
       "stops": [
-        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "kind": "water", "note": {"de": "Wie lange schafft es ein Surfer?", "en": "How long can a surfer stay on?"}},
-        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "kind": "view", "note": {"de": "Oben: Blick auf die Türme der Stadt.", "en": "At the top: a view of the city's towers."}},
-        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "kind": "sight", "note": {"de": "Zähl die Stockwerke der Pagode.", "en": "Count the pagoda's storeys."}}
+        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "maps_name": "Eisbachwelle", "kind": "water", "note": {"de": "Wie lange schafft es ein Surfer?", "en": "How long can a surfer stay on?"}},
+        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "maps_name": "Monopteros", "kind": "view", "note": {"de": "Oben: Blick auf die Türme der Stadt.", "en": "At the top: a view of the city's towers."}},
+        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "maps_name": "Chinesischer Turm", "kind": "sight", "note": {"de": "Zähl die Stockwerke der Pagode.", "en": "Count the pagoda's storeys."}}
       ]
     },
     {
@@ -51,9 +51,9 @@
       "area": "Lehel / Haidhausen",
       "duration_minutes": 45,
       "stops": [
-        {"place_id": "muellersches-volksbad", "name": {"de": "Müller'sches Volksbad", "en": "Müller'sches Volksbad"}, "kind": "sight", "note": {"de": "Jugendstil-Türmchen an der Isar.", "en": "Art Nouveau turrets by the Isar."}},
-        {"place_id": "maximilianeum", "name": {"de": "Maximilianeum", "en": "Maximilianeum"}, "kind": "view", "note": {"de": "Abends leuchtet die Fassade golden.", "en": "In the evening the façade glows golden."}},
-        {"place_id": "friedensengel", "name": {"de": "Friedensengel", "en": "Angel of Peace"}, "kind": "view", "note": {"de": "Setz dich auf die Stufen und schau zur Stadt.", "en": "Sit on the steps and look back at the city."}}
+        {"place_id": "muellersches-volksbad", "name": {"de": "Müller'sches Volksbad", "en": "Müller'sches Volksbad"}, "maps_name": "Müller'sches Volksbad", "kind": "sight", "note": {"de": "Jugendstil-Türmchen an der Isar.", "en": "Art Nouveau turrets by the Isar."}},
+        {"place_id": "maximilianeum", "name": {"de": "Maximilianeum", "en": "Maximilianeum"}, "maps_name": "Maximilianeum", "kind": "view", "note": {"de": "Abends leuchtet die Fassade golden.", "en": "In the evening the façade glows golden."}},
+        {"place_id": "friedensengel", "name": {"de": "Friedensengel", "en": "Angel of Peace"}, "maps_name": "Friedensengel", "kind": "view", "note": {"de": "Setz dich auf die Stufen und schau zur Stadt.", "en": "Sit on the steps and look back at the city."}}
       ]
     },
     {
@@ -69,9 +69,9 @@
       "area": "Maxvorstadt",
       "duration_minutes": 30,
       "stops": [
-        {"place_id": "koenigsplatz", "name": {"de": "Königsplatz", "en": "Königsplatz"}, "kind": "square", "note": {"de": "Säulen wie in Athen.", "en": "Columns like in Athens."}},
-        {"place_id": "lenbachhaus", "name": {"de": "Garten am Lenbachhaus", "en": "Lenbachhaus garden"}, "kind": "park", "note": {"de": "Ein ruhiger Garten vor der gelben Villa.", "en": "A quiet garden in front of the yellow villa."}},
-        {"place_id": "alte-pinakothek", "name": {"de": "Wiese vor der Alten Pinakothek", "en": "Lawn at the Alte Pinakothek"}, "kind": "park", "note": {"de": "Schau auf die Fassade: Die schlichten Ziegel zeigen, wo im Krieg Lücken waren.", "en": "Look at the façade: the plain bricks show where war damage was repaired."}}
+        {"place_id": "koenigsplatz", "name": {"de": "Königsplatz", "en": "Königsplatz"}, "maps_name": "Königsplatz", "kind": "square", "note": {"de": "Säulen wie in Athen.", "en": "Columns like in Athens."}},
+        {"place_id": "lenbachhaus", "name": {"de": "Garten am Lenbachhaus", "en": "Lenbachhaus garden"}, "maps_name": "Lenbachhaus", "kind": "park", "note": {"de": "Ein ruhiger Garten vor der gelben Villa.", "en": "A quiet garden in front of the yellow villa."}},
+        {"place_id": "alte-pinakothek", "name": {"de": "Wiese vor der Alten Pinakothek", "en": "Lawn at the Alte Pinakothek"}, "maps_name": "Alte Pinakothek", "kind": "park", "note": {"de": "Schau auf die Fassade: Die schlichten Ziegel zeigen, wo im Krieg Lücken waren.", "en": "Look at the façade: the plain bricks show where war damage was repaired."}}
       ]
     }
   ]

@@ -93,6 +93,7 @@ class WalkStop {
     this.lon,
     this.kind = 'sight',
     this.note = const LocalizedText(),
+    this.mapsName = '',
   });
 
   /// A stop needs a place id or valid coordinates.
@@ -110,11 +111,16 @@ class WalkStop {
       lon: hasCoords ? lon : null,
       kind: readString(json, 'kind', fallback: 'sight'),
       note: LocalizedText.fromJson(json['note']),
+      mapsName: readString(json, 'maps_name').trim(),
     );
   }
 
   final LocalizedText name;
   final String placeId;
+
+  /// Name Google Maps should search for ("Asamkirche" -> "Asamkirche,
+  /// München"), checked by a human; empty = use the coordinates.
+  final String mapsName;
   final double? lat;
   final double? lon;
   final String kind;

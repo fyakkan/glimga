@@ -9,10 +9,10 @@
       "area": "Isarvorstadt / Altstadt",
       "duration_minutes": 30,
       "stops": [
-        {"place_id": "deutsches-museum", "name": {"de": "Deutsches Museum", "en": "Deutsches Museum"}, "kind": "water", "note": {"de": "Start auf der Museumsinsel – die Isar rauscht auf beiden Seiten.", "en": "Start on the museum island – the Isar rushes past on both sides."}},
-        {"place_id": "gaertnerplatz", "name": {"de": "Gärtnerplatz", "en": "Gärtnerplatz"}, "kind": "square", "note": {"de": "Ein runder Platz voller Blumen vor dem Theater.", "en": "A round square full of flowers in front of the theatre."}},
-        {"place_id": "viktualienmarkt", "name": {"de": "Viktualienmarkt", "en": "Viktualienmarkt"}, "kind": "market", "note": {"de": "Einmal quer über den Markt, vorbei am Maibaum.", "en": "Straight across the market, past the maypole."}},
-        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Marienplatz", "en": "Marienplatz"}, "kind": "square", "note": {"de": "Angekommen! Schau hoch zum Glockenspiel am Rathaus.", "en": "You made it! Look up at the Glockenspiel on the town hall."}}
+        {"place_id": "deutsches-museum", "name": {"de": "Deutsches Museum", "en": "Deutsches Museum"}, "maps_name": "Deutsches Museum", "kind": "water", "note": {"de": "Start auf der Museumsinsel – die Isar rauscht auf beiden Seiten.", "en": "Start on the museum island – the Isar rushes past on both sides."}},
+        {"place_id": "gaertnerplatz", "name": {"de": "Gärtnerplatz", "en": "Gärtnerplatz"}, "maps_name": "Gärtnerplatz", "kind": "square", "note": {"de": "Ein runder Platz voller Blumen vor dem Theater.", "en": "A round square full of flowers in front of the theatre."}},
+        {"place_id": "viktualienmarkt", "name": {"de": "Viktualienmarkt", "en": "Viktualienmarkt"}, "maps_name": "Viktualienmarkt", "kind": "market", "note": {"de": "Einmal quer über den Markt, vorbei am Maibaum.", "en": "Straight across the market, past the maypole."}},
+        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Marienplatz", "en": "Marienplatz"}, "maps_name": "Marienplatz", "kind": "square", "note": {"de": "Angekommen! Schau hoch zum Glockenspiel am Rathaus.", "en": "You made it! Look up at the Glockenspiel on the town hall."}}
       ]
     },
     {
@@ -22,10 +22,10 @@
       "area": "Altstadt / Englischer Garten",
       "duration_minutes": 40,
       "stops": [
-        {"place_id": "hofgarten", "name": {"de": "Hofgarten", "en": "Hofgarten"}, "kind": "park", "note": {"de": "Start am kleinen Tempel in der Mitte.", "en": "Start at the little temple in the middle."}},
-        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "kind": "water", "note": {"de": "Von der Brücke aus den Surfern zuschauen.", "en": "Watch the surfers from the bridge."}},
-        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "kind": "view", "note": {"de": "Kurz hinauf – oben siehst du die Türme der Stadt.", "en": "A short climb – from the top you see the city's towers."}},
-        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "kind": "sight", "note": {"de": "Angekommen, mitten im Englischen Garten.", "en": "You made it, right in the middle of the English Garden."}}
+        {"place_id": "hofgarten", "name": {"de": "Hofgarten", "en": "Hofgarten"}, "maps_name": "Hofgarten", "kind": "park", "note": {"de": "Start am kleinen Tempel in der Mitte.", "en": "Start at the little temple in the middle."}},
+        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "maps_name": "Eisbachwelle", "kind": "water", "note": {"de": "Von der Brücke aus den Surfern zuschauen.", "en": "Watch the surfers from the bridge."}},
+        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "maps_name": "Monopteros", "kind": "view", "note": {"de": "Kurz hinauf – oben siehst du die Türme der Stadt.", "en": "A short climb – from the top you see the city's towers."}},
+        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "maps_name": "Chinesischer Turm", "kind": "sight", "note": {"de": "Angekommen, mitten im Englischen Garten.", "en": "You made it, right in the middle of the English Garden."}}
       ]
     },
     {
@@ -35,10 +35,10 @@
       "area": "Schwabing / Milbertshofen",
       "duration_minutes": 45,
       "stops": [
-        {"place_id": "luitpoldpark", "name": {"de": "Luitpoldhügel", "en": "Luitpold hill"}, "kind": "view", "note": {"de": "Start mit Blick über den Norden der Stadt.", "en": "Start with a view over the north of the city."}},
-        {"place_id": "bmw-welt", "name": {"de": "BMW Welt", "en": "BMW Welt"}, "kind": "sight", "note": {"de": "Das Dach sieht aus wie eine Wolke aus Glas und Stahl.", "en": "The roof looks like a cloud of glass and steel."}},
-        {"name": {"de": "Olympiaturm", "en": "Olympic Tower"}, "lat": 48.1744, "lon": 11.5536, "coords_source": "de.wikipedia.org: Olympiaturm", "kind": "view", "note": {"de": "Schau hinauf: 291 Meter hoch.", "en": "Look up: 291 metres tall."}},
-        {"place_id": "olympiaberg", "name": {"de": "Olympiaberg", "en": "Olympiaberg"}, "kind": "view", "note": {"de": "Angekommen! Oben liegt dir der ganze Park zu Füßen.", "en": "You made it! From the top the whole park lies at your feet."}}
+        {"place_id": "luitpoldpark", "name": {"de": "Luitpoldhügel", "en": "Luitpold hill"}, "maps_name": "Luitpoldpark", "kind": "view", "note": {"de": "Start mit Blick über den Norden der Stadt.", "en": "Start with a view over the north of the city."}},
+        {"place_id": "bmw-welt", "name": {"de": "BMW Welt", "en": "BMW Welt"}, "maps_name": "BMW Welt", "kind": "sight", "note": {"de": "Das Dach sieht aus wie eine Wolke aus Glas und Stahl.", "en": "The roof looks like a cloud of glass and steel."}},
+        {"name": {"de": "Olympiaturm", "en": "Olympic Tower"}, "maps_name": "Olympiaturm", "lat": 48.1744, "lon": 11.5536, "coords_source": "de.wikipedia.org: Olympiaturm", "kind": "view", "note": {"de": "Schau hinauf: 291 Meter hoch.", "en": "Look up: 291 metres tall."}},
+        {"place_id": "olympiaberg", "name": {"de": "Olympiaberg", "en": "Olympiaberg"}, "maps_name": "", "kind": "view", "note": {"de": "Angekommen! Oben liegt dir der ganze Park zu Füßen.", "en": "You made it! From the top the whole park lies at your feet."}}
       ]
     }
   ]

@@ -128,7 +128,10 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
 
   Future<void> _startInGoogleMaps() async {
     final failed = AppStrings.of(context).walkMapsFailed;
-    final ok = await openFirstAvailable([googleMapsWalkingRoute([for (final st in walk.stops) st.point])]);
+    final ok = await openFirstAvailable([googleMapsWalkingRoute(
+        [for (final st in walk.stops) st.point],
+        names: [for (final st in walk.stops) st.stop.mapsName],
+      )]);
     if (!ok && mounted) showGlimgaToast(context, failed, icon: GlimgaIcons.info);
   }
 
@@ -412,7 +415,7 @@ class _StepGuide extends StatelessWidget {
 
   Future<void> _directions(BuildContext context, ResolvedStop stop) async {
     final failed = AppStrings.of(context).walkMapsFailed;
-    final ok = await openFirstAvailable([googleMapsWalkingTo(stop.point)]);
+    final ok = await openFirstAvailable([googleMapsWalkingTo(stop.point, name: stop.stop.mapsName)]);
     if (!ok && context.mounted) showGlimgaToast(context, failed, icon: GlimgaIcons.info);
   }
 }
