@@ -36,10 +36,20 @@ void main() {
     sample: sample,
   );
 
-  test('shipped items are all marked as samples', () {
+  test('shipped items are real: no samples, https source link, recent', () {
     final news = realContent().goodNews;
-    expect(news, isNotEmpty);
-    expect(news.every((n) => n.sample), isTrue);
+    expect(news.length, inInclusiveRange(3, 5));
+    for (final n in news) {
+      expect(n.sample, isFalse, reason: n.id);
+      expect(n.url, startsWith('https://'), reason: n.id);
+      expect(n.source, isNotEmpty, reason: n.id);
+      expect(n.summary.de, isNotEmpty, reason: n.id);
+      expect(n.summary.en, isNotEmpty, reason: n.id);
+      final date = n.date;
+      expect(date, isNotNull, reason: n.id);
+      // Picked within a week of the data date (2026-11-28).
+      expect(date?.isAfter(DateTime(2026, 11, 20)), isTrue, reason: n.id);
+    }
   });
 
   test('pickGoodNews: newest three, undated last', () {
@@ -55,7 +65,11 @@ void main() {
   testWidgets('sample items show a visible Sample label, 3 items only', (
     tester,
   ) async {
-    await pumpGlimga(tester, size: const Size(390, 844));
+    final content = ContentBundle(
+      places: realContent().places,
+      goodNews: [for (final id in ['s1', 's2', 's3', 's4']) item(id, sample: true, date: DateTime(2026, 11, 28))],
+    );
+    await pumpGlimga(tester, size: const Size(390, 844), content: content);
     await showNews(tester);
     expect(find.text('3 good things in Munich today'), findsOneWidget);
     expect(find.text('Sample'), findsNWidgets(3));
@@ -122,7 +136,9 @@ void main() {
       language: AppLanguage.de,
     );
     await showNews(tester);
-    expect(find.text('Beispiel'), findsNWidgets(3));
+    // The real shipped items, in German, with their Read links.
+    expect(find.text('160 Jahre Freiwillige Feuerwehr München'), findsOneWidget);
+    expect(find.text('Beispiel'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1,37 +1,31 @@
 {
-  "version": 1,
-  "note": "SAMPLE placeholders (sample: true) until tools/news_pipeline generates real items. Not real news.",
-  "generated_at": "",
+  "version": 2,
+  "note": "Real items picked by hand on 2026-11-28 from the city's official press service (Rathaus Umschau). Headlines and summaries are our own words. Next: tools/news_pipeline generates this file offline.",
+  "generated_at": "2026-11-28",
   "items": [
     {
-      "id": "sample-1",
-      "headline": { "de": "Beispiel: Neue Bäume für ein Viertel", "en": "Sample: New trees for a neighbourhood" },
-      "summary": { "de": "Platzhalter – hier steht später eine echte gute Nachricht in eigenen Worten.", "en": "Placeholder – a real good-news item in our own words will appear here." },
-      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+      "id": "crafts-advent-marienplatz",
+      "headline": { "de": "Weihnachtsbasteln aus Altpapier am Marienplatz", "en": "Christmas crafts from scrap paper at Marienplatz" },
+      "summary": { "de": "Vom 30. November bis 5. Dezember zeigen die Abfallberater der Stadt in der Stadt-Information, wie aus alten Kalendern und Zeitschriften Schmuck wird – kostenlos.", "en": "From 30 November to 5 December, the city's waste advisers show at the Stadt-Information how old calendars and magazines become decorations – free of charge." },
+      "source": "Rathaus Umschau, Stadt München", "url": "https://ru.muenchen.de/2026/229/AWM-laedt-zum-Weihnachtsbasteln-in-die-Stadt-Information-ein-127270", "date": "2026-11-27", "sample": false
     },
     {
-      "id": "sample-2",
-      "headline": { "de": "Beispiel: Vorlesestunde in der Stadtbibliothek", "en": "Sample: Story hour at the city library" },
-      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
-      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+      "id": "fire-brigade-160-years",
+      "headline": { "de": "160 Jahre Freiwillige Feuerwehr München", "en": "Munich's volunteer fire brigade turns 160" },
+      "summary": { "de": "Über 1.300 Ehrenamtliche helfen neben der Berufsfeuerwehr. Zum Jubiläum erzählt eine neue Chronik ihre Geschichte.", "en": "More than 1,300 volunteers help alongside the professional fire service. A new chronicle tells their story for the anniversary." },
+      "source": "Rathaus Umschau, Stadt München", "url": "https://ru.muenchen.de/2026/229/Chronik-beleuchtet-160-Jahre-Freiwillige-Feuerwehr-Muenchen-127266", "date": "2026-11-27", "sample": false
     },
     {
-      "id": "sample-3",
-      "headline": { "de": "Beispiel: Ein neuer Radweg ist fertig", "en": "Sample: A new cycle path is finished" },
-      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
-      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+      "id": "metro-back-to-normal",
+      "headline": { "de": "U-Bahn: zwei Baustellen pünktlich fertig", "en": "U-Bahn: two big works finished on time" },
+      "summary": { "de": "Die Stadtwerke haben die Arbeiten an Poccistraße, Goetheplatz und Max-Weber-Platz pünktlich beendet. Seit Samstag fahren die Züge wieder normal.", "en": "The city's utility company finished its station works at Poccistraße, Goetheplatz and Max-Weber-Platz on time. Trains run normally again from Saturday." },
+      "source": "Rathaus Umschau, Stadt München", "url": "https://ru.muenchen.de/pdf/2026/ru-2026-11-27.pdf", "date": "2026-11-27", "sample": false
     },
     {
-      "id": "sample-4",
-      "headline": { "de": "Beispiel: Nachwuchs im Tierpark", "en": "Sample: A baby animal at the zoo" },
-      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
-      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
-    },
-    {
-      "id": "sample-5",
-      "headline": { "de": "Beispiel: Gratis-Konzert im Park", "en": "Sample: A free concert in the park" },
-      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
-      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+      "id": "school-picture-signs",
+      "headline": { "de": "Bunte Bildzeichen helfen in der Schule", "en": "Colourful picture signs help at school" },
+      "summary": { "de": "Eine Grundschule an der Schwanthalerstraße hat jetzt Piktogramme und farbige Wegweiser – ein Pilotprojekt, damit sich alle Familien leichter zurechtfinden.", "en": "A primary school on Schwanthalerstraße now has pictograms and coloured signposts – a pilot so every family finds its way more easily." },
+      "source": "Rathaus Umschau, Stadt München", "url": "https://ru.muenchen.de/2026/229/Piktogramme-erleichtern-die-Orientierung-in-der-Schule-127267", "date": "2026-11-27", "sample": false
     }
   ]
 }

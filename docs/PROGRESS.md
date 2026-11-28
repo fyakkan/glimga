@@ -16,7 +16,7 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:05 (fix
 - [x] Bingo of the day
 - [x] Event of the day
 - [x] Tiny mission (streak, demo controls)
-- [x] Good news card (sample items labelled)
+- [x] Good news card: 4 real items (Rathaus Umschau, 27 Nov 2026), own wording, no samples
 - [x] Glimmer Walk "Surprise me" (OSM map, Open in Maps)
 - [x] Place photos (Wikimedia Commons script + app)
 - [x] Skeletons + loading/empty/error states everywhere
@@ -26,7 +26,7 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:05 (fix
 - [x] Phase 3 on Android emulators (phone API 36 + tablet API 34): tiles, photos, offline, Open in Maps, haptics
 - [x] Phase 3 fixes on the real Android phone (photos offline, walk route, step guide)
 - [ ] Smile unlock on the real phone (real face, front camera) + haptics with sound on
-- [ ] News pipeline (tools/news_pipeline, Python, offline)
+- [ ] **What's next:** news pipeline (tools/news_pipeline, Python, offline) – today good_news.json is picked by hand
 - [ ] Real data verification (event dates 2026, place hours, muenchen.de URLs, open data exports)
 - [ ] Responsive check on devices (small phone / large phone / tablet portrait + landscape)
 - [ ] Polish pass (animations, empty/error states, big-text check, app icon)

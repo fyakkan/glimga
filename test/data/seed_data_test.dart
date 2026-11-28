@@ -85,10 +85,10 @@ void main() {
     }
   });
 
-  test('good_news.json: 5 sample items', () {
+  test('good_news.json: 3-5 real items, no samples', () {
     final news = all('good_news.json', GoodNewsItem.fromJson);
-    expect(news, hasLength(5));
-    expect(news.every((n) => n.sample), isTrue);
+    expect(news.length, inInclusiveRange(3, 5));
+    expect(news.any((n) => n.sample), isFalse);
   });
 
   test('demo_weather.json parses', () {
