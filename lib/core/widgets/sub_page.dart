@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/seasonal/christmas_theme.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
@@ -19,42 +20,51 @@ class GlimgaSubPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.gutter - GlimgaSpace.sm),
-              child: Row(
-                children: [
-                  GlimgaIconButton(
-                    icon: GlimgaIcons.back,
-                    label: s.back,
-                    onPressed: () => Navigator.of(context).maybePop(),
-                  ),
-                ],
-              ),
+      body: Stack(
+        children: [
+          const Positioned.fill(child: ChristmasBackdrop()),
+          _body(context, s),
+        ],
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, AppStrings s) {
+    return SafeArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.gutter - GlimgaSpace.sm),
+            child: Row(
+              children: [
+                GlimgaIconButton(
+                  icon: GlimgaIcons.back,
+                  label: s.back,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+              ],
             ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.only(top: GlimgaSpace.sm, bottom: GlimgaSpace.xxxl),
-                children: [
-                  ResponsiveCenter(
-                    maxWidth: maxWidth,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Semantics(header: true, child: Text(title, style: GlimgaText.headline)),
-                        const SizedBox(height: GlimgaSpace.xl),
-                        ...children,
-                      ],
-                    ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.only(top: GlimgaSpace.sm, bottom: GlimgaSpace.xxxl),
+              children: [
+                ResponsiveCenter(
+                  maxWidth: maxWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(header: true, child: Text(title, style: GlimgaText.headline)),
+                      const SizedBox(height: GlimgaSpace.xl),
+                      ...children,
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

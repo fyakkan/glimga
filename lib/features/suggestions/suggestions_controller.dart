@@ -71,13 +71,18 @@ enum DatePreset { summer, christmas }
 
 enum TimePreset { evening }
 
+/// Christmas look: null = automatic by date.
+enum ThemePreset { christmasOn, christmasOff }
+
 class DemoState {
-  const DemoState({this.weather, this.date, this.time});
+  const DemoState({this.weather, this.date, this.time, this.theme});
 
   final WeatherPreset? weather;
   final DatePreset? date;
   final TimePreset? time;
+  final ThemePreset? theme;
 
+  /// Data presets only (the look alone does not show the demo banner).
   bool get isActive => weather != null || date != null || time != null;
 }
 
@@ -86,13 +91,16 @@ class DemoController extends Notifier<DemoState> {
   DemoState build() => const DemoState();
 
   void setWeather(WeatherPreset? preset) =>
-      state = DemoState(weather: preset, date: state.date, time: state.time);
+      state = DemoState(weather: preset, date: state.date, time: state.time, theme: state.theme);
 
   void setDate(DatePreset? preset) =>
-      state = DemoState(weather: state.weather, date: preset, time: state.time);
+      state = DemoState(weather: state.weather, date: preset, time: state.time, theme: state.theme);
 
   void setTime(TimePreset? preset) =>
-      state = DemoState(weather: state.weather, date: state.date, time: preset);
+      state = DemoState(weather: state.weather, date: state.date, time: preset, theme: state.theme);
+
+  void setTheme(ThemePreset? preset) =>
+      state = DemoState(weather: state.weather, date: state.date, time: state.time, theme: preset);
 
   void reset() => state = const DemoState();
 }

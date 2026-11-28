@@ -241,6 +241,10 @@ class AppStrings {
   String get demoTime => _t('Uhrzeit', 'Time');
   String get demoNow => _t('Jetzt', 'Now');
   String get demoReset => _t('Alles zurücksetzen', 'Reset everything');
+  String get demoTheme => _t('Weihnachts-Look', 'Christmas look');
+  String get demoThemeAuto => _t('Automatisch', 'Auto');
+  String get demoThemeOn => _t('Weihnachten an', 'Christmas on');
+  String get demoThemeOff => _t('Aus', 'Off');
 
   // ---------- Settings ----------
   String get languageLabel => _t('Sprache', 'Language');

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/widgets/glimga_pressable.dart';
 import '../../theme/glimga_theme.dart';
+import '../seasonal/christmas_theme.dart';
 
 class GlimgaNavItem {
   const GlimgaNavItem({required this.icon, required this.selectedIcon, required this.label});
@@ -29,24 +30,30 @@ class GlimgaBottomBar extends StatelessWidget {
         color: GlimgaColors.surface,
         border: Border(top: BorderSide(color: GlimgaColors.border, width: GlimgaSize.cardBorder)),
       ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.sm),
-          child: Row(
-            children: [
-              for (var i = 0; i < items.length; i++)
-                Expanded(
-                  child: _NavButton(
-                    item: items[i],
-                    selected: i == selected,
-                    onTap: () => onSelect(i),
-                    vertical: true,
-                  ),
-                ),
-            ],
+      child: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.sm),
+              child: Row(
+                children: [
+                  for (var i = 0; i < items.length; i++)
+                    Expanded(
+                      child: _NavButton(
+                        item: items[i],
+                        selected: i == selected,
+                        onTap: () => onSelect(i),
+                        vertical: true,
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-        ),
+          // Christmas: a small string of lights along the top edge.
+          const Positioned(left: 0, right: 0, top: 0, height: 10, child: NavBarLights()),
+        ],
       ),
     );
   }

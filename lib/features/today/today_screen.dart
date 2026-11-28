@@ -10,6 +10,7 @@ import '../../theme/glimga_theme.dart';
 import '../bingo/bingo_card.dart';
 import '../good_news/good_news_card.dart';
 import '../mission/mission_card.dart';
+import '../seasonal/christmas_theme.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../smile_unlock/surprise_state.dart';
@@ -92,7 +93,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           // below the header, so the buttons are always visible without
           // scrolling: the card shrinks, never the buttons. The header
           // height is measured after the first frame (estimated before).
-          const topBar = GlimgaSpace.lg;
+          // Christmas: room for the baubles hanging from the top edge.
+          final topBar = GlimgaSpace.lg + (ref.watch(christmasThemeProvider) ? christmasBaubleBand : 0);
           final header = _headerHeight ?? 150 * textScale.clamp(1.0, 1.8);
           final stackHeight = wide
               ? (viewHeight - topBar - GlimgaSpace.sm - gap).clamp(480.0, 780.0)
@@ -193,7 +195,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SizedBox(height: topBar),
+                        SizedBox(height: topBar),
                         const SizedBox(height: GlimgaSpace.sm),
                         body,
                       ],

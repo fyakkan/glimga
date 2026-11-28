@@ -15,6 +15,7 @@ import 'package:glimga/data/models/content_items.dart';
 import 'package:glimga/data/models/event.dart';
 import 'package:glimga/data/models/place.dart';
 import 'package:glimga/data/providers.dart';
+import 'package:glimga/features/seasonal/christmas_theme.dart';
 import 'package:glimga/data/weather_repository.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -54,6 +55,9 @@ Future<ProviderContainer> pumpGlimga(
   bool settle = true,
   ImageProvider Function(String url)? photos,
   List<Override> overrides = const [],
+  // The Christmas look twinkles forever (pumpAndSettle would never
+  // finish), so it is off unless a test asks for it.
+  bool christmas = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -81,6 +85,7 @@ Future<ProviderContainer> pumpGlimga(
         ),
         // No network/cache plugins in tests: photos are a 1x1 image.
         photoImageProvider.overrideWithValue(photos ?? (_) => MemoryImage(transparentPng)),
+        christmasThemeProvider.overrideWithValue(christmas),
         ...overrides,
       ],
       child: const GlimgaApp(),

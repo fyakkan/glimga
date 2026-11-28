@@ -4,6 +4,7 @@ import '../../core/responsive.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../glimmer_walk/walk_screen.dart';
+import '../seasonal/christmas_theme.dart';
 import '../settings/me_screen.dart';
 import '../smile_unlock/surprise_screen.dart';
 import '../today/today_screen.dart';
@@ -74,7 +75,17 @@ class _AppShellState extends State<AppShell> {
                 selected: _tab.index,
                 onSelect: _select,
               ),
-            Expanded(key: const ValueKey('pages'), child: pages),
+            Expanded(
+              key: const ValueKey('pages'),
+              child: Stack(
+                children: [
+                  // Seasonal decoration behind every tab (nothing outside
+                  // the season); baubles hang on Today only.
+                  Positioned.fill(child: ChristmasBackdrop(baubles: _tab == ShellTab.today)),
+                  pages,
+                ],
+              ),
+            ),
           ],
         ),
         bottomNavigationBar:

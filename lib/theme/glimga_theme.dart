@@ -58,6 +58,17 @@ abstract final class GlimgaColors {
 
   /// Base colour of the dark gradient over photos.
   static const photoScrim = Color(0xFF000000);
+
+  /// Christmas fairy lights (decoration only, never text).
+  static const lightWarm = Color(0xFFFFC85A);
+  static const lightSoft = Color(0xFFFFE3A3);
+}
+
+/// Seasonal decoration settings (see features/seasonal).
+abstract final class GlimgaChristmas {
+  /// Fir trees behind content: pale enough that every text colour keeps
+  /// WCAG AA on top of them (checked in test/seasonal).
+  static const double treeOpacity = 0.10;
 }
 
 /// Dark scrims that keep white text readable on any photo.
