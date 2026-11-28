@@ -23,7 +23,7 @@ void main() {
       await pumpGlimga(tester, size: entry.value);
 
       expect(find.byType(TodayScreen), findsOneWidget);
-      expect(find.text('Glimga'), findsOneWidget);
+      expect(find.text('Glimga'), findsNothing);
       expect(find.byType(SuggestionCard), findsWidgets);
       expect(find.textContaining('3 °C'), findsWidgets);
       expect(find.text("I'll do it!"), findsOneWidget);
@@ -62,9 +62,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('"More info" opens the details sheet and closes again', (tester) async {
+  testWidgets('tapping the card opens the details sheet and closes again', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844));
-    await tester.tap(find.text('More info').hitTestable().first);
+    await tester.tap(find.byKey(const Key('card-title')).hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
     // Verified market: official link instead of "not verified".
@@ -78,14 +78,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('dragging down on the More info sheet content closes the sheet', (tester) async {
+  testWidgets('dragging down on the details sheet content closes the sheet', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844));
-    await tester.tap(find.text('More info').hitTestable().first);
+    await tester.tap(find.byKey(const Key('card-title')).hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
 
-    // Drag on the content (the photo credit), not on the handle.
-    await tester.drag(find.byKey(const Key('photo-attribution')), const Offset(0, 700));
+    // Drag on the content (the title), not on the handle.
+    await tester.drag(find.byKey(const Key('sheet-title')), const Offset(0, 700));
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsNothing);
     expect(tester.takeException(), isNull);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/features/shell/glimga_nav.dart';
 import 'package:glimga/features/today/today_screen.dart';
+import 'package:glimga/features/today/widgets/weather_header.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
@@ -13,9 +14,11 @@ void main() {
       await pumpGlimga(tester, size: size);
       final railRight = tester.getTopRight(find.byType(GlimgaNavRail)).dx;
       final todayLeft = tester.getTopLeft(find.byType(TodayScreen)).dx;
-      final wordmarkLeft = tester.getTopLeft(find.text('Glimga')).dx;
+      final greetingLeft = tester.getTopLeft(find.byType(WeatherHeader)).dx;
       expect(todayLeft, greaterThanOrEqualTo(railRight));
-      expect(wordmarkLeft, greaterThan(railRight));
+      expect(greetingLeft, greaterThan(railRight));
+      // No logo or wordmark in the rail or the top bar any more.
+      expect(find.text('Glimga'), findsNothing);
     });
   }
 

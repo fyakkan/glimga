@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/widgets/glimga_pressable.dart';
-import '../../core/widgets/glimga_widgets.dart';
-import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
 
 class GlimgaNavItem {
@@ -77,8 +75,6 @@ class GlimgaNavRail extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: GlimgaSpace.lg, horizontal: GlimgaSpace.sm),
             child: Column(
               children: [
-                const IconTile(icon: GlimgaIcons.sparkle, size: 44, background: GlimgaColors.glimmer),
-                const SizedBox(height: GlimgaSpace.xl),
                 for (var i = 0; i < items.length; i++) ...[
                   _NavButton(item: items[i], selected: i == selected, onTap: () => onSelect(i), vertical: true),
                   const SizedBox(height: GlimgaSpace.sm),

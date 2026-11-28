@@ -13,6 +13,7 @@ import 'package:glimga/features/suggestions/engine/suggestion_models.dart';
 import 'package:glimga/features/suggestions/suggestions_controller.dart';
 import 'package:glimga/features/suggestions/widgets/suggestion_card.dart';
 import 'package:glimga/l10n/app_strings.dart';
+import 'package:glimga/theme/glimga_icons.dart';
 import 'package:glimga/theme/glimga_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/testing.dart';
@@ -180,25 +181,31 @@ void main() {
       expect(cardTimeInfo(s, sug()), 'Anytime');
     });
 
-    testWidgets('Today card: photo, why-now chip, title, area, time and save button', (tester) async {
+    testWidgets('Today card: photo, title, area and time only (no chip, save or More info)', (tester) async {
       await pumpGlimga(tester, size: const Size(390, 844));
-      expect(find.byKey(const Key('card-why-now')).hitTestable(), findsOneWidget);
+      expect(find.byKey(const Key('card-why-now')), findsNothing);
+      expect(find.byIcon(GlimgaIcons.bookmark), findsNothing);
+      expect(find.text('More info'), findsNothing);
       expect(find.byKey(const Key('card-title')).hitTestable(), findsOneWidget);
       expect(find.byKey(const Key('card-time')).hitTestable(), findsOneWidget);
       expect(find.byKey(const Key('photo-image')), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('save button toggles the saved list and fills the bookmark', (tester) async {
+    testWidgets('Save in the details sheet toggles the saved list', (tester) async {
       final container = await pumpGlimga(tester, size: const Size(390, 844));
       final topId = container.read(suggestionsProvider).value?.suggestions.first.id ?? '';
-      final button = find.byKey(Key('card-save-$topId')).hitTestable();
-      expect(button, findsOneWidget);
-      expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
+      await tester.tap(find.byKey(const Key('card-title')).hitTestable().first);
+      await tester.pumpAndSettle();
+      final button = find.byKey(Key('sheet-save-$topId'));
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      expect(find.text('Save'), findsOneWidget);
+      expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
       await tester.tap(button);
       await tester.pumpAndSettle();
       expect(container.read(savedProvider), contains(topId));
-      expect(find.byKey(const Key('card-saved-icon')), findsWidgets);
+      expect(find.text('Saved'), findsOneWidget);
       await tester.tap(button);
       await tester.pumpAndSettle();
       expect(container.read(savedProvider), isNot(contains(topId)));

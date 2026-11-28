@@ -435,6 +435,13 @@ class AppStrings {
   String photoAttribution(String author, String licence) =>
       _t('Foto: $author, $licence, Wikimedia Commons', 'Photo: $author, $licence, Wikimedia Commons');
   String photoOf(String name) => _t('Foto: $name', 'Photo: $name');
+  String get photoCredits => _t('Fotonachweise', 'Photo credits');
+  String get photoCreditsIntro => _t(
+        'Alle Fotos in Glimga stehen unter freien Lizenzen. Tippe auf ein Foto, um die Quelle zu öffnen.',
+        'All photos in Glimga are under free licences. Tap a photo to open its source page.',
+      );
+  String get munichView => _t('Blick auf München', 'View of Munich');
+  String get openSource => _t('Quelle öffnen', 'Open source page');
   String get bingoEmpty => _t('Heute gibt es kein Bingo.', 'No bingo today.');
   String get bingoEmptyBody =>
       _t('Morgen wartet eine neue Karte auf dich.', 'A new card is waiting for you tomorrow.');

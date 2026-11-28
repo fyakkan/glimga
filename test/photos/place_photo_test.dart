@@ -190,7 +190,7 @@ void main() {
     });
   });
 
-  testWidgets('card is a full-bleed photo; More info shows the attribution', (tester) async {
+  testWidgets('card is a full-bleed photo; the sheet shows the photo without a credit line', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844), content: ContentBundle(places: realContent().places));
     expect(find.byKey(const Key('photo-image')), findsWidgets);
     expect(find.byKey(const Key('photo-fallback')), findsNothing);
@@ -198,11 +198,11 @@ void main() {
     expect(find.text("I'll do it!").hitTestable(), findsOneWidget);
     expect(find.text('Next').hitTestable(), findsOneWidget);
 
-    await tester.tap(find.text('More info').hitTestable().first);
+    await tester.tap(find.byKey(const Key('card-title')).hitTestable().first);
     await tester.pumpAndSettle();
-    final attribution = find.byKey(const Key('photo-attribution'));
-    expect(attribution, findsOneWidget);
-    expect(find.textContaining('Wikimedia Commons'), findsOneWidget);
-    expect(find.textContaining(RegExp(r'^Photo: .+, .+, Wikimedia Commons$')), findsOneWidget);
+    expect(find.byKey(const Key('sheet-title')), findsOneWidget);
+    // Credits live on the Photo credits page, not on cards or sheets.
+    expect(find.textContaining('Wikimedia Commons'), findsNothing);
+    expect(find.text('More info'), findsNothing);
   });
 }

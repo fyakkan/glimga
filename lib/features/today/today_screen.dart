@@ -4,9 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/responsive.dart';
-import '../../core/widgets/glimga_pressable.dart';
 import '../../core/widgets/glimga_widgets.dart';
-import '../../l10n/app_strings.dart';
 import '../../theme/glimga_theme.dart';
 import '../good_news/good_news_card.dart';
 import '../mission/mission_card.dart';
@@ -14,7 +12,6 @@ import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
 import '../suggestions/widgets/suggestion_stack.dart';
 import 'weather_controller.dart';
-import 'widgets/demo_sheet.dart';
 import 'widgets/weather_header.dart';
 
 /// Today tab: greeting + weather, one-at-a-time suggestions and filters.
@@ -26,15 +23,13 @@ class TodayScreen extends ConsumerStatefulWidget {
 }
 
 class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingObserver {
-  final GlobalKey _topBarKey = GlobalKey();
   final GlobalKey _headerKey = GlobalKey();
-  double? _topBarHeight;
   double? _headerHeight;
   bool _measureScheduled = false;
 
-  /// Measures the top bar and the weather header after layout so the deck
-  /// can take exactly the rest of the screen (text scale, language and
-  /// weather text all change their height).
+  /// Measures the weather header after layout so the deck can take exactly
+  /// the rest of the screen (text scale, language and weather text all
+  /// change its height).
   void _scheduleMeasure() {
     if (_measureScheduled) return;
     _measureScheduled = true;
@@ -46,14 +41,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
         return box is RenderBox && box.hasSize ? box.size.height : null;
       }
 
-      final top = heightOf(_topBarKey);
       final header = heightOf(_headerKey);
       bool changed(double? a, double? b) => a != null && (b == null || (a - b).abs() > 1);
-      if (changed(top, _topBarHeight) || changed(header, _headerHeight)) {
-        setState(() {
-          _topBarHeight = top ?? _topBarHeight;
-          _headerHeight = header ?? _headerHeight;
-        });
+      if (changed(header, _headerHeight)) {
+        setState(() => _headerHeight = header ?? _headerHeight);
       }
     });
   }
@@ -96,7 +87,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           // below the header, so the buttons are always visible without
           // scrolling: the card shrinks, never the buttons. The header
           // height is measured after the first frame (estimated before).
-          final topBar = _topBarHeight ?? 64;
+          const topBar = GlimgaSpace.lg;
           final header = _headerHeight ?? 150 * textScale.clamp(1.0, 1.8);
           final stackHeight = wide
               ? (viewHeight - topBar - GlimgaSpace.sm - gap).clamp(480.0, 780.0)
@@ -176,7 +167,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        KeyedSubtree(key: _topBarKey, child: const _TopBar()),
+                        const SizedBox(height: topBar),
                         const SizedBox(height: GlimgaSpace.sm),
                         body,
                       ],
@@ -187,29 +178,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar();
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppStrings.of(context);
-    return SizedBox(
-      height: 64,
-      child: Row(
-        children: [
-          // Long-press the wordmark for the hidden demo switch.
-          GlimgaPressable(
-            onLongPress: () => unawaited(showDemoSheet(context)),
-            semanticLabel: s.appName,
-            scale: false,
-            child: const Align(alignment: Alignment.centerLeft, child: GlimgaWordmark()),
-          ),
-        ],
       ),
     );
   }

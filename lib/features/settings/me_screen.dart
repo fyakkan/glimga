@@ -14,6 +14,7 @@ import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
 import '../suggestions/glimmer_log.dart';
 import '../suggestions/suggestions_controller.dart';
+import 'photo_credits_page.dart';
 import 'settings_controller.dart';
 
 /// Me tab: this week's glimmers, settings (language, from Munich, company),
@@ -90,19 +91,12 @@ class MeScreen extends ConsumerWidget {
                   unawaited(controller.restartOnboarding());
                 },
               ),
-              const Separator(),
-              SectionTitle(s.aboutTitle, style: sectionTitle),
-              Text(s.aboutBody, style: GlimgaText.body),
               const SizedBox(height: GlimgaSpace.md),
-              MetaRow(icon: GlimgaIcons.info, text: s.weatherAttribution),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: GlimgaButton(
-                  label: s.licenses,
-                  kind: GlimgaButtonKind.link,
-                  expand: false,
-                  onPressed: () => showLicensePage(context: context, applicationName: s.appName),
-                ),
+              GlimgaButton(
+                label: s.photoCredits,
+                icon: GlimgaIcons.photo,
+                kind: GlimgaButtonKind.secondary,
+                onPressed: () => unawaited(openPhotoCredits(context)),
               ),
             ],
           ),

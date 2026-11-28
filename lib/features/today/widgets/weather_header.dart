@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +13,7 @@ import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../../suggestions/suggestions_controller.dart';
 import '../weather_controller.dart';
+import 'demo_sheet.dart';
 
 /// Greeting + weather (kit "Good Morning, Friend" structure: big bold
 /// greeting on the page background, no card), then date and sunset.
@@ -41,7 +44,12 @@ class WeatherHeader extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(s.greeting(now), style: GlimgaText.headline),
+        // Long-press the greeting for the hidden demo switch.
+        // (Hidden on purpose: no button semantics, no press feedback.)
+        GestureDetector(
+          onLongPress: () => unawaited(showDemoSheet(context)),
+          child: Text(s.greeting(now), style: GlimgaText.headline),
+        ),
         const SizedBox(height: GlimgaSpace.md),
         Semantics(
           liveRegion: true,
