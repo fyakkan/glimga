@@ -63,9 +63,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
               final wide = size != WindowSize.compact;
               final viewHeight = constraints.maxHeight;
               // The card should feel big but leave room for the buttons.
+              // Wide: the left column holds only the card + buttons, so the
+              // card can use almost the full height (buttons stay visible).
               final cardHeight = wide
-                  ? (viewHeight - 260).clamp(380.0, 620.0)
-                  : (viewHeight * 0.58).clamp(360.0, 560.0);
+                  ? (viewHeight - 240).clamp(360.0, 640.0)
+                  : (viewHeight * 0.5).clamp(340.0, 520.0);
 
               final header = _TopBar(onSettings: () => _openSettings(context));
               final stack = SuggestionStack(height: cardHeight);
@@ -76,14 +78,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                       children: [
                         Expanded(
                           flex: 6,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              const FadeSlideIn(child: WeatherHeader()),
-                              SizedBox(height: gap),
-                              FadeSlideIn(delay: const Duration(milliseconds: 80), child: stack),
-                            ],
-                          ),
+                          child: FadeSlideIn(child: stack),
                         ),
                         SizedBox(width: gap),
                         Expanded(
@@ -91,6 +86,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              const FadeSlideIn(delay: Duration(milliseconds: 80), child: WeatherHeader()),
+                              SizedBox(height: gap),
                               const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
                               SizedBox(height: gap),
                               const MoreToday(),

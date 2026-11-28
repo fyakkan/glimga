@@ -35,9 +35,15 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (end of Ph
 - Onboarding (language, from Munich?, company) + Settings (same + saved ideas + replay intro + about/licences).
 - Seed data: 35 places, 12 events (all `verified: false`), 23 missions, 36 bingo items, 21 phrases,
   4 walks, demo weather, 5 sample news items. All `muenchen_de_url` empty.
-- 72 tests: JSON parsing with broken input, seed data integrity, sun times, weather fallbacks,
+- 73 tests: JSON parsing with broken input, seed data integrity, sun times, weather fallbacks,
   engine rules, filter combinations, widget tests (phone, small phone @1.3x, tablet portrait/landscape,
-  save via button, full onboarding).
+  save via button, details sheet, full onboarding).
+- Verified on Android emulators (Medium Phone API 36 + Pixel Tablet landscape) with live Open-Meteo:
+  onboarding (DE), Today, details sheet, demo switch (rain, Advent + sun), swipe right → saved.
+  `flutter build ios --no-codesign` succeeds (pods + ML Kit link, target 15.5).
+- UX fixes from device testing: cards no longer scroll inside the page (glanceable card + "More info"
+  sheet), Next / "I'll do it" visible without scrolling on phones, header moves to the right column on
+  tablets, demo-mode banner wraps instead of truncating.
 
 ## In progress
 
@@ -55,3 +61,8 @@ Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summ
 - Newer package majors (ML Kit 1.x, camera 0.12.2, google_fonts 9, permission_handler 13) need a
   newer Flutter/Dart SDK or AGP 9 – deliberately not upgraded mid-hackathon.
 - Sunset is computed for Munich assuming the device runs on Berlin time.
+- Not yet tested on a real Android phone (none connected during Phase 1) or on an iOS simulator/device.
+- Default Flutter launcher icon + splash screen still in place (polish pass).
+- "Outdoors" pill always uses the 🌤️ emoji regardless of weather (cosmetic).
+- `adb input swipe` in quick succession produces "inconsistent event" drops on the emulator – a test
+  harness artefact, not an app bug; use single gestures when scripting device checks.

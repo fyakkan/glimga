@@ -56,23 +56,18 @@ class WeatherHeader extends ConsumerWidget {
             child: Text(weatherLine, style: theme.textTheme.titleLarge),
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              InfoPill(label: '📅 $date'),
-              InfoPill(label: '🌇 ${s.sunsetAt(sunsetText)}'),
-            ],
-          ),
+          InfoPill(label: '📅 $date\n🌇 ${s.sunsetAt(sunsetText)}'),
           if (sourceNote != null) ...[
             const SizedBox(height: 8),
             Text('ⓘ $sourceNote', style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft)),
           ],
           if (demo.isActive) ...[
             const SizedBox(height: 12),
-            ActionChip(
-              avatar: const Icon(Icons.science_rounded, size: 22),
-              label: Text(s.demoActive),
+            // A button (not a chip) so the label wraps at large text sizes.
+            BigButton(
+              label: s.demoActive,
+              icon: Icons.science_rounded,
+              outlined: true,
               onPressed: () => ref.read(demoProvider.notifier).reset(),
             ),
           ],

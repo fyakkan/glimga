@@ -153,6 +153,7 @@ class AppStrings {
 
   String opensAt(String time) => _t('Öffnet um $time', 'Opens at $time');
   String openUntil(String time) => _t('Heute bis $time', 'Today until $time');
+  String get moreInfo => _t('Mehr Infos', 'More info');
   String get moreOnMuenchenDe => _t('Mehr auf muenchen.de', 'More on muenchen.de');
   String get linkFailed =>
       _t('Link konnte nicht geöffnet werden.', 'Could not open the link.');

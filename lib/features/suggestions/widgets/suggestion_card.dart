@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/links.dart';
@@ -50,8 +52,9 @@ String whyNowLine(AppStrings s, SuggestionContext ctx, Suggestion suggestion) {
   return '$weatherBit$darkBit → ${s.reason(suggestion.mainReason)}';
 }
 
-/// One suggestion. The body scrolls, so nothing overflows at large text
-/// sizes or on small phones.
+/// One suggestion as a glanceable card. It never scrolls (no nested
+/// scrolling inside the page); long content is clipped with a soft fade and
+/// everything is available in the details sheet ("More info").
 class SuggestionCard extends StatelessWidget {
   const SuggestionCard({
     super.key,
@@ -77,86 +80,92 @@ class SuggestionCard extends StatelessWidget {
     final s = AppStrings(language);
     final theme = Theme.of(buildContext);
     final sug = suggestion;
+    final tint = categoryTint(sug.category);
     final hint = phraseHint;
     final description = sug.description.resolve(language);
-    final opens = sug.opensAt;
-    final closes = sug.closesAt;
 
-    final body = SingleChildScrollView(
-      physics: const ClampingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
-                child: ExcludeSemantics(
-                  child: Text(categoryEmoji(sug.category), style: const TextStyle(fontSize: 32)),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  [s.categoryLabel(sug.category), if (sug.area.isNotEmpty) sug.area].join(' · '),
-                  style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
-                ),
-              ),
-            ],
+    void openDetails() => unawaited(
+          showSuggestionDetails(
+            buildContext,
+            suggestion: sug,
+            context: context,
+            language: language,
+            phraseHint: hint,
           ),
-          const SizedBox(height: 16),
-          Text(sug.title.resolve(language), style: theme.textTheme.headlineSmall),
+        );
+
+    final summary = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _CategoryRow(suggestion: sug, strings: s),
+        const SizedBox(height: 14),
+        Text(sug.title.resolve(language), style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 12),
+        _WhyNowBox(text: whyNowLine(s, context, sug)),
+        const SizedBox(height: 12),
+        _InfoPills(suggestion: sug, strings: s),
+        if (hint != null) ...[
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.surface.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(AppRadius.chip),
-            ),
-            child: Text(
-              '💡 ${whyNowLine(s, context, sug)}',
-              style: theme.textTheme.titleSmall,
-            ),
+          _PhraseBox(hint: hint, language: language),
+        ],
+        if (description.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(
+            description,
+            style: theme.textTheme.bodyMedium,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+        ],
+      ],
+    );
+
+    final body = Column(
+      children: [
+        Expanded(
+          child: Stack(
             children: [
-              InfoPill(label: '⏱ ${s.durationLabel(sug.durationMinutes)}'),
-              InfoPill(
-                label: sug.free ? '🎉 ${s.free}' : s.paid,
-                color: sug.free ? AppColors.glimmer : AppColors.surface,
+              // Never-scrolling viewport: clips instead of overflowing on
+              // small phones / large text, without stealing vertical drags.
+              Positioned.fill(
+                child: SingleChildScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+                  child: summary,
+                ),
               ),
-              InfoPill(label: sug.indoor ? '🏠 ${s.indoor}' : '🌤️ ${s.outdoor}'),
-              if (opens != null) InfoPill(label: '🕙 ${s.opensAt(opens.format())}')
-              else if (closes != null && sug.kind == SuggestionKind.event)
-                InfoPill(label: '🕙 ${s.openUntil(closes.format())}'),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 28,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [tint.withValues(alpha: 0), tint],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
-          if (description.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(description, style: theme.textTheme.bodyMedium),
-          ],
-          if (hint != null) ...[
-            const SizedBox(height: 14),
-            _PhraseBox(hint: hint, language: language),
-          ],
-          if (!sug.verified) ...[
-            const SizedBox(height: 10),
-            Text('ⓘ ${s.notVerified}', style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft)),
-          ],
-          if (sug.muenchenDeUrl.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            _MuenchenDeButton(url: sug.muenchenDeUrl, label: s.moreOnMuenchenDe, failed: s.linkFailed),
-          ],
-        ],
-      ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: openDetails,
+              icon: const Icon(Icons.info_outline_rounded),
+              label: Text(s.moreInfo),
+            ),
+          ),
+        ),
+      ],
     );
 
     final progress = swipeProgress.clamp(-100, 100) / 100;
@@ -165,7 +174,7 @@ class SuggestionCard extends StatelessWidget {
       label: sug.title.resolve(language),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: categoryTint(sug.category),
+          color: tint,
           borderRadius: BorderRadius.circular(AppRadius.card),
           boxShadow: const [
             BoxShadow(color: Color(0x1F000000), blurRadius: 24, offset: Offset(0, 10)),
@@ -173,26 +182,206 @@ class SuggestionCard extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.card),
-          child: Stack(
-            children: [
-              Positioned.fill(child: body),
-              if (progress.abs() > 0.05)
-                Positioned(
-                  top: 16,
-                  left: progress > 0 ? 16 : null,
-                  right: progress < 0 ? 16 : null,
-                  child: Opacity(
-                    opacity: progress.abs().clamp(0.0, 1.0),
-                    child: _SwipeStamp(
-                      label: progress > 0 ? '✓ ${s.illDoIt}' : '${s.nextCard} →',
-                      color: progress > 0 ? AppColors.success : AppColors.blue,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: openDetails,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: body),
+                  if (progress.abs() > 0.05)
+                    Positioned(
+                      top: 16,
+                      left: progress > 0 ? 16 : null,
+                      right: progress < 0 ? 16 : null,
+                      child: Opacity(
+                        opacity: progress.abs().clamp(0.0, 1.0),
+                        child: _SwipeStamp(
+                          label: progress > 0 ? '✓ ${s.illDoIt}' : '${s.nextCard} →',
+                          color: progress > 0 ? AppColors.success : AppColors.blue,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Everything about a suggestion, in a scrollable bottom sheet.
+Future<void> showSuggestionDetails(
+  BuildContext buildContext, {
+  required Suggestion suggestion,
+  required SuggestionContext context,
+  required AppLanguage language,
+  PhraseHint? phraseHint,
+}) {
+  return showModalBottomSheet<void>(
+    context: buildContext,
+    isScrollControlled: true,
+    builder: (_) => _SuggestionDetailsSheet(
+      suggestion: suggestion,
+      suggestionContext: context,
+      language: language,
+      phraseHint: phraseHint,
+    ),
+  );
+}
+
+class _SuggestionDetailsSheet extends StatelessWidget {
+  const _SuggestionDetailsSheet({
+    required this.suggestion,
+    required this.suggestionContext,
+    required this.language,
+    this.phraseHint,
+  });
+
+  final Suggestion suggestion;
+  final SuggestionContext suggestionContext;
+  final AppLanguage language;
+  final PhraseHint? phraseHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings(language);
+    final theme = Theme.of(context);
+    final sug = suggestion;
+    final hint = phraseHint;
+    final description = sug.description.resolve(language);
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.85;
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _CategoryRow(suggestion: sug, strings: s),
+                  const SizedBox(height: 14),
+                  Text(sug.title.resolve(language), style: theme.textTheme.headlineSmall),
+                  const SizedBox(height: 12),
+                  _WhyNowBox(text: whyNowLine(s, suggestionContext, sug)),
+                  const SizedBox(height: 12),
+                  _InfoPills(suggestion: sug, strings: s),
+                  if (description.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(description, style: theme.textTheme.bodyLarge),
+                  ],
+                  if (hint != null) ...[
+                    const SizedBox(height: 16),
+                    _PhraseBox(hint: hint, language: language),
+                  ],
+                  if (!sug.verified) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      'ⓘ ${s.notVerified}',
+                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+                    ),
+                  ],
+                  if (sug.muenchenDeUrl.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    _MuenchenDeButton(url: sug.muenchenDeUrl, label: s.moreOnMuenchenDe, failed: s.linkFailed),
+                  ],
+                  const SizedBox(height: 20),
+                  BigButton(label: s.close, onPressed: () => Navigator.of(context).maybePop()),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryRow extends StatelessWidget {
+  const _CategoryRow({required this.suggestion, required this.strings});
+
+  final Suggestion suggestion;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final sug = suggestion;
+    return Row(
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
+          child: ExcludeSemantics(
+            child: Text(categoryEmoji(sug.category), style: const TextStyle(fontSize: 30)),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(
+            [strings.categoryLabel(sug.category), if (sug.area.isNotEmpty) sug.area].join(' · '),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _WhyNowBox extends StatelessWidget {
+  const _WhyNowBox({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(AppRadius.chip),
+      ),
+      child: Text('💡 $text', style: Theme.of(context).textTheme.titleSmall),
+    );
+  }
+}
+
+class _InfoPills extends StatelessWidget {
+  const _InfoPills({required this.suggestion, required this.strings});
+
+  final Suggestion suggestion;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final sug = suggestion;
+    final s = strings;
+    final opens = sug.opensAt;
+    final closes = sug.closesAt;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        InfoPill(label: '⏱ ${s.durationLabel(sug.durationMinutes)}'),
+        InfoPill(
+          label: sug.free ? '🎉 ${s.free}' : s.paid,
+          color: sug.free ? AppColors.glimmer : AppColors.surface,
+        ),
+        InfoPill(label: sug.indoor ? '🏠 ${s.indoor}' : '🌤️ ${s.outdoor}'),
+        if (opens != null)
+          InfoPill(label: '🕙 ${s.opensAt(opens.format())}')
+        else if (closes != null && sug.kind == SuggestionKind.event)
+          InfoPill(label: '🕙 ${s.openUntil(closes.format())}'),
+      ],
     );
   }
 }

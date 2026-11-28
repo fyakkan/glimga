@@ -126,6 +126,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('"More info" opens the details sheet and closes again', (tester) async {
+    await _pumpApp(tester, size: const Size(390, 844));
+    await tester.tap(find.text('More info').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsOneWidget);
+    expect(find.textContaining('Dates not yet verified'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('onboarding: three steps lead to the Today screen', (tester) async {
     await _pumpApp(tester, size: const Size(390, 844), onboarded: false);
     expect(find.byType(OnboardingScreen), findsOneWidget);
