@@ -1,5 +1,6 @@
 import '../../core/json.dart';
 import 'common.dart';
+import 'place.dart';
 
 /// A dated happening such as a Christmas market or a summer festival.
 class CityEvent {
@@ -21,6 +22,7 @@ class CityEvent {
     this.phraseHint,
     this.muenchenDeUrl = '',
     this.verified = false,
+    this.photo = PlacePhoto.none,
   });
 
   /// Returns `null` when id, name or a valid date range is missing.
@@ -50,6 +52,7 @@ class CityEvent {
       phraseHint: PhraseHint.fromJson(json['phrase_hint']),
       muenchenDeUrl: readMuenchenDeUrl(json, 'muenchen_de_url'),
       verified: readBool(json, 'verified'),
+      photo: PlacePhoto.fromJson(json['photo']),
     );
   }
 
@@ -74,6 +77,9 @@ class CityEvent {
 
   /// `false` until a human has checked the real dates and hours.
   final bool verified;
+
+  /// Bundled photo with attribution ([PlacePhoto.none] when none was found).
+  final PlacePhoto photo;
 
   /// True if the event runs on the calendar day of [now] and is not closed
   /// that weekday. Opening hours are checked by the suggestion engine.

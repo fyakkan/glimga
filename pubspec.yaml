@@ -79,6 +79,8 @@ flutter:
     - assets/data/
     # Bundled place photos (tools/place_photos), so cards never need the network.
     - assets/images/places/
+    - assets/images/events/
+    - assets/images/fallback/
     # Nunito TTFs, picked up by google_fonts so no font is fetched at runtime.
     - assets/google_fonts/
 

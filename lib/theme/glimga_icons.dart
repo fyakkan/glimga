@@ -15,6 +15,8 @@ abstract final class GlimgaIcons {
   static const next = Symbols.arrow_forward_rounded;
   static const skipCard = Symbols.arrow_back_rounded;
   static const favorite = Symbols.favorite_rounded;
+  static const bookmark = Symbols.bookmark_rounded;
+  static const location = Symbols.location_on_rounded;
   static const info = Symbols.info_rounded;
   static const lightbulb = Symbols.lightbulb_rounded;
   static const duration = Symbols.schedule_rounded;

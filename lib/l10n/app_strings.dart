@@ -134,7 +134,11 @@ class AppStrings {
   }
 
   String opensAt(String time) => _t('Öffnet um $time', 'Opens at $time');
-  String openUntil(String time) => _t('Heute bis $time', 'Today until $time');
+  String openUntil(String time) => _t('Geöffnet bis $time', 'Open until $time');
+  String get anytime => _t('Jederzeit', 'Anytime');
+  String get saveIdea => _t('Merken', 'Save');
+  String get savedIdea => _t('Gemerkt', 'Saved');
+  String get removedSaved => _t('Nicht mehr gemerkt.', 'Removed from saved ideas.');
   String get moreInfo => _t('Mehr Infos', 'More info');
   String get moreOnMuenchenDe => _t('Mehr auf muenchen.de', 'More on muenchen.de');
   String get linkFailed =>

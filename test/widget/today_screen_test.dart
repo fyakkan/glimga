@@ -35,7 +35,7 @@ void main() {
     await pumpGlimga(tester, size: const Size(320, 640), textScale: 1.3);
     expect(find.byType(SuggestionCard), findsWidgets);
     // Scroll through the whole page to lay out everything.
-    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -2000));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -64,10 +64,12 @@ void main() {
 
   testWidgets('"More info" opens the details sheet and closes again', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844));
-    await tester.tap(find.text('More info').first);
+    await tester.tap(find.text('More info').hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
     expect(find.textContaining('Dates not yet verified'), findsOneWidget);
+    await tester.ensureVisible(find.text('Close'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsNothing);
@@ -76,12 +78,12 @@ void main() {
 
   testWidgets('dragging down on the More info sheet content closes the sheet', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844));
-    await tester.tap(find.text('More info').first);
+    await tester.tap(find.text('More info').hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
 
-    // Drag on the content (the "not verified" line), not on the handle.
-    await tester.drag(find.textContaining('Dates not yet verified'), const Offset(0, 700));
+    // Drag on the content (the photo credit), not on the handle.
+    await tester.drag(find.byKey(const Key('photo-attribution')), const Offset(0, 700));
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsNothing);
     expect(tester.takeException(), isNull);

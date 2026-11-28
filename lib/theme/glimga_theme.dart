@@ -52,6 +52,30 @@ abstract final class GlimgaColors {
 
   static const success = Color(0xFF2E7D4F);
   static const error = Color(0xFFB3261E);
+
+  /// Text and icons on photos (always on a [photoScrim] of at least
+  /// [GlimgaPhoto.scrimUnderText] opacity, see test/photos).
+  static const onPhoto = Color(0xFFFFFFFF);
+
+  /// Base colour of the dark gradient over photos.
+  static const photoScrim = Color(0xFF000000);
+}
+
+/// Dark scrims that keep white text readable on any photo.
+abstract final class GlimgaPhoto {
+  /// Minimum scrim opacity wherever text sits on a photo. Even on a pure
+  /// white pixel this gives white text 6.2:1 (WCAG AA needs 4.5:1).
+  static const double scrimUnderText = 0.62;
+
+  /// Scrim opacity at the very bottom of a card.
+  static const double scrimBottom = 0.8;
+
+  /// Chips and round buttons floating on a photo (white on it: >= 4.5:1
+  /// on a pure white pixel).
+  static const double chip = 0.6;
+
+  /// The "why now" chip and the save button background.
+  static Color get chipColor => GlimgaColors.photoScrim.withValues(alpha: chip);
 }
 
 // ---------------------------------------------------------------------------
@@ -74,6 +98,9 @@ abstract final class GlimgaRadius {
 
   /// Cards, chips, secondary buttons, icon tiles.
   static const double md = 12;
+
+  /// Full-bleed photo cards (Today deck).
+  static const double lg = 22;
 
   /// Primary call to action.
   static const double pill = 999;
@@ -117,6 +144,12 @@ abstract final class GlimgaText {
 
   /// Section titles.
   static final title = _f(24, FontWeight.w700, height: 1.15, spacing: -0.5);
+
+  /// Titles on a photo card (white on the scrim).
+  static final photoTitle = _f(26, FontWeight.w800, height: 1.15, spacing: -0.5).copyWith(color: GlimgaColors.onPhoto);
+
+  /// Meta text on a photo card (white on the scrim).
+  static final photoMeta = _f(16, FontWeight.w600, height: 1.3).copyWith(color: GlimgaColors.onPhoto);
 
   /// Card titles.
   static final cardTitle = _f(22, FontWeight.w700, height: 1.2, spacing: -0.25);

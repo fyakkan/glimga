@@ -9,6 +9,11 @@
 //   dart run tools/place_photos/fetch_place_photos.dart id1 id2    (pick + bundle, only these)
 //   dart run tools/place_photos/fetch_place_photos.dart --bundle   (NO new picks: re-download
 //                                                                   the photos already chosen)
+//   dart run tools/place_photos/fetch_place_photos.dart --events   (same for events.json ->
+//                                                                   assets/images/events/, max 1000 px)
+//   dart run tools/place_photos/fetch_place_photos.dart --fallbacks (general Munich photos ->
+//                                                                   assets/images/fallback/, prints the
+//                                                                   Dart entries for lib/data/fallback_photos.dart)
 //
 // Wikimedia's User-Agent policy wants contact info. Default: the project's
 // repository URL; override with GLIMGA_CONTACT=<url or e-mail>.
@@ -37,8 +42,13 @@ const _defaultContact = 'https://github.com/fyakkan/glimga';
 final _userAgent = 'GlimgaPlacePhotos/0.2 (${Platform.environment['GLIMGA_CONTACT'] ?? _defaultContact}; '
     'hackaTUM 2026 student project; offline data script) dart:io';
 const _placesPath = 'assets/data/places.json';
+const _eventsPath = 'assets/data/events.json';
 const _assetDir = 'assets/images/places';
+const _eventAssetDir = 'assets/images/events';
+const _fallbackAssetDir = 'assets/images/fallback';
+// Places were bundled at 800 px; events and fallbacks fill a whole card, so 1000 px.
 const _maxWidth = 800;
+const _maxWidthLarge = 1000;
 const _jpegQuality = 80;
 // Wikimedia snaps thumbnails to standard widths (800 is served as 960).
 const _thumbWidths = [800, 960];
@@ -80,6 +90,51 @@ const Map<String, List<String>> articles = {
   'karlsplatz-brunnen': ['Karlsplatz (München)'],
   'maximilianeum': ['Maximilianeum'],
   'friedensengel': ['Friedensdenkmal (München)'],
+};
+
+/// Event id -> German Wikipedia article titles (lead image), like [articles].
+const Map<String, List<String>> eventArticles = {
+  'christkindlmarkt-marienplatz': ['Münchner Christkindlmarkt'],
+  'tollwood-sommer': ['Tollwood-Festival', 'Tollwood'],
+  'oktoberfest': ['Oktoberfest'],
+  'jakobidult': ['Auer Dult'],
+  'kocherlball': ['Kocherlball'],
+};
+
+/// Files a human looked at and rejected (wrong subject, wrong season or
+/// people as the main subject). Never picked again.
+const Set<String> rejectedFiles = {
+  'Residenz München Weihnachtsdorf 01.jpg', // entrance hall with a Covid sign, no Christmas village
+  'Tollwood,_Múnich,_Alemania,_2012-07-15,_DD_02.jpg', // summer festival site, not the winter one
+  'Kocherlball.jpg', // dancing people are the main subject
+  '10 m hohe Traube aus Riesenweihnachtskugeln (11547305135).jpg', // art filter + watermark
+};
+
+/// Event-specific overrides of [rejectedFiles]: the summer Tollwood photo
+/// is right for the summer festival.
+const Map<String, Set<String>> allowedFiles = {
+  'tollwood-sommer': {'Tollwood,_Múnich,_Alemania,_2012-07-15,_DD_02.jpg'},
+};
+
+/// Commons searches for events without a usable article lead image.
+const Map<String, String> eventSearches = {
+  'weihnachtsdorf-residenz': 'Weihnachtsdorf Kaiserhof Residenz München',
+  'tollwood-winter': 'Tollwood Winterfestival Theresienwiese',
+  'mittelaltermarkt-wittelsbacherplatz': 'Mittelaltermarkt Wittelsbacherplatz',
+  'christkindlmarkt-chinesischer-turm': 'Chinesischer Turm Weihnachtsmarkt München',
+  'pink-christmas': 'Pink Christmas Stephansplatz München',
+  'weihnachtsmarkt-haidhausen': 'Weißenburger Platz Weihnachtsmarkt',
+  'eiszauber-karlsplatz': 'Münchner Eiszauber',
+};
+
+/// General Munich photos used when a card has no own photo. Searches are
+/// specific so the first free, people-free hit shows the landmark itself.
+const Map<String, String> fallbackSearches = {
+  'munich-frauenkirche-skyline': 'Munich skyline Frauenkirche',
+  'munich-monopteros': 'Monopteros Englischer Garten Herbst',
+  'munich-isar': 'Isar München Reichenbachbrücke',
+  'munich-olympiapark': 'Olympiapark Olympiaturm Olympiasee',
+  'munich-marienplatz': 'Marienplatz Neues Rathaus München',
 };
 
 /// Commons searches for places where the article's lead image does not
@@ -235,7 +290,7 @@ Future<Uint8List?> _download(String url) async {
 
 /// Downloads [photo], scales it to at most [_maxWidth] px wide, saves it as
 /// JPEG and returns the asset path (null when anything fails).
-Future<String?> bundlePhoto(String placeId, Photo photo) async {
+Future<String?> bundlePhoto(String placeId, Photo photo, {String dir = _assetDir, int maxWidth = _maxWidth}) async {
   final bytes = await _download(photo.imageUrl);
   if (bytes == null) return null;
   final decoded = img.decodeImage(bytes);
@@ -246,15 +301,15 @@ Future<String?> bundlePhoto(String placeId, Photo photo) async {
   // Max 800 px wide; tall photos also max 800 px high (cards crop to a wide
   // band anyway, so extra height is only bytes).
   final img.Image scaled;
-  if (decoded.height > decoded.width && decoded.height > _maxWidth) {
-    scaled = img.copyResize(decoded, height: _maxWidth, interpolation: img.Interpolation.average);
-  } else if (decoded.width > _maxWidth) {
-    scaled = img.copyResize(decoded, width: _maxWidth, interpolation: img.Interpolation.average);
+  if (decoded.height > decoded.width && decoded.height > maxWidth) {
+    scaled = img.copyResize(decoded, height: maxWidth, interpolation: img.Interpolation.average);
+  } else if (decoded.width > maxWidth) {
+    scaled = img.copyResize(decoded, width: maxWidth, interpolation: img.Interpolation.average);
   } else {
     scaled = decoded;
   }
-  final path = '$_assetDir/$placeId.jpg';
-  await Directory(_assetDir).create(recursive: true);
+  final path = '$dir/$placeId.jpg';
+  await Directory(dir).create(recursive: true);
   await File(path).writeAsBytes(img.encodeJpg(scaled, quality: _jpegQuality));
   stdout.writeln('  saved $path (${scaled.width}x${scaled.height}, ${(File(path).lengthSync() / 1024).round()} KB)');
   return path;
@@ -367,18 +422,23 @@ Future<List<String>> _searchFiles(String query) async {
   ];
 }
 
-Future<Photo?> findPhoto(String placeId) async {
-  if (skip.contains(placeId)) {
+Future<Photo?> findPhoto(
+  String placeId, {
+  Map<String, List<String>> articleMap = articles,
+  Map<String, String> searchMap = searches,
+  Set<String> skipIds = skip,
+}) async {
+  if (skipIds.contains(placeId)) {
     stdout.writeln('  skipped after human review (see `skip`)');
     return null;
   }
-  final search = searches[placeId];
+  final search = searchMap[placeId];
   final candidates = <String>[];
   if (search != null) {
     candidates.addAll(await _searchFiles(search));
     stdout.writeln('  search "$search": ${candidates.length} files');
   } else {
-    for (final title in articles[placeId] ?? const <String>[]) {
+    for (final title in articleMap[placeId] ?? const <String>[]) {
       final file = await _leadImage(title);
       if (file == null) {
         stderr.writeln('  no free lead image for "$title"');
@@ -388,6 +448,10 @@ Future<Photo?> findPhoto(String placeId) async {
     }
   }
   for (final file in candidates) {
+    if (rejectedFiles.contains(file) && !(allowedFiles[placeId]?.contains(file) ?? false)) {
+      stdout.writeln('  rejected by a human: $file');
+      continue;
+    }
     stdout.writeln('  candidate: $file');
     for (final width in _thumbWidths) {
       final photo = await _commonsPhoto(file, width);
@@ -422,7 +486,64 @@ String writePhoto(String source, String placeId, Map<String, String> photo) {
   return source.replaceRange(start, end, block);
 }
 
+/// Picks + bundles one photo per event in events.json (same rules).
+Future<void> _events(List<String> ids) async {
+  final file = File(_eventsPath);
+  var source = await file.readAsString();
+  final items = _map(jsonDecode(source))['items'];
+  if (items is! List) throw StateError('events.json has no items');
+  final missing = <String>[];
+  for (final item in items) {
+    final id = _str(_map(item)['id']);
+    if (id.isEmpty || (ids.isNotEmpty && !ids.contains(id))) continue;
+    stdout.writeln(id);
+    final photo = await findPhoto(id, articleMap: eventArticles, searchMap: eventSearches, skipIds: const {});
+    final asset = photo == null ? null : await bundlePhoto(id, photo, dir: _eventAssetDir, maxWidth: _maxWidthLarge);
+    if (photo != null && asset != null) {
+      stdout.writeln('  OK ${photo.licence} – ${photo.author}');
+      source = writePhoto(source, id, _photoJson(asset, photo));
+    } else {
+      missing.add(id);
+      source = writePhoto(source, id, _emptyPhoto);
+    }
+  }
+  jsonDecode(source);
+  await file.writeAsString(source);
+  stdout.writeln('\nEvents without a photo: ${missing.join(', ')}');
+}
+
+/// Bundles the general Munich fallback photos and prints Dart entries.
+Future<void> _fallbacks(List<String> ids) async {
+  final lines = <String>[];
+  for (final id in fallbackSearches.keys) {
+    if (ids.isNotEmpty && !ids.contains(id)) continue;
+    stdout.writeln(id);
+    final photo = await findPhoto(id, articleMap: const {}, searchMap: fallbackSearches, skipIds: const {});
+    final asset = photo == null ? null : await bundlePhoto(id, photo, dir: _fallbackAssetDir, maxWidth: _maxWidthLarge);
+    if (photo == null || asset == null) {
+      stdout.writeln('  NO PHOTO');
+      continue;
+    }
+    lines.add('  PlacePhoto(imageAsset: ${jsonEncode(asset)}, author: ${jsonEncode(photo.author)}, '
+        'licence: ${jsonEncode(photo.licence)}, sourceUrl: ${jsonEncode(photo.sourceUrl)}),');
+  }
+  stdout.writeln('\n--- Dart entries ---\n${lines.join('\n')}');
+}
+
 Future<void> main(List<String> args) async {
+  final ids0 = args.where((a) => !a.startsWith('--')).toList();
+  if (args.contains('--events')) {
+    stdout.writeln('User-Agent: $_userAgent');
+    await _events(ids0);
+    _client.close();
+    return;
+  }
+  if (args.contains('--fallbacks')) {
+    stdout.writeln('User-Agent: $_userAgent');
+    await _fallbacks(ids0);
+    _client.close();
+    return;
+  }
   final bundleOnly = args.contains('--bundle');
   final ids = args.where((a) => !a.startsWith('--')).toList();
   stdout.writeln('User-Agent: $_userAgent');

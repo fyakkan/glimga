@@ -83,7 +83,7 @@ class PlacePhoto {
 
   static const none = PlacePhoto();
 
-  static final _assetPattern = RegExp(r'^assets/images/places/[a-z0-9-]+\.jpg$');
+  static final _assetPattern = RegExp(r'^assets/images/(places|events|fallback)/[a-z0-9-]+\.jpg$');
 
   /// Accepts only a bundled asset path and a Commons source page; a photo
   /// without author or licence is dropped (attribution is required).

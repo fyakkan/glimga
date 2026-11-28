@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/links.dart';
 import '../../../core/sun.dart';
+import '../../../core/widgets/glimga_pressable.dart';
 import '../../../core/widgets/glimga_sheet.dart';
 import '../../../core/widgets/glimga_widgets.dart';
 import '../../../core/widgets/place_photo.dart';
@@ -13,6 +15,7 @@ import '../../../l10n/app_strings.dart';
 import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../engine/suggestion_models.dart';
+import '../suggestions_controller.dart';
 
 /// "Dry, 4 °C, getting dark → perfect weather for mulled wine & lights".
 String whyNowLine(AppStrings s, SuggestionContext ctx, Suggestion suggestion) {
@@ -27,10 +30,25 @@ String whyNowLine(AppStrings s, SuggestionContext ctx, Suggestion suggestion) {
   return '$weatherBit$darkBit → ${s.reason(suggestion.mainReason)}';
 }
 
-/// One suggestion as a glanceable card (kit "horizontal card" structure:
-/// flat white, 1.5 px border, 12 px radius). It never scrolls inside the
-/// page; long content is clipped with a fade and everything is available in
-/// the details sheet.
+/// What the card says about timing: exact hours only for places and
+/// verified events, "Usually in Advent" for unverified events, otherwise
+/// "Anytime".
+String cardTimeInfo(AppStrings s, Suggestion sug) {
+  final opens = sug.opensAt;
+  final closes = sug.closesAt;
+  final month = sug.startMonth;
+  if (sug.kind == SuggestionKind.event && !sug.verified) {
+    return month != null ? s.usualTime(month) : s.anytime;
+  }
+  if (opens != null) return s.opensAt(opens.format());
+  if (closes != null) return s.openUntil(closes.format());
+  return s.anytime;
+}
+
+/// One suggestion as a full-bleed photo card: the photo fills the rounded
+/// card, a dark gradient at the bottom carries the white title, area and
+/// timing; the "why now" chip and the save button float on top. It never
+/// scrolls; everything else is in "More info".
 class SuggestionCard extends StatelessWidget {
   const SuggestionCard({
     super.key,
@@ -45,7 +63,7 @@ class SuggestionCard extends StatelessWidget {
   final SuggestionContext context;
   final AppLanguage language;
 
-  /// Shown only for non-locals; resolved by the stack.
+  /// Shown only for non-locals (in "More info"); resolved by the stack.
   final PhraseHint? phraseHint;
 
   /// -100 (left) .. 100 (right) while dragging, for the feedback stamp.
@@ -56,123 +74,317 @@ class SuggestionCard extends StatelessWidget {
     final s = AppStrings(language);
     final sug = suggestion;
     final hint = phraseHint;
-    final description = sug.description.resolve(language);
+    final title = sug.title.resolve(language);
 
     void openDetails() => unawaited(
       showSuggestionDetails(buildContext, suggestion: sug, context: context, language: language, phraseHint: hint),
     );
 
-    final summary = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SuggestionCategoryRow(suggestion: sug, strings: s),
-        const SizedBox(height: GlimgaSpace.lg),
-        Text(sug.title.resolve(language), style: GlimgaText.cardTitle),
-        const SizedBox(height: GlimgaSpace.md),
-        InfoTip(text: whyNowLine(s, context, sug)),
-        const SizedBox(height: GlimgaSpace.md),
-        SuggestionMeta(suggestion: sug, strings: s),
-        if (hint != null) ...[const SizedBox(height: GlimgaSpace.md), _PhraseBox(hint: hint, language: language)],
-        if (description.isNotEmpty) ...[
-          const SizedBox(height: GlimgaSpace.md),
-          Text(description, style: GlimgaText.body, maxLines: 3, overflow: TextOverflow.ellipsis),
-        ],
-      ],
-    );
-
-    // The photo band follows the card height (fixed by the stack), so small
-    // phones keep room for the title and the "why now" box.
-    final body = LayoutBuilder(
-      builder: (context, c) => Column(
-        children: [
-          _CardPhotoBand(
-            suggestion: sug,
-            language: language,
-            height: cardPhotoHeight(c.maxHeight, hasPhoto: !sug.photo.isEmpty),
-          ),
-          Expanded(
-            child: Stack(
+    final progress = swipeProgress.clamp(-100, 100) / 100;
+    return Semantics(
+      container: true,
+      label: title,
+      onTap: openDetails,
+      onTapHint: s.moreInfo,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(GlimgaRadius.lg),
+        child: LayoutBuilder(
+          builder: (_, c) {
+            // Short cards (small phone, large text) keep the buttons below
+            // visible: fewer title lines, a shorter fade, a one-line chip.
+            final compact = c.maxHeight.isFinite && c.maxHeight < 380;
+            // Very short (360 dp phone, German, 1.3x): no chip and no link
+            // row; tapping the card still opens "More info".
+            final tiny = c.maxHeight.isFinite && c.maxHeight < 270;
+            return Stack(
+              fit: StackFit.expand,
               children: [
-                // Deliberately non-scrolling viewport: clips instead of
-                // overflowing and never steals vertical drags from the page.
-                Positioned.fill(
-                  child: SingleChildScrollView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.sm),
-                    child: summary,
+                ColoredBox(
+                  color: GlimgaColors.ink,
+                  child: PlacePhotoView(
+                    key: Key('card-photo-${sug.id}'),
+                    photo: sug.photo,
+                    fallbackIcon: GlimgaIcons.category(sug.category),
+                    semanticLabel: sug.photo.isEmpty ? null : s.photoOf(title),
                   ),
                 ),
-                const Positioned(
+                // Soft look over the lower ~45 % of every photo.
+                Positioned(
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  height: 28,
+                  height: c.maxHeight.isFinite ? c.maxHeight * 0.45 : 200,
                   child: IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [Color(0x00FFFFFF), GlimgaColors.surface],
+                          colors: [
+                            GlimgaColors.photoScrim.withValues(alpha: 0),
+                            GlimgaColors.photoScrim.withValues(alpha: GlimgaPhoto.scrimBottom * 0.6),
+                          ],
                         ),
                       ),
                     ),
                   ),
                 ),
+                // Tap anywhere on the photo for details ("More info" below
+                // is the visible, accessible way).
+                Positioned.fill(
+                  child: ExcludeSemantics(
+                    child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: openDetails),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: _CardBottom(
+                    title: title,
+                    area: sug.area,
+                    time: cardTimeInfo(s, sug),
+                    moreInfo: s.moreInfo,
+                    compact: compact,
+                    showMoreInfo: !tiny,
+                    onMoreInfo: openDetails,
+                  ),
+                ),
+                Positioned(
+                  top: GlimgaSpace.md,
+                  left: GlimgaSpace.md,
+                  right: GlimgaSpace.md,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: tiny
+                              ? null
+                              : _WhyNowChip(text: whyNowLine(s, context, sug), maxLines: compact ? 1 : 2),
+                        ),
+                      ),
+                      const SizedBox(width: GlimgaSpace.sm),
+                      SaveIdeaButton(id: sug.id, strings: s),
+                    ],
+                  ),
+                ),
+                if (progress.abs() > 0.05)
+                  Center(
+                    child: Opacity(
+                      opacity: progress.abs().clamp(0.0, 1.0),
+                      child: _SwipeStamp(
+                        label: progress > 0 ? s.illDoIt : s.nextCard,
+                        icon: progress > 0 ? GlimgaIcons.favorite : GlimgaIcons.skipCard,
+                        color: progress > 0 ? GlimgaColors.success : GlimgaColors.ink,
+                      ),
+                    ),
+                  ),
               ],
-            ),
-          ),
-          const ColoredBox(
-            color: GlimgaColors.border,
-            child: SizedBox(height: 1.5, width: double.infinity),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: GlimgaButton(
-                label: s.moreInfo,
-                icon: GlimgaIcons.info,
-                kind: GlimgaButtonKind.link,
-                expand: false,
-                onPressed: openDetails,
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Title, area + timing and "More info" on a scrim that is at least
+/// [GlimgaPhoto.scrimUnderText] dark wherever text sits, whatever its height.
+class _CardBottom extends StatelessWidget {
+  const _CardBottom({
+    required this.title,
+    required this.area,
+    required this.time,
+    required this.moreInfo,
+    required this.compact,
+    required this.showMoreInfo,
+    required this.onMoreInfo,
+  });
+
+  final String title;
+  final String area;
+  final String time;
+  final String moreInfo;
+  final bool compact;
+  final bool showMoreInfo;
+  final VoidCallback onMoreInfo;
+
+  @override
+  Widget build(BuildContext context) {
+    const under = GlimgaPhoto.scrimUnderText;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        IgnorePointer(
+          child: SizedBox(
+            height: compact ? 32 : 56,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    GlimgaColors.photoScrim.withValues(alpha: 0),
+                    GlimgaColors.photoScrim.withValues(alpha: under),
+                  ],
+                ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-
-    final progress = swipeProgress.clamp(-100, 100) / 100;
-    return Semantics(
-      container: true,
-      label: sug.title.resolve(language),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: GlimgaColors.surface,
-          borderRadius: BorderRadius.circular(GlimgaRadius.md),
-          border: Border.all(color: GlimgaColors.border, width: GlimgaSize.cardBorder),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(GlimgaRadius.md),
-          child: Stack(
-            children: [
-              Positioned.fill(child: body),
-              if (progress.abs() > 0.05)
-                Positioned(
-                  top: GlimgaSpace.lg,
-                  left: progress > 0 ? GlimgaSpace.lg : null,
-                  right: progress < 0 ? GlimgaSpace.lg : null,
-                  child: Opacity(
-                    opacity: progress.abs().clamp(0.0, 1.0),
-                    child: _SwipeStamp(
-                      label: progress > 0 ? s.illDoIt : s.nextCard,
-                      icon: progress > 0 ? GlimgaIcons.favorite : GlimgaIcons.skipCard,
-                      color: progress > 0 ? GlimgaColors.success : GlimgaColors.ink,
+        DecoratedBox(
+          key: const Key('card-scrim'),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                GlimgaColors.photoScrim.withValues(alpha: under),
+                GlimgaColors.photoScrim.withValues(alpha: GlimgaPhoto.scrimBottom),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, 0, GlimgaSpace.lg, GlimgaSpace.xs),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  key: const Key('card-title'),
+                  style: GlimgaText.photoTitle,
+                  maxLines: compact ? 2 : 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: GlimgaSpace.sm),
+                // Area on the left, timing on the right edge; each may take
+                // up to half the width and ellipsizes beyond that.
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (area.isNotEmpty)
+                      Flexible(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(GlimgaIcons.location, size: 20, color: GlimgaColors.onPhoto),
+                            const SizedBox(width: GlimgaSpace.xs),
+                            Flexible(
+                              child: Text(
+                                area,
+                                style: GlimgaText.photoMeta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    const SizedBox(width: GlimgaSpace.md),
+                    Flexible(
+                      child: Text(
+                        time,
+                        key: const Key('card-time'),
+                        style: GlimgaText.photoMeta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ],
+                ),
+                if (!showMoreInfo) const SizedBox(height: GlimgaSpace.md),
+                if (showMoreInfo)
+                  GlimgaPressable(
+                    onTap: onMoreInfo,
+                    semanticLabel: moreInfo,
+                    child: SizedBox(
+                      height: GlimgaSize.minTap,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(GlimgaIcons.info, size: 20, color: GlimgaColors.onPhoto),
+                          const SizedBox(width: GlimgaSpace.xs + 2),
+                          Text(
+                            moreInfo,
+                            style: GlimgaText.photoMeta.copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationColor: GlimgaColors.onPhoto,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Dry, 4 °C → perfect weather for mulled wine & lights" on the photo.
+class _WhyNowChip extends StatelessWidget {
+  const _WhyNowChip({required this.text, required this.maxLines});
+
+  final String text;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('card-why-now'),
+      padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.md, vertical: GlimgaSpace.sm),
+      decoration: BoxDecoration(color: GlimgaPhoto.chipColor, borderRadius: BorderRadius.circular(GlimgaRadius.md)),
+      child: Text(text, style: GlimgaText.photoMeta, maxLines: maxLines, overflow: TextOverflow.ellipsis),
+    );
+  }
+}
+
+/// Round bookmark on the photo: saves the idea (same list as "I'll do it"),
+/// filled when saved; tapping again removes it.
+class SaveIdeaButton extends ConsumerWidget {
+  const SaveIdeaButton({super.key, required this.id, required this.strings});
+
+  final String id;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final saved = ref.watch(savedProvider.select((list) => list.contains(id)));
+    return Semantics(
+      button: true,
+      toggled: saved,
+      label: saved ? strings.savedIdea : strings.saveIdea,
+      excludeSemantics: true,
+      child: GlimgaPressable(
+        key: Key('card-save-$id'),
+        onTap: () {
+          final notifier = ref.read(savedProvider.notifier);
+          if (saved) {
+            unawaited(notifier.remove(id));
+            showGlimgaToast(context, strings.removedSaved, icon: GlimgaIcons.bookmark);
+          } else {
+            unawaited(notifier.save(id));
+            showGlimgaToast(context, strings.savedSnack, icon: GlimgaIcons.bookmark);
+          }
+        },
+        child: Container(
+          width: GlimgaSize.minTap,
+          height: GlimgaSize.minTap,
+          decoration: BoxDecoration(color: GlimgaPhoto.chipColor, shape: BoxShape.circle),
+          child: Icon(
+            GlimgaIcons.bookmark,
+            key: Key(saved ? 'card-saved-icon' : 'card-save-icon'),
+            size: 26,
+            fill: saved ? 1 : 0,
+            color: GlimgaColors.onPhoto,
           ),
         ),
       ),
@@ -267,38 +479,6 @@ class _SuggestionDetailsSheet extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Height of the photo band for a card of [cardHeight]. Small cards (small
-/// phone at large text) get no band – the photo stays in "More info" – so
-/// the title and the "why now" box keep their room. Without a photo URL
-/// (e.g. events) only a slim drawn strip is shown.
-double cardPhotoHeight(double cardHeight, {required bool hasPhoto}) {
-  if (!cardHeight.isFinite || cardHeight < 340) return 0;
-  if (!hasPhoto) return 44;
-  return (cardHeight * 0.3).clamp(90.0, 170.0);
-}
-
-/// Photo band at the top of a card (fallback drawing when there is none).
-class _CardPhotoBand extends StatelessWidget {
-  const _CardPhotoBand({required this.suggestion, required this.language, required this.height});
-
-  final Suggestion suggestion;
-  final AppLanguage language;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    if (height <= 0) return const SizedBox.shrink();
-    final s = AppStrings(language);
-    return PlacePhotoView(
-      key: Key('card-photo-${suggestion.id}'),
-      photo: suggestion.photo,
-      fallbackIcon: GlimgaIcons.category(suggestion.category),
-      height: height,
-      semanticLabel: suggestion.photo.isEmpty ? null : s.photoOf(suggestion.title.resolve(language)),
     );
   }
 }

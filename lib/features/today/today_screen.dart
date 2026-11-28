@@ -26,6 +26,38 @@ class TodayScreen extends ConsumerStatefulWidget {
 }
 
 class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingObserver {
+  final GlobalKey _topBarKey = GlobalKey();
+  final GlobalKey _headerKey = GlobalKey();
+  double? _topBarHeight;
+  double? _headerHeight;
+  bool _measureScheduled = false;
+
+  /// Measures the top bar and the weather header after layout so the deck
+  /// can take exactly the rest of the screen (text scale, language and
+  /// weather text all change their height).
+  void _scheduleMeasure() {
+    if (_measureScheduled) return;
+    _measureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureScheduled = false;
+      if (!mounted) return;
+      double? heightOf(GlobalKey key) {
+        final box = key.currentContext?.findRenderObject();
+        return box is RenderBox && box.hasSize ? box.size.height : null;
+      }
+
+      final top = heightOf(_topBarKey);
+      final header = heightOf(_headerKey);
+      bool changed(double? a, double? b) => a != null && (b == null || (a - b).abs() > 1);
+      if (changed(top, _topBarHeight) || changed(header, _headerHeight)) {
+        setState(() {
+          _topBarHeight = top ?? _topBarHeight;
+          _headerHeight = header ?? _headerHeight;
+        });
+      }
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -60,21 +92,34 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           // Decide on the space we actually get (next to the rail on tablets).
           final wide = constraints.maxWidth >= Breakpoints.medium;
           final viewHeight = constraints.maxHeight;
-          // Keep Next / "I'll do it" visible without scrolling: on phones the
-          // header sits above the card, on tablets it moves to the right
-          // column so the card can use almost the full height.
-          final cardHeight = wide
-              ? (viewHeight - 240).clamp(360.0, 640.0)
-              // Header + buttons need ~330 dp at 1.0x and ~490 dp at 1.3x.
-              : (viewHeight - (330 + 530 * (textScale.clamp(1.0, 1.3) - 1))).clamp(300.0, 540.0);
+          // The deck (card + hint + Next / "I'll do it") fills the screen
+          // below the header, so the buttons are always visible without
+          // scrolling: the card shrinks, never the buttons. The header
+          // height is measured after the first frame (estimated before).
+          final topBar = _topBarHeight ?? 64;
+          final header = _headerHeight ?? 150 * textScale.clamp(1.0, 1.8);
+          final stackHeight = wide
+              ? (viewHeight - topBar - GlimgaSpace.sm - gap).clamp(480.0, 780.0)
+              : (viewHeight - topBar - GlimgaSpace.sm - header - gap * 2).clamp(300.0, 700.0);
+          _scheduleMeasure();
 
-          final stack = SuggestionStack(height: cardHeight);
+          final stack = SuggestionStack(height: stackHeight);
 
           final Widget body = wide
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(flex: 6, child: FadeSlideIn(child: stack)),
+                    // A sensible card width: photos are never stretched.
+                    Expanded(
+                      flex: 6,
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: FadeSlideIn(child: stack),
+                        ),
+                      ),
+                    ),
                     SizedBox(width: context.gutter * 1.5),
                     const Expanded(
                       flex: 5,
@@ -96,7 +141,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const FadeSlideIn(child: WeatherHeader()),
+                    FadeSlideIn(
+                      child: KeyedSubtree(key: _headerKey, child: const WeatherHeader()),
+                    ),
                     SizedBox(height: gap),
                     FadeSlideIn(delay: const Duration(milliseconds: 60), child: stack),
                     SizedBox(height: gap),
@@ -119,7 +166,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const _TopBar(),
+                        KeyedSubtree(key: _topBarKey, child: const _TopBar()),
                         const SizedBox(height: GlimgaSpace.sm),
                         body,
                       ],

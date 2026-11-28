@@ -190,10 +190,10 @@ void main() {
     });
   });
 
-  testWidgets('card shows the photo band; More info shows the attribution', (tester) async {
-    // Places only (events have no photos), so the top card is a place.
+  testWidgets('card is a full-bleed photo; More info shows the attribution', (tester) async {
     await pumpGlimga(tester, size: const Size(390, 844), content: ContentBundle(places: realContent().places));
-    expect(find.byKey(const Key('photo-image')).hitTestable(), findsWidgets);
+    expect(find.byKey(const Key('photo-image')), findsWidgets);
+    expect(find.byKey(const Key('photo-fallback')), findsNothing);
     // Buttons stay visible without scrolling.
     expect(find.text("I'll do it!").hitTestable(), findsOneWidget);
     expect(find.text('Next').hitTestable(), findsOneWidget);

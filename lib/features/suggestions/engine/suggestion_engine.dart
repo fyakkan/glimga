@@ -1,4 +1,5 @@
 import '../../../core/sun.dart';
+import '../../../data/fallback_photos.dart';
 import '../../../data/models/common.dart';
 import '../../../data/models/event.dart';
 import '../../../data/models/place.dart';
@@ -151,7 +152,8 @@ class SuggestionEngine {
       closesAt: c.hours.closesAt,
       verified: c.verified,
       startMonth: c.startMonth,
-      photo: c.photo,
+      // Every card gets a photo: its own, else a general Munich one.
+      photo: c.photo.isEmpty ? fallbackPhotoFor(category: c.category, id: c.id) : c.photo,
     );
   }
 
@@ -237,6 +239,7 @@ class _Candidate {
         isEvent: true,
         verified: e.verified,
         startMonth: e.startDate.month,
+        photo: e.photo,
       );
 
   final String id;

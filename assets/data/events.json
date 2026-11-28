@@ -17,6 +17,7 @@
       },
       "phrase_hint": { "phrase": "Schmankerl", "meaning": { "de": "Leckerei", "en": "a tasty treat" } },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/christkindlmarkt-marienplatz.jpg","author":"Ramessos","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:WeihnachtsmarktMuenchen.jpg"},
       "verified": false
     },
     {
@@ -33,6 +34,7 @@
         "en": "Little wooden huts in the palace courtyard, with fairy-tale figures for kids. Calmer than Marienplatz."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/weihnachtsdorf-residenz.jpg","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Residenz_M%C3%BCnchen_Weihnachtsdorf_04.jpg"},
       "verified": false
     },
     {
@@ -49,6 +51,7 @@
         "en": "Jugglers, torches, blacksmiths and mead – a Christmas market like 500 years ago."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"","author":"","licence":"","source_url":""},
       "verified": false
     },
     {
@@ -65,6 +68,7 @@
         "en": "Colourful tents on the Theresienwiese: food from around the world, crafts and music. Entry to the grounds is free."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"","author":"","licence":"","source_url":""},
       "verified": false
     },
     {
@@ -81,6 +85,7 @@
         "en": "In the middle of the English Garden, with a kids' carousel and curling lanes beneath the glowing pagoda."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/christkindlmarkt-chinesischer-turm.jpg","author":"Usien","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Chinesischer_Turm_Englischer_Garten_Muenchen_Weihnachtsmarkt.JPG"},
       "verified": false
     },
     {
@@ -97,6 +102,7 @@
         "en": "Munich's queer Christmas market: lots of pink, lots of glitter, very warm-hearted."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/pink-christmas.jpg","author":"Rob Young from United Kingdom","licence":"CC BY 2.0","source_url":"https://commons.wikimedia.org/wiki/File:Pink_Christmas,_Munich_(27441302778).jpg"},
       "verified": false
     },
     {
@@ -113,6 +119,7 @@
         "en": "A small neighbourhood market around the fountain – this is where the neighbours meet."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/weihnachtsmarkt-haidhausen.jpg","author":"Strubbl","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Haidhauser_Weihnachtsmarkt_Bild_4_2024-12-11.jpg"},
       "verified": false
     },
     {
@@ -129,6 +136,7 @@
         "en": "Ice skating in the city centre at Stachus, with music and lights. You can rent skates."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"","author":"","licence":"","source_url":""},
       "verified": false
     },
     {
@@ -145,6 +153,7 @@
         "en": "Tents, music and food from around the world in the south of the Olympic Park. The grounds are free to enter."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/tollwood-sommer.jpg","author":"Diego Delso","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Tollwood,_M%C3%BAnich,_Alemania,_2012-07-15,_DD_02.jpg"},
       "verified": false
     },
     {
@@ -161,6 +170,7 @@
         "en": "At six in the morning people dance in the beer garden – like the cooks and servants who partied before work long ago."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"","author":"","licence":"","source_url":""},
       "verified": false
     },
     {
@@ -177,6 +187,7 @@
         "en": "The summer fair in the Au: pots and pans, flea market finds, carousels and grilled fish on a stick."
       },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/jakobidult.jpg","author":"H-stt","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Auer_Dult_2026-04_3328.jpg"},
       "verified": false
     },
     {
@@ -194,6 +205,7 @@
       },
       "phrase_hint": { "phrase": "O'zapft is!", "meaning": { "de": "Es ist angezapft!", "en": "The keg is tapped!" } },
       "muenchen_de_url": "",
+      "photo": {"image_asset":"assets/images/events/oktoberfest.jpg","author":"Stefan Weigel","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Wiesn2006_Luftaufnahme.jpg"},
       "verified": false
     }
   ]

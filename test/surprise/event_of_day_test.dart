@@ -86,7 +86,7 @@ void main() {
 
   testWidgets('verified event: exact closing time is allowed', (tester) async {
     await pumpMeta(tester, event(verified: true));
-    expect(find.text('Today until 21:00'), findsOneWidget);
+    expect(find.text('Open until 21:00'), findsOneWidget);
     expect(find.text('Usually in Advent'), findsNothing);
   });
 }
