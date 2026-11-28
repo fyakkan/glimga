@@ -29,7 +29,7 @@ void main() {
     await tester.tap(find.text('Walk'));
     await tester.pumpAndSettle();
     expect(visible(WalkScreen), findsWidgets);
-    expect(find.text('Soon'), findsNWidgets(2));
+    expect(find.text('Soon'), findsOneWidget);
 
     await tester.tap(find.text('Me'));
     await tester.pumpAndSettle();

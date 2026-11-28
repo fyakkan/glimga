@@ -56,6 +56,8 @@ abstract final class GlimgaIcons {
   static const face = Symbols.face_rounded;
   static const route = Symbols.route_rounded;
   static const map = Symbols.map_rounded;
+  static const directions = Symbols.directions_rounded;
+  static const offline = Symbols.cloud_off_rounded;
   static const event = Symbols.event_rounded;
   static const grid = Symbols.grid_view_rounded;
 

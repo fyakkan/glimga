@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/responsive.dart';
@@ -5,9 +7,10 @@ import '../../core/widgets/glimga_widgets.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
+import 'glimmer_walk_page.dart';
 
-/// Walk tab intro. The two walk modes arrive in Phase 3; until then they are
-/// shown as clearly disabled options with a "Soon" tag.
+/// Walk tab intro. "Surprise me" opens the Glimmer Walk of the day; "I want
+/// to go somewhere" is still a clearly disabled option with a "Soon" tag.
 class WalkScreen extends StatelessWidget {
   const WalkScreen({super.key});
 
@@ -38,17 +41,60 @@ class WalkScreen extends StatelessWidget {
                 badge: s.soonBadge,
               ),
               const SizedBox(height: GlimgaSpace.md),
-              _ComingSoonOption(
+              _WalkOption(
+                key: const Key('walk-surprise-me'),
                 icon: GlimgaIcons.map,
                 title: s.walkSurpriseMe,
                 subtitle: s.walkSurpriseMeSub,
-                badge: s.soonBadge,
+                onTap: () => unawaited(openGlimmerWalk(context)),
               ),
               const SizedBox(height: GlimgaSpace.lg),
               MetaRow(icon: GlimgaIcons.info, text: s.walkComing),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// An enabled walk mode: big tappable card with a chevron.
+class _WalkOption extends StatelessWidget {
+  const _WalkOption({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlimgaCard(
+      onTap: onTap,
+      semanticLabel: '$title. $subtitle',
+      padding: const EdgeInsets.all(GlimgaSpace.md),
+      child: Row(
+        children: [
+          IconTile(icon: icon, size: 48, background: GlimgaColors.glimmer),
+          const SizedBox(width: GlimgaSpace.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: GlimgaText.label),
+                Text(subtitle, style: GlimgaText.body.copyWith(color: GlimgaColors.inkSoft)),
+              ],
+            ),
+          ),
+          const SizedBox(width: GlimgaSpace.sm),
+          const Icon(GlimgaIcons.next, color: GlimgaColors.ink),
+        ],
       ),
     );
   }

@@ -20,7 +20,7 @@
     {
       "id": "monopteros",
       "name": { "de": "Monopteros im Englischen Garten", "en": "Monopteros in the English Garden" },
-      "lat": 48.1497, "lon": 11.5897,
+      "lat": 48.1497, "lon": 11.5908,
       "category": "view", "area": "Englischer Garten",
       "indoor": false, "free": true, "duration_minutes": 30,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
@@ -512,7 +512,7 @@
     {
       "id": "friedensengel",
       "name": { "de": "Goldener Friedensengel", "en": "The golden Angel of Peace" },
-      "lat": 48.1436, "lon": 11.5975,
+      "lat": 48.1414, "lon": 11.5969,
       "category": "view", "area": "Bogenhausen",
       "indoor": false, "free": true, "duration_minutes": 20,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],

@@ -83,34 +83,40 @@ class Phrase {
   PhraseHint get asHint => PhraseHint(phrase: phrase, meaning: meaning);
 }
 
-/// One stop of a Glimmer Walk.
+/// One stop of a Glimmer Walk. Coordinates normally come from places.json
+/// via [placeId]; [lat]/[lon] are only a fallback for stops without a place.
 class WalkStop {
   const WalkStop({
     required this.name,
-    required this.lat,
-    required this.lon,
+    this.placeId = '',
+    this.lat,
+    this.lon,
     this.kind = 'sight',
     this.note = const LocalizedText(),
   });
 
-  /// Stops need coordinates to be shown on the map.
+  /// A stop needs a place id or valid coordinates.
   static WalkStop? fromJson(JsonMap json) {
     final name = LocalizedText.fromJson(json['name']);
+    final placeId = readString(json, 'place_id');
     final lat = readLatitude(json, 'lat');
     final lon = readLongitude(json, 'lon');
-    if (name.isEmpty || lat == null || lon == null) return null;
+    final hasCoords = lat != null && lon != null;
+    if (name.isEmpty || (placeId.isEmpty && !hasCoords)) return null;
     return WalkStop(
       name: name,
-      lat: lat,
-      lon: lon,
+      placeId: placeId,
+      lat: hasCoords ? lat : null,
+      lon: hasCoords ? lon : null,
       kind: readString(json, 'kind', fallback: 'sight'),
       note: LocalizedText.fromJson(json['note']),
     );
   }
 
   final LocalizedText name;
-  final double lat;
-  final double lon;
+  final String placeId;
+  final double? lat;
+  final double? lon;
   final String kind;
   final LocalizedText note;
 }

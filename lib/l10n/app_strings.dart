@@ -282,8 +282,8 @@ class AppStrings {
   String get walkSurpriseMe => _t('Überrasch mich', 'Surprise me');
   String get walkSurpriseMeSub => _t('Drei Stationen ganz in der Nähe', 'Three stops close by');
   String get walkComing => _t(
-        'Die Spaziergänge kommen mit dem nächsten Update.',
-        'Walks arrive with the next update.',
+        'Wege zu einem Ziel kommen mit dem nächsten Update.',
+        'Walks to a destination arrive with the next update.',
       );
 
   // ---------- Me tab ----------
@@ -381,4 +381,36 @@ class AppStrings {
       );
   String newsSource(String source) => _t('Quelle: $source', 'Source: $source');
   String get newsRead => _t('Lesen', 'Read');
+
+  // ---------- Glimmer Walk ----------
+  String get walkStraightLines => _t(
+        'Gerade Linien zeigen die Richtung, nicht den genauen Weg.',
+        'Straight lines show direction, not the exact path.',
+      );
+  String get walkOpenInMaps => _t('In Karten öffnen', 'Open in Maps');
+  String get walkStartHere => _t('Hier geht es los', 'Start here');
+  String walkMinutesFromLast(int n) =>
+      _t('Etwa $n Min. zu Fuß vom letzten Halt', 'About $n min walk from the last stop');
+  String walkDuration(int minutes, String area) {
+    final base = _t('Etwa $minutes Min.', 'About $minutes min');
+    return area.isEmpty ? base : '$base · $area';
+  }
+  String walkStop(int n) => _t('Halt $n', 'Stop $n');
+  String get walkRainy => _t(
+        'Heute ist es nass – darum der kürzeste Spaziergang.',
+        "It's wet today – so here is the shortest walk.",
+      );
+  String get walkMapError => _t(
+        'Die Karte lädt gerade nicht (kein Internet?). Die Stationen unten funktionieren trotzdem.',
+        "The map can't load right now (no internet?). The stops below still work.",
+      );
+  String get walkMapLabel => _t('Karte mit den Stationen', 'Map with the stops');
+  String get walkNone => _t('Heute gibt es keinen Spaziergang.', 'No walk available today.');
+  String get walkNoneBody => _t(
+        'Schau morgen wieder vorbei – oder probier eine Idee auf „Heute“.',
+        'Come back tomorrow – or try an idea on Today.',
+      );
+  String get walkMapsFailed =>
+      _t('Keine Karten-App gefunden.', 'No maps app found.');
+  String get osmAttribution => _t('© OpenStreetMap-Mitwirkende', '© OpenStreetMap contributors');
 }
