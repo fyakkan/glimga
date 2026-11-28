@@ -63,13 +63,13 @@ class SuggestionCard extends StatelessWidget {
     final summary = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _CategoryRow(suggestion: sug, strings: s),
+        SuggestionCategoryRow(suggestion: sug, strings: s),
         const SizedBox(height: GlimgaSpace.lg),
         Text(sug.title.resolve(language), style: GlimgaText.cardTitle),
         const SizedBox(height: GlimgaSpace.md),
         InfoTip(text: whyNowLine(s, context, sug)),
         const SizedBox(height: GlimgaSpace.md),
-        _MetaWrap(suggestion: sug, strings: s),
+        SuggestionMeta(suggestion: sug, strings: s),
         if (hint != null) ...[const SizedBox(height: GlimgaSpace.md), _PhraseBox(hint: hint, language: language)],
         if (description.isNotEmpty) ...[
           const SizedBox(height: GlimgaSpace.md),
@@ -217,13 +217,13 @@ class _SuggestionDetailsSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _CategoryRow(suggestion: sug, strings: s),
+          SuggestionCategoryRow(suggestion: sug, strings: s),
           const SizedBox(height: GlimgaSpace.lg),
           Text(sug.title.resolve(language), style: GlimgaText.title),
           const SizedBox(height: GlimgaSpace.lg),
           InfoTip(text: whyNowLine(s, suggestionContext, sug)),
           const SizedBox(height: GlimgaSpace.lg),
-          _MetaWrap(suggestion: sug, strings: s),
+          SuggestionMeta(suggestion: sug, strings: s),
           if (description.isNotEmpty) ...[
             const SizedBox(height: GlimgaSpace.lg),
             Text(description, style: GlimgaText.bodyLarge),
@@ -249,8 +249,8 @@ class _SuggestionDetailsSheet extends StatelessWidget {
   }
 }
 
-class _CategoryRow extends StatelessWidget {
-  const _CategoryRow({required this.suggestion, required this.strings});
+class SuggestionCategoryRow extends StatelessWidget {
+  const SuggestionCategoryRow({super.key, required this.suggestion, required this.strings});
 
   final Suggestion suggestion;
   final AppStrings strings;
@@ -273,8 +273,10 @@ class _CategoryRow extends StatelessWidget {
   }
 }
 
-class _MetaWrap extends StatelessWidget {
-  const _MetaWrap({required this.suggestion, required this.strings});
+/// Free/paid, duration, indoor/outdoor and timing. Exact times are shown for
+/// places and verified events only; unverified events get vague wording.
+class SuggestionMeta extends StatelessWidget {
+  const SuggestionMeta({super.key, required this.suggestion, required this.strings});
 
   final Suggestion suggestion;
   final AppStrings strings;
@@ -285,6 +287,19 @@ class _MetaWrap extends StatelessWidget {
     final s = strings;
     final opens = sug.opensAt;
     final closes = sug.closesAt;
+    final month = sug.startMonth;
+    final isEvent = sug.kind == SuggestionKind.event;
+    final List<Widget> timing;
+    if (isEvent && !sug.verified) {
+      // Never show an exact date/time for unverified events.
+      timing = [if (month != null) MetaRow(icon: GlimgaIcons.calendar, text: s.usualTime(month))];
+    } else if (opens != null) {
+      timing = [MetaRow(icon: GlimgaIcons.clock, text: s.opensAt(opens.format()))];
+    } else if (closes != null && isEvent) {
+      timing = [MetaRow(icon: GlimgaIcons.clock, text: s.openUntil(closes.format()))];
+    } else {
+      timing = const [];
+    }
     return Wrap(
       spacing: GlimgaSpace.lg,
       runSpacing: GlimgaSpace.sm,
@@ -296,10 +311,7 @@ class _MetaWrap extends StatelessWidget {
           MetaRow(icon: GlimgaIcons.paid, text: s.paidLabel),
         MetaRow(icon: GlimgaIcons.duration, text: s.durationLabel(sug.durationMinutes)),
         MetaRow(icon: sug.indoor ? GlimgaIcons.indoor : GlimgaIcons.outdoor, text: sug.indoor ? s.indoor : s.outdoor),
-        if (opens != null)
-          MetaRow(icon: GlimgaIcons.clock, text: s.opensAt(opens.format()))
-        else if (closes != null && sug.kind == SuggestionKind.event)
-          MetaRow(icon: GlimgaIcons.clock, text: s.openUntil(closes.format())),
+        ...timing,
       ],
     );
   }

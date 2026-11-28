@@ -150,6 +150,7 @@ class SuggestionEngine {
       opensAt: untilOpen > 0 ? c.hours.opensAt : null,
       closesAt: c.hours.closesAt,
       verified: c.verified,
+      startMonth: c.startMonth,
     );
   }
 
@@ -187,6 +188,7 @@ class _Candidate {
     required this.lon,
     required this.isEvent,
     required this.verified,
+    required this.startMonth,
   });
 
   factory _Candidate.fromPlace(Place p) => _Candidate(
@@ -208,6 +210,7 @@ class _Candidate {
         lon: p.lon,
         isEvent: false,
         verified: true,
+        startMonth: null,
       );
 
   factory _Candidate.fromEvent(CityEvent e) => _Candidate(
@@ -230,6 +233,7 @@ class _Candidate {
         lon: e.lon,
         isEvent: true,
         verified: e.verified,
+        startMonth: e.startDate.month,
       );
 
   final String id;
@@ -250,4 +254,5 @@ class _Candidate {
   final double? lon;
   final bool isEvent;
   final bool verified;
+  final int? startMonth;
 }

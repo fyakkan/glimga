@@ -76,3 +76,9 @@ Future<ProviderContainer> pumpGlimga(
   await tester.pumpAndSettle();
   return ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
 }
+
+/// Access to the app's ProviderContainer from inside a test.
+abstract final class ProviderScopeHelper {
+  static ProviderContainer of(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+}

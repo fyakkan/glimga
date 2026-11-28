@@ -119,6 +119,7 @@ class Suggestion {
     this.opensAt,
     this.closesAt,
     this.verified = true,
+    this.startMonth,
   });
 
   final String id;
@@ -145,6 +146,10 @@ class Suggestion {
 
   /// `false` for events whose dates have not been checked by a human yet.
   final bool verified;
+
+  /// Month the event usually starts (events only). Used for vague wording
+  /// like "usually in Advent" when the dates are not verified.
+  final int? startMonth;
 
   WhyReason get mainReason => reasons.first;
 }

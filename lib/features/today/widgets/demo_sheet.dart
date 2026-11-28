@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,6 +10,7 @@ import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../../../data/models/weather.dart';
 import '../../suggestions/suggestions_controller.dart';
+import '../../smile_unlock/surprise_state.dart';
 import '../../suggestions/swipe_hints.dart';
 
 /// Hidden demo switch: long-press the Glimga wordmark to open.
@@ -89,6 +92,20 @@ class DemoSheet extends ConsumerWidget {
           group(s.demoTime, [
             chip<TimePreset>(s.demoNow, GlimgaIcons.clock, null, demo.time, demoCtl.setTime),
             chip(s.demoEvening, GlimgaIcons.evening, TimePreset.evening, demo.time, demoCtl.setTime),
+          ]),
+          group(s.demoSurprise, [
+            GlimgaChip(
+              label: s.demoForceSmile,
+              icon: GlimgaIcons.smile,
+              selected: false,
+              onTap: () => unawaited(ref.read(surpriseUnlockProvider.notifier).unlock(strength: 1)),
+            ),
+            GlimgaChip(
+              label: s.demoLockSurprise,
+              icon: GlimgaIcons.lock,
+              selected: false,
+              onTap: () => unawaited(ref.read(surpriseUnlockProvider.notifier).lock()),
+            ),
           ]),
           const SizedBox(height: GlimgaSpace.xxl),
           GlimgaButton(

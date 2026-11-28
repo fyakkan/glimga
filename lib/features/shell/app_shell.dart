@@ -8,28 +8,9 @@ import '../settings/me_screen.dart';
 import '../smile_unlock/surprise_screen.dart';
 import '../today/today_screen.dart';
 import 'glimga_nav.dart';
+import 'shell_scope.dart';
 
-enum ShellTab { today, surprise, walk, me }
-
-/// Tells a tab whether it is the visible one (e.g. so the camera only runs
-/// on the Surprise tab while it is shown).
-class ShellTabScope extends InheritedWidget {
-  const ShellTabScope({super.key, required this.current, required super.child});
-
-  final ShellTab current;
-
-  static ShellTab? currentOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ShellTabScope>()?.current;
-
-  static bool isActive(BuildContext context, ShellTab tab) {
-    final current = currentOf(context);
-    // Outside a shell (e.g. tests of a single screen) treat as active.
-    return current == null || current == tab;
-  }
-
-  @override
-  bool updateShouldNotify(ShellTabScope oldWidget) => oldWidget.current != current;
-}
+export 'shell_scope.dart';
 
 /// Four tabs: bottom bar on phones, navigation rail on tablets (>= 600 dp).
 /// IndexedStack keeps each tab's scroll position and state.
