@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:00 (device-test fixes: bundled photos, walk route + step guide).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:05 (fixes verified on the real phone, Samsung SM-A276B).
 
 ## Checklist
 
@@ -24,7 +24,8 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:00 (dev
 - [x] Fix: place photos bundled as assets (no network needed)
 - [x] Walk: "Start walk in Google Maps" (all stops) + in-app step guide
 - [x] Phase 3 on Android emulators (phone API 36 + tablet API 34): tiles, photos, offline, Open in Maps, haptics
-- [ ] Phase 3 + smile unlock on a real Android phone (real face, front camera, real network)
+- [x] Phase 3 fixes on the real Android phone (photos offline, walk route, step guide)
+- [ ] Smile unlock on the real phone (real face, front camera) + haptics with sound on
 - [ ] News pipeline (tools/news_pipeline, Python, offline)
 - [ ] Real data verification (event dates 2026, place hours, muenchen.de URLs, open data exports)
 - [ ] Responsive check on devices (small phone / large phone / tablet portrait + landscape)
@@ -192,6 +193,28 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:00 (dev
 - Tests: 186 (URL builder, progress per date, glimmer once per walk/day, restart, page flows incl.
   German 1.3x and tablet landscape, photo assets exist/size/fallback).
 
+## Real phone check (Sat 28 Nov 16:54–17:01, Samsung SM-A276B, Android 16, release APK)
+
+- Old build (16:08 debug, network photos) on the phone, home WiFi: the BMW Welt photo DID load.
+  So the original "no photos" was not reproducible – most likely the network at the time of the
+  test. Not proven.
+- New build, AIRPLANE MODE: BMW Welt, Müller'sches Volksbad, Museum Brandhorst cards show their
+  bundled photo; More info shows photo + "Photo: Raimond Spekking, CC BY-SA 4.0, Wikimedia Commons".
+  Weather: "Offline – last known weather".
+- Walk (online): real OSM tiles render. "Start walk in Google Maps" -> Google Maps app (Turkish UI),
+  walking ("Yaya"), "Konumunuz -> 2 durak -> destination"; stop list A Sendlinger Str. (Asamkirche),
+  B Liesl-Karlstadt-Brunnen (Viktualienmarkt), C Marienplatz – correct order. (Phone was in Garching,
+  so 4 h 21 min / 19 km.) The emulator's "only stop 1, driving" result did NOT happen here.
+- "Directions to this stop" -> walking route to stop 1. "I'm here" -> marker 2 highlighted + centred.
+  Leaving and reopening kept the progress. Finish -> confetti + "Walk complete!"; Me 3 -> 4 glimmers.
+- Haptics NOT verified: the phone is in Silent mode; Android logged every app haptic (also from the
+  old build) as `ignored_unsupported`. Re-check with sound/vibrate mode on.
+- **Finding (not fixed):** Google Maps labels coordinate stops with the nearest business
+  ("MAC Cosmetics, Sendlinger Str.", "Tobacco Newspapers Lotto ...") instead of "Asamkirche" /
+  "Fischbrunnen". Works, but looks odd in a demo. Possible fix: pass Google place IDs
+  (`destination_place_id`, `waypoint_place_ids`) per stop – needs a human-checked place ID per stop.
+- Left on the phone: today's "Old town glimmers" walk is finished (tap "Restart walk" before a demo).
+
 ## Verification (Phase 3 on emulators, Sat 28 Nov 16:20)
 
 Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator-5556`
@@ -219,8 +242,8 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 
 ## Next
 
-- Real Android phone: photos (also airplane mode), "Start walk in Google Maps" with all stops on the
-  real Maps app, step guide; smile unlock with a real face; release APK.
+- Real phone still open: smile unlock with a real face (front camera), haptics with sound mode on,
+  German at 1.3x on the phone itself (checked on the emulator only), Maps stop labels (place IDs?).
 - Real data verification (events, place hours, muenchen.de URLs), news pipeline (Phase 4 replaces
   the sample news).
 
