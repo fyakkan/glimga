@@ -33,10 +33,10 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     final items = [
-      GlimgaNavItem(icon: GlimgaIcons.tabToday, label: s.tabToday),
-      GlimgaNavItem(icon: GlimgaIcons.tabSurprise, label: s.tabSurprise),
-      GlimgaNavItem(icon: GlimgaIcons.tabWalk, label: s.tabWalk),
-      GlimgaNavItem(icon: GlimgaIcons.tabMe, label: s.tabMe),
+      GlimgaNavItem(icon: GlimgaIcons.tabToday, selectedIcon: GlimgaIcons.tabTodaySelected, label: s.tabToday),
+      GlimgaNavItem(icon: GlimgaIcons.tabSurprise, selectedIcon: GlimgaIcons.tabSurpriseSelected, label: s.tabSurprise),
+      GlimgaNavItem(icon: GlimgaIcons.tabWalk, selectedIcon: GlimgaIcons.tabWalkSelected, label: s.tabWalk),
+      GlimgaNavItem(icon: GlimgaIcons.tabMe, selectedIcon: GlimgaIcons.tabMeSelected, label: s.tabMe),
     ];
     final useRail = MediaQuery.sizeOf(context).width >= Breakpoints.medium;
 

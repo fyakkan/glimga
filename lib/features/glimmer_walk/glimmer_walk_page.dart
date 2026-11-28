@@ -434,7 +434,13 @@ class _StopList extends StatelessWidget {
       children: [
         for (var i = 0; i < walk.stops.length; i++) ...[
           if (i > 0) const SizedBox(height: GlimgaSpace.md),
-          _StopTile(number: i + 1, stop: walk.stops[i], language: language, strings: s),
+          _StopTile(
+            number: i + 1,
+            stop: walk.stops[i],
+            language: language,
+            strings: s,
+            last: i == walk.stops.length - 1,
+          ),
         ],
       ],
     );
@@ -442,8 +448,16 @@ class _StopList extends StatelessWidget {
 }
 
 class _StopTile extends StatelessWidget {
-  const _StopTile({required this.number, required this.stop, required this.language, required this.strings});
+  const _StopTile({
+    required this.number,
+    required this.stop,
+    required this.language,
+    required this.strings,
+    this.last = false,
+  });
 
+  /// The destination gets a flag.
+  final bool last;
   final int number;
   final ResolvedStop stop;
   final AppLanguage language;
@@ -476,7 +490,9 @@ class _StopTile extends StatelessWidget {
                     ],
                     const SizedBox(height: GlimgaSpace.sm),
                     MetaRow(
-                      icon: minutes == 0 ? GlimgaIcons.mission : GlimgaIcons.walk,
+                      icon: minutes == 0
+                          ? GlimgaIcons.location
+                          : (last ? GlimgaIcons.destination : GlimgaIcons.walk),
                       text: minutes == 0 ? s.walkStartHere : s.walkMinutesFromLast(minutes),
                     ),
                   ],

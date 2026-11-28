@@ -1,110 +1,116 @@
 import 'package:flutter/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/models/common.dart';
 import '../data/models/weather.dart';
 
-/// One icon set for the whole app: Material Symbols Rounded.
+/// One icon set for the whole app: Phosphor Icons (MIT), regular weight;
+/// the fill weight only for the selected navigation item.
 /// No emoji anywhere – meaning is carried by these icons or by words.
 abstract final class GlimgaIcons {
-  static const sparkle = Symbols.auto_awesome_rounded;
-  static const settings = Symbols.settings_rounded;
-  static const back = Symbols.arrow_back_ios_new_rounded;
-  static const close = Symbols.close_rounded;
-  static const check = Symbols.check_rounded;
-  static const next = Symbols.arrow_forward_rounded;
-  static const skipCard = Symbols.arrow_back_rounded;
-  static const favorite = Symbols.favorite_rounded;
-  static const bookmark = Symbols.bookmark_rounded;
-  static const location = Symbols.location_on_rounded;
-  static const info = Symbols.info_rounded;
-  static const lightbulb = Symbols.lightbulb_rounded;
-  static const duration = Symbols.schedule_rounded;
-  static const free = Symbols.celebration_rounded;
-  static const paid = Symbols.euro_rounded;
-  static const indoor = Symbols.home_rounded;
-  static const outdoor = Symbols.park_rounded;
-  static const clock = Symbols.nest_clock_farsight_analog_rounded;
-  static const calendar = Symbols.calendar_today_rounded;
-  static const sunset = Symbols.wb_twilight_rounded;
-  static const speech = Symbols.record_voice_over_rounded;
-  static const openLink = Symbols.open_in_new_rounded;
-  static const smile = Symbols.sentiment_very_satisfied_rounded;
-  static const mission = Symbols.flag_rounded;
-  static const streak = Symbols.local_fire_department_rounded;
-  static const walk = Symbols.directions_walk_rounded;
-  static const news = Symbols.newspaper_rounded;
-  static const demo = Symbols.science_rounded;
-  static const reset = Symbols.restart_alt_rounded;
-  static const replay = Symbols.replay_rounded;
-  static const language = Symbols.translate_rounded;
-  static const local = Symbols.location_city_rounded;
-  static const visitor = Symbols.map_rounded;
-  static const anyone = Symbols.groups_rounded;
-  static const money = Symbols.savings_rounded;
-  static const empty = Symbols.bedtime_rounded;
-  static const error = Symbols.sentiment_dissatisfied_rounded;
-  static const done = Symbols.task_alt_rounded;
-  static const evening = Symbols.wb_twilight_rounded;
-  static const summer = Symbols.sunny_rounded;
-  static const christmas = Symbols.featured_seasonal_and_gifts_rounded;
-  static const tabToday = Symbols.today_rounded;
-  static const tabSurprise = Symbols.sentiment_very_satisfied_rounded;
-  static const tabWalk = Symbols.directions_walk_rounded;
-  static const tabMe = Symbols.person_rounded;
-  static const lock = Symbols.lock_rounded;
-  static const camera = Symbols.photo_camera_front_rounded;
-  static const noCamera = Symbols.no_photography_rounded;
-  static const face = Symbols.face_rounded;
-  static const route = Symbols.route_rounded;
-  static const map = Symbols.map_rounded;
-  static const directions = Symbols.directions_rounded;
-  static const offline = Symbols.cloud_off_rounded;
-  static const event = Symbols.event_rounded;
-  static const grid = Symbols.grid_view_rounded;
-  static const photo = Symbols.photo_library_rounded;
-  static const filters = Symbols.tune_rounded;
-  static const chevron = Symbols.chevron_right_rounded;
-  static const privacy = Symbols.shield_rounded;
+  static const IconData sparkle = PhosphorIconsRegular.sparkle;
+  static const IconData settings = PhosphorIconsRegular.gear;
+  static const IconData back = PhosphorIconsRegular.caretLeft;
+  static const IconData close = PhosphorIconsRegular.x;
+  static const IconData check = PhosphorIconsRegular.check;
+  static const IconData next = PhosphorIconsRegular.arrowRight;
+  static const IconData favorite = PhosphorIconsRegular.heart;
+  static const IconData bookmark = PhosphorIconsRegular.bookmarkSimple;
+  static const IconData location = PhosphorIconsRegular.mapPin;
+  static const IconData info = PhosphorIconsRegular.info;
+  static const IconData lightbulb = PhosphorIconsRegular.lightbulb;
+  static const IconData duration = PhosphorIconsRegular.clock;
+  static const IconData free = PhosphorIconsRegular.confetti;
+  static const IconData paid = PhosphorIconsRegular.currencyEur;
+  static const IconData indoor = PhosphorIconsRegular.house;
+  static const IconData outdoor = PhosphorIconsRegular.tree;
+  static const IconData clock = PhosphorIconsRegular.clock;
+  static const IconData calendar = PhosphorIconsRegular.calendarBlank;
+  static const IconData sunset = PhosphorIconsRegular.sunHorizon;
+  static const IconData speech = PhosphorIconsRegular.chatCircleText;
+  static const IconData openLink = PhosphorIconsRegular.arrowSquareOut;
+  static const IconData smile = PhosphorIconsRegular.smiley;
+  static const IconData mission = PhosphorIconsRegular.flag;
+  static const IconData streak = PhosphorIconsRegular.fire;
+  static const IconData walk = PhosphorIconsRegular.personSimpleWalk;
+  static const IconData news = PhosphorIconsRegular.newspaper;
+  static const IconData demo = PhosphorIconsRegular.flask;
+  static const IconData reset = PhosphorIconsRegular.arrowCounterClockwise;
+  static const IconData replay = PhosphorIconsRegular.arrowClockwise;
+  static const IconData language = PhosphorIconsRegular.translate;
+  static const IconData local = PhosphorIconsRegular.buildings;
+  static const IconData visitor = PhosphorIconsRegular.mapTrifold;
+  static const IconData anyone = PhosphorIconsRegular.usersThree;
+  static const IconData money = PhosphorIconsRegular.piggyBank;
+  static const IconData empty = PhosphorIconsRegular.moon;
+  static const IconData error = PhosphorIconsRegular.smileySad;
+  static const IconData done = PhosphorIconsRegular.checkCircle;
+  static const IconData evening = PhosphorIconsRegular.sunHorizon;
+  static const IconData summer = PhosphorIconsRegular.sun;
+  static const IconData christmas = PhosphorIconsRegular.gift;
+  static const IconData lock = PhosphorIconsRegular.lock;
+  static const IconData camera = PhosphorIconsRegular.camera;
+  static const IconData noCamera = PhosphorIconsRegular.cameraSlash;
+  static const IconData face = PhosphorIconsRegular.smileyBlank;
+  static const IconData route = PhosphorIconsRegular.path;
+  static const IconData map = PhosphorIconsRegular.mapTrifold;
+  static const IconData directions = PhosphorIconsRegular.compass;
+  static const IconData destination = PhosphorIconsRegular.flagCheckered;
+  static const IconData offline = PhosphorIconsRegular.cloudSlash;
+  static const IconData event = PhosphorIconsRegular.calendarStar;
+  static const IconData grid = PhosphorIconsRegular.gridFour;
+  static const IconData photo = PhosphorIconsRegular.images;
+  static const IconData filters = PhosphorIconsRegular.slidersHorizontal;
+  static const IconData chevron = PhosphorIconsRegular.caretRight;
+  static const IconData privacy = PhosphorIconsRegular.shieldCheck;
+
+  // Navigation: regular when unselected, fill when selected.
+  static const IconData tabToday = PhosphorIconsRegular.sun;
+  static const IconData tabTodaySelected = PhosphorIconsFill.sun;
+  static const IconData tabSurprise = PhosphorIconsRegular.gift;
+  static const IconData tabSurpriseSelected = PhosphorIconsFill.gift;
+  static const IconData tabWalk = PhosphorIconsRegular.footprints;
+  static const IconData tabWalkSelected = PhosphorIconsFill.footprints;
+  static const IconData tabMe = PhosphorIconsRegular.user;
+  static const IconData tabMeSelected = PhosphorIconsFill.user;
 
   static IconData weather(WeatherCondition c, {bool isDay = true}) => switch (c) {
-        WeatherCondition.clear => isDay ? Symbols.sunny_rounded : Symbols.bedtime_rounded,
-        WeatherCondition.partlyCloudy =>
-          isDay ? Symbols.partly_cloudy_day_rounded : Symbols.partly_cloudy_night_rounded,
-        WeatherCondition.cloudy => Symbols.cloud_rounded,
-        WeatherCondition.fog => Symbols.foggy_rounded,
-        WeatherCondition.drizzle => Symbols.rainy_light_rounded,
-        WeatherCondition.rain => Symbols.rainy_rounded,
-        WeatherCondition.snow => Symbols.weather_snowy_rounded,
-        WeatherCondition.thunderstorm => Symbols.thunderstorm_rounded,
-        WeatherCondition.unknown => Symbols.partly_cloudy_day_rounded,
+        WeatherCondition.clear => isDay ? PhosphorIconsRegular.sun : PhosphorIconsRegular.moon,
+        WeatherCondition.partlyCloudy => isDay ? PhosphorIconsRegular.cloudSun : PhosphorIconsRegular.cloudMoon,
+        WeatherCondition.cloudy => PhosphorIconsRegular.cloud,
+        WeatherCondition.fog => PhosphorIconsRegular.cloudFog,
+        WeatherCondition.drizzle => PhosphorIconsRegular.cloudRain,
+        WeatherCondition.rain => PhosphorIconsRegular.cloudRain,
+        WeatherCondition.snow => PhosphorIconsRegular.cloudSnow,
+        WeatherCondition.thunderstorm => PhosphorIconsRegular.cloudLightning,
+        WeatherCondition.unknown => PhosphorIconsRegular.cloudSun,
       };
 
   static IconData company(Company c) => switch (c) {
-        Company.alone => Symbols.person_rounded,
-        Company.kids => Symbols.child_care_rounded,
-        Company.friends => Symbols.group_rounded,
-        Company.partner => Symbols.favorite_rounded,
-        Company.grandparents => Symbols.elderly_rounded,
+        Company.alone => PhosphorIconsRegular.user,
+        Company.kids => PhosphorIconsRegular.baby,
+        Company.friends => PhosphorIconsRegular.users,
+        Company.partner => PhosphorIconsRegular.heart,
+        Company.grandparents => PhosphorIconsRegular.armchair,
       };
 
   static IconData category(String category) => switch (category) {
-        'park' => Symbols.park_rounded,
-        'view' => Symbols.landscape_rounded,
-        'museum' => Symbols.museum_rounded,
-        'market' => Symbols.storefront_rounded,
-        'church' => Symbols.church_rounded,
-        'water' => Symbols.water_rounded,
-        'beergarden' => Symbols.sports_bar_rounded,
-        'food' => Symbols.restaurant_rounded,
-        'christmas_market' => Symbols.featured_seasonal_and_gifts_rounded,
-        'kids' => Symbols.toys_rounded,
-        'animals' => Symbols.pets_rounded,
-        'square' => Symbols.location_city_rounded,
-        'festival' => Symbols.festival_rounded,
-        'ice_skating' => Symbols.ice_skating_rounded,
-        'swimming' => Symbols.pool_rounded,
-        'garden' => Symbols.local_florist_rounded,
-        _ => Symbols.auto_awesome_rounded,
+        'park' => PhosphorIconsRegular.tree,
+        'view' => PhosphorIconsRegular.mountains,
+        'museum' => PhosphorIconsRegular.bank,
+        'market' => PhosphorIconsRegular.storefront,
+        'church' => PhosphorIconsRegular.church,
+        'water' => PhosphorIconsRegular.waves,
+        'beergarden' => PhosphorIconsRegular.beerStein,
+        'food' => PhosphorIconsRegular.forkKnife,
+        'christmas_market' => PhosphorIconsRegular.gift,
+        'kids' => PhosphorIconsRegular.puzzlePiece,
+        'animals' => PhosphorIconsRegular.pawPrint,
+        'square' => PhosphorIconsRegular.buildings,
+        'festival' => PhosphorIconsRegular.ticket,
+        'ice_skating' => PhosphorIconsRegular.snowflake,
+        'swimming' => PhosphorIconsRegular.swimmingPool,
+        'garden' => PhosphorIconsRegular.flower,
+        _ => PhosphorIconsRegular.sparkle,
       };
 }

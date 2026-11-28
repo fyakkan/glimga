@@ -4,9 +4,11 @@ import '../../core/widgets/glimga_pressable.dart';
 import '../../theme/glimga_theme.dart';
 
 class GlimgaNavItem {
-  const GlimgaNavItem({required this.icon, required this.label});
+  const GlimgaNavItem({required this.icon, required this.selectedIcon, required this.label});
 
+  /// Regular weight (unselected) and fill weight (selected).
   final IconData icon;
+  final IconData selectedIcon;
   final String label;
 }
 
@@ -118,7 +120,7 @@ class _NavButton extends StatelessWidget {
                   color: selected ? GlimgaColors.glimmer : Colors.transparent,
                   borderRadius: BorderRadius.circular(GlimgaRadius.pill),
                 ),
-                child: Icon(item.icon, size: 24, color: color, fill: selected ? 1 : 0),
+                child: Icon(selected ? item.selectedIcon : item.icon, size: 24, color: color),
               ),
               const SizedBox(height: GlimgaSpace.xs),
               // Shrink-to-fit keeps long German labels on one line at 1.3x.

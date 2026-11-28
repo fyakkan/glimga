@@ -47,8 +47,8 @@ dependencies:
   confetti: ^0.8.0
   intl: ^0.20.2
   url_launcher: ^6.3.3
-  material_symbols_icons: ^4.2960.0
   clock: ^1.1.2
+  phosphor_flutter: ^2.1.0
 
 dev_dependencies:
   flutter_test:
