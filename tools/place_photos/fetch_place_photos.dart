@@ -127,14 +127,22 @@ const Map<String, String> eventSearches = {
   'eiszauber-karlsplatz': 'Münchner Eiszauber',
 };
 
-/// General Munich photos used when a card has no own photo. Searches are
-/// specific so the first free, people-free hit shows the landmark itself.
+/// General Munich views used when a card has no own photo: from a distance,
+/// no single building that could be mistaken for the card's place, no
+/// people as the main subject. Picked by a human from Commons searches on
+/// 2026-11-28 ("File:" = that exact file; otherwise a search). Dropped:
+/// Monopteros, Olympiaturm and Glockenspiel (specific places), the
+/// Reichenbachbrücke view (Deutsches Museum tower in the middle) and a
+/// 960x305 Isar panorama (too low for a portrait card).
 const Map<String, String> fallbackSearches = {
   'munich-frauenkirche-skyline': 'Munich skyline Frauenkirche',
-  'munich-monopteros': 'Monopteros Englischer Garten Herbst',
-  'munich-isar': 'Isar München Reichenbachbrücke',
-  'munich-olympiapark': 'Olympiapark Olympiaturm Olympiasee',
-  'munich-marienplatz': 'Marienplatz Neues Rathaus München',
+  'munich-alps-cityview': 'File:München - Stadtansicht mit Alpenpanorama.jpg',
+  'munich-alps-rooftops': 'File:Siemens - München vor Alpenpanorama.jpg',
+  'munich-olympiaberg-view': 'File:Blick vom Olympiaberg auf den Central Tower München und die ADAC-Zentrale.jpg',
+  'munich-luitpoldhuegel-skyline': 'File:Luitpoldhuegel-2022.jpg',
+  'munich-isar-weir': 'File:Isar an der Wittelsbacher Bruecke Muenchen-5.jpg',
+  'munich-isar-autumn': 'File:Weideninsel Isar Muenchen-1.jpg',
+  'munich-view-alter-peter': 'File:Munich - View from Alter Peter tower - 8246.jpg',
 };
 
 /// Commons searches for places where the article's lead image does not
@@ -434,7 +442,9 @@ Future<Photo?> findPhoto(
   }
   final search = searchMap[placeId];
   final candidates = <String>[];
-  if (search != null) {
+  if (search != null && search.startsWith('File:')) {
+    candidates.add(search.substring(5));
+  } else if (search != null) {
     candidates.addAll(await _searchFiles(search));
     stdout.writeln('  search "$search": ${candidates.length} files');
   } else {

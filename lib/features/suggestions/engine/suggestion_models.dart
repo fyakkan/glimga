@@ -153,8 +153,32 @@ class Suggestion {
   /// like "usually in Advent" when the dates are not verified.
   final int? startMonth;
 
-  /// Wikimedia photo (places only); empty means the drawn fallback.
+  /// Bundled photo: the item's own, or a general Munich view.
   final PlacePhoto photo;
 
   WhyReason get mainReason => reasons.first;
+
+  /// The same suggestion with another photo (fallback assignment).
+  Suggestion withPhoto(PlacePhoto photo) => Suggestion(
+        id: id,
+        kind: kind,
+        title: title,
+        description: description,
+        category: category,
+        durationMinutes: durationMinutes,
+        free: free,
+        indoor: indoor,
+        reasons: reasons,
+        score: score,
+        area: area,
+        phraseHint: phraseHint,
+        muenchenDeUrl: muenchenDeUrl,
+        lat: lat,
+        lon: lon,
+        opensAt: opensAt,
+        closesAt: closesAt,
+        verified: verified,
+        startMonth: startMonth,
+        photo: photo,
+      );
 }

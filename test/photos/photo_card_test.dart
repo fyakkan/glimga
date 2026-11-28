@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/fallback_photos.dart';
 import 'package:glimga/data/models/common.dart';
+import 'package:glimga/data/models/place.dart';
 import 'package:glimga/data/models/weather.dart';
 import 'package:glimga/features/suggestions/engine/suggestion_engine.dart';
 import 'package:glimga/features/suggestions/engine/suggestion_models.dart';
@@ -40,8 +41,8 @@ void main() {
   final content = realContent();
 
   group('every card has a photo', () {
-    test('fallback photos: 5 general Munich photos, bundled, attributed, small', () {
-      expect(fallbackPhotos, hasLength(5));
+    test('fallback photos: 8-10 general Munich views, bundled, attributed, max 1000 px', () {
+      expect(fallbackPhotos.length, inInclusiveRange(8, 10));
       final pubspec = File('pubspec.yaml').readAsStringSync();
       expect(pubspec, contains('- assets/images/fallback/'));
       expect(pubspec, contains('- assets/images/events/'));
@@ -50,16 +51,55 @@ void main() {
         expect(p.author, isNotEmpty);
         expect(p.licence, isNot(contains('NC')));
         expect(p.sourceUrl, startsWith('https://commons.wikimedia.org/wiki/File:'));
+        final image = img.decodeJpg(File(p.imageAsset).readAsBytesSync());
+        expect(image, isNotNull, reason: p.imageAsset);
+        expect(math.max(image?.width ?? 0, image?.height ?? 0), lessThanOrEqualTo(1000), reason: p.imageAsset);
+      }
+      // The specific landmarks used before are gone (could be mistaken for a card's place).
+      for (final old in ['monopteros', 'olympiapark', 'marienplatz']) {
+        expect(fallbackPhotos.keys.where((k) => k.contains(old)), isEmpty);
       }
     });
 
-    test('fallback is deterministic: same card, same photo', () {
-      final a = fallbackPhotoFor(category: 'unknown-category', id: 'some-id');
-      final b = fallbackPhotoFor(category: 'unknown-category', id: 'some-id');
-      expect(a.isEmpty, isFalse);
-      expect(a.imageAsset, b.imageAsset);
-      expect(fallbackPhotoFor(category: 'park', id: 'x').imageAsset, contains('monopteros'));
-      expect(fallbackPhotoFor(category: 'christmas_market', id: 'x').imageAsset, contains('marienplatz'));
+    test('fallback is deterministic per card id', () {
+      expect(fallbackIndexFor('some-id'), fallbackIndexFor('some-id'));
+      final picked = {for (var i = 0; i < 40; i++) fallbackIndexFor('card-$i')};
+      expect(picked.length, greaterThan(4), reason: 'ids spread over the views');
+    });
+
+    test('never the same fallback on two consecutive cards', () {
+      // Worst case: every card prefers the same view.
+      final sameIndex = <String>[];
+      for (var i = 0; sameIndex.length < 6; i++) {
+        if (fallbackIndexFor('x$i') == fallbackIndexFor('x0')) sameIndex.add('x$i');
+      }
+      final out = assignFallbackPhotos<(String, PlacePhoto)>(
+        [for (final id in sameIndex) (id, PlacePhoto.none)],
+        photoOf: (t) => t.$2,
+        idOf: (t) => t.$1,
+        withPhoto: (t, p) => (t.$1, p),
+      );
+      for (var i = 1; i < out.length; i++) {
+        expect(out[i].$2.imageAsset, isNot(out[i - 1].$2.imageAsset), reason: 'cards ${i - 1} and $i');
+      }
+      // And in the real deck, every day of the season, with every filter.
+      for (var d = 0; d < 40; d++) {
+        for (final time in TimeBudget.values) {
+          final deck = const SuggestionEngine().suggest(
+            places: content.places,
+            events: content.events,
+            context: SuggestionContext(
+              now: DateTime(2026, 11, 20, 14).add(Duration(days: d)),
+              weather: const Weather(condition: WeatherCondition.cloudy, temperatureC: 3),
+              filters: SuggestionFilters(time: time),
+            ),
+          );
+          for (var i = 1; i < deck.length; i++) {
+            expect(deck[i].photo.isEmpty, isFalse);
+            expect(deck[i].photo.imageAsset, isNot(deck[i - 1].photo.imageAsset), reason: 'day $d, ${deck[i].id}');
+          }
+        }
+      }
     });
 
     test('shipped events: stored photos exist with full attribution', () {

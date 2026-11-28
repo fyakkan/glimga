@@ -38,7 +38,14 @@ class SuggestionEngine {
       final byScore = b.score.compareTo(a.score);
       return byScore != 0 ? byScore : a.id.compareTo(b.id);
     });
-    return out;
+    // Every card gets a photo: its own, else a general Munich view, never
+    // the same view on two cards in a row.
+    return assignFallbackPhotos(
+      out,
+      photoOf: (s) => s.photo,
+      idOf: (s) => s.id,
+      withPhoto: (s, photo) => s.withPhoto(photo),
+    );
   }
 
   Suggestion? _evaluate(_Candidate c, SuggestionContext ctx) {
@@ -154,8 +161,8 @@ class SuggestionEngine {
       closesAt: hours.closesAt,
       verified: c.verified,
       startMonth: c.startMonth,
-      // Every card gets a photo: its own, else a general Munich one.
-      photo: c.photo.isEmpty ? fallbackPhotoFor(category: c.category, id: c.id) : c.photo,
+      // Photo-less cards get a general Munich view in suggest().
+      photo: c.photo,
     );
   }
 
