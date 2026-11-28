@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 3: mission, good news, walks, photos, states).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 16:30 (Phase 3 verified on Android emulators).
 
 ## Checklist
 
@@ -21,7 +21,8 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 3: 
 - [x] Place photos (Wikimedia Commons script + app)
 - [x] Skeletons + loading/empty/error states everywhere
 - [x] Walk mode A "I want to go somewhere" (3 destinations)
-- [ ] Phase 3 on a real Android phone (map tiles, photos, Open in Maps, haptics)
+- [x] Phase 3 on Android emulators (phone API 36 + tablet API 34): tiles, photos, offline, Open in Maps, haptics
+- [ ] Phase 3 + smile unlock on a real Android phone (real face, front camera, real network)
 - [ ] News pipeline (tools/news_pipeline, Python, offline)
 - [ ] Real data verification (event dates 2026, place hours, muenchen.de URLs, open data exports)
 - [ ] Responsive check on devices (small phone / large phone / tablet portrait + landscape)
@@ -143,14 +144,35 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 3: 
   tests), photos actually displaying (URLs return 200 with the app's User-Agent, checked with curl),
   offline map on a device, "Open in Maps" intents, haptics, iOS anything.
 
+## Verification (Phase 3 on emulators, Sat 28 Nov 16:20)
+
+Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator-5556`
+(tablet, API 34, 2560x1600 landscape, EN). All checked by screenshot + logcat:
+
+- Today: live Open-Meteo weather (0 °C, cloudy, dry). Place cards show the Wikimedia photo band
+  (Müller'sches Volksbad); events show the drawn strip. More info shows the photo + attribution link.
+- Walk "Surprise me": real OSM tiles, numbered markers, dashed lines, "© OpenStreetMap-Mitwirkende".
+- "In Karten öffnen" -> `geo:` intent -> Google Maps opens with an "Asamkirche" pin at the right spot.
+- Airplane mode, route "Olympiapark" (tiles not cached): calm "Hoppla!" map message, stop list keeps
+  working; network back + "Nochmal versuchen" -> tiles load.
+- Cold start in airplane mode: cached weather + "Offline – letztes bekanntes Wetter", no errors in
+  logcat (only the expected tile host lookup failures, printed in debug).
+- Mission: demo "Reset mission" + "Set streak to 5" -> Done -> star confetti, "6 Tage am Stück".
+  Haptics confirmed via `dumpsys vibrator_manager`: mediumImpact (KEYBOARD_TAP) on Done,
+  selectionClick (CLOCK_TICK) on button presses.
+- Tablet landscape: Today two columns (card left, header/mission/filters right), Walk map left +
+  stop list right, rail navigation.
+- Seen, not fixed (polish pass): the photo credit in More info is a centred, bold link and wraps to
+  two centred lines on phones; the sample news source reads "Glimga sample" in the German UI.
+
 ## In progress
 
 - Nothing. Phase 3 stopped for review.
 
 ## Next
 
-- Run Phase 3 on the real Android phone: map tiles + offline (airplane mode), photos, Open in Maps
-  (geo:), mission confetti/haptic, tablet if available.
+- Real Android phone: smile unlock with a real face (front camera orientation), release APK, quick
+  re-run of the emulator checks above.
 - Real data verification (events, place hours, muenchen.de URLs), news pipeline (Phase 4 replaces
   the sample news).
 
