@@ -104,6 +104,13 @@ abstract final class PrefKeys {
 
   /// Followed by the date key, e.g. bingo_checked_v1_2026-11-28.
   static const bingoCheckedPrefix = 'bingo_checked_v1_';
+
+  /// Followed by the date key; entries "walk-id=step" (step = index of the
+  /// stop the user is walking to; step == stop count means finished).
+  static const walkProgressPrefix = 'walk_progress_v1_';
+
+  /// Entries "2026-11-28=walk-id" for every walk finished on this device.
+  static const walkDone = 'walk_done_v1';
 }
 
 /// "2026-11-28" for per-day storage keys.

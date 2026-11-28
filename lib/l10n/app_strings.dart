@@ -289,8 +289,8 @@ class AppStrings {
       ? 'Du hast diese Woche $n Glimmer erlebt'
       : 'You did $n ${n == 1 ? 'glimmer' : 'glimmers'} this week';
   String get glimmersHint => _t(
-        'Zählt jedes „Mach ich!“ und jede erledigte Mini-Mission auf diesem Gerät.',
-        'Counts every "I\'ll do it" and every tiny mission done on this device.',
+        'Zählt jedes „Mach ich!“, jede erledigte Mini-Mission und jeden geschafften Spaziergang auf diesem Gerät.',
+        'Counts every "I\'ll do it", every tiny mission and every walk finished on this device.',
       );
 
   // ---------- Surprise tab ----------
@@ -410,6 +410,22 @@ class AppStrings {
   String get walkMapsFailed =>
       _t('Keine Karten-App gefunden.', 'No maps app found.');
   String get osmAttribution => _t('© OpenStreetMap-Mitwirkende', '© OpenStreetMap contributors');
+  String get walkStartInGoogleMaps => _t('Spaziergang in Google Maps starten', 'Start walk in Google Maps');
+  String get walkStartInGoogleMapsSub => _t(
+        'Alle Stationen der Reihe nach, zu Fuß, ab deinem Standort.',
+        'All stops in order, on foot, from where you are.',
+      );
+  String get walkGuideTitle => _t('Schritt für Schritt', 'Step by step');
+  String walkStepOf(int n, int total) => _t('Halt $n von $total', 'Stop $n of $total');
+  String get walkDirectionsToStop => _t('Weg zu diesem Halt', 'Directions to this stop');
+  String get walkImHereNext => _t('Bin da – nächster Halt', "I'm here – next stop");
+  String get walkImHereFinish => _t('Bin da – fertig!', "I'm here – finish");
+  String get walkComplete => _t('Spaziergang geschafft!', 'Walk complete!');
+  String get walkCompleteBody =>
+      _t('Schön gemacht. Das zählt als Glimmer.', 'Well done. That counts as a glimmer.');
+  String get walkRestart => _t('Spaziergang neu starten', 'Restart walk');
+  String walkStepsDone(int done, int total) =>
+      _t('$done von $total Stationen geschafft', '$done of $total stops done');
 
   // ---------- Place photos ----------
   String photoAttribution(String author, String licence) =>

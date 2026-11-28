@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../core/links.dart';
 import '../../core/responsive.dart';
+import '../../core/widgets/glimga_confetti.dart';
 import '../../core/widgets/glimga_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../data/models/common.dart';
@@ -17,6 +20,7 @@ import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
 import '../settings/settings_controller.dart';
 import '../suggestions/suggestions_controller.dart';
+import 'walk_progress.dart';
 import 'walk_state.dart';
 
 /// Opens the "Surprise me" Glimmer Walk.
@@ -84,7 +88,7 @@ class GlimmerWalkPage extends ConsumerWidget {
   }
 }
 
-class _WalkContent extends ConsumerWidget {
+class _WalkContent extends ConsumerStatefulWidget {
   const _WalkContent({required this.walk, this.isRoute = false});
 
   final ResolvedWalk walk;
@@ -94,7 +98,42 @@ class _WalkContent extends ConsumerWidget {
   final bool isRoute;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_WalkContent> createState() => _WalkContentState();
+}
+
+class _WalkContentState extends ConsumerState<_WalkContent> {
+  final _confetti = GlimgaConfettiController();
+
+  ResolvedWalk get walk => widget.walk;
+  bool get isRoute => widget.isRoute;
+
+  /// Progress key: walks and routes are separate lists, keep them apart.
+  String get _progressKey => '${isRoute ? 'route' : 'walk'}-${walk.walk.id}';
+
+  @override
+  void dispose() {
+    _confetti.dispose();
+    super.dispose();
+  }
+
+  Future<void> _next() async {
+    final finished = await ref.read(walkProgressProvider.notifier).advance(_progressKey, walk.stops.length);
+    if (finished && mounted) {
+      unawaited(HapticFeedback.mediumImpact());
+      _confetti.burst(0.6);
+    }
+  }
+
+  Future<void> _restart() => ref.read(walkProgressProvider.notifier).restart(_progressKey);
+
+  Future<void> _startInGoogleMaps() async {
+    final failed = AppStrings.of(context).walkMapsFailed;
+    final ok = await openFirstAvailable([googleMapsWalkingRoute([for (final st in walk.stops) st.point])]);
+    if (!ok && mounted) showGlimgaToast(context, failed, icon: GlimgaIcons.info);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     final language = ref.watch(settingsProvider.select((st) => st.language));
     final wet = !isRoute && !(ref.watch(effectiveWeatherProvider)?.condition.isDry ?? true);
@@ -126,8 +165,36 @@ class _WalkContent extends ConsumerWidget {
 
     final stopList = _StopList(walk: walk, language: language);
     final note = MetaRow(icon: GlimgaIcons.info, text: s.walkStraightLines);
+    final n = walk.stops.length;
+    final step = ref.watch(walkProgressProvider.select((p) => p.stepOf(_progressKey))).clamp(0, n);
+    final int? active = step < n ? step : null;
+    final startButton = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GlimgaButton(
+          key: const Key('walk-start-google-maps'),
+          label: s.walkStartInGoogleMaps,
+          icon: GlimgaIcons.route,
+          onPressed: () => unawaited(_startInGoogleMaps()),
+        ),
+        const SizedBox(height: GlimgaSpace.xs),
+        Text(
+          s.walkStartInGoogleMapsSub,
+          textAlign: TextAlign.center,
+          style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft),
+        ),
+      ],
+    );
+    final guide = _StepGuide(
+      walk: walk,
+      step: step,
+      language: language,
+      onNext: () => unawaited(_next()),
+      onRestart: () => unawaited(_restart()),
+    );
+    final map = WalkMap(walk: walk, activeIndex: active);
 
-    return LayoutBuilder(
+    final content = LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= Breakpoints.medium && constraints.maxWidth > constraints.maxHeight;
         if (wide) {
@@ -142,7 +209,7 @@ class _WalkContent extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(child: WalkMap(walk: walk)),
+                      Expanded(child: map),
                       const SizedBox(height: GlimgaSpace.sm),
                       note,
                     ],
@@ -152,7 +219,15 @@ class _WalkContent extends ConsumerWidget {
                 Expanded(
                   flex: 5,
                   child: ListView(
-                    children: [header, const SizedBox(height: GlimgaSpace.xl), stopList],
+                    children: [
+                      header,
+                      const SizedBox(height: GlimgaSpace.lg),
+                      startButton,
+                      const SizedBox(height: GlimgaSpace.xl),
+                      guide,
+                      const SizedBox(height: GlimgaSpace.xl),
+                      stopList,
+                    ],
                   ),
                 ),
               ],
@@ -169,10 +244,14 @@ class _WalkContent extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   header,
+                  const SizedBox(height: GlimgaSpace.lg),
+                  startButton,
                   const SizedBox(height: GlimgaSpace.xl),
-                  SizedBox(height: mapHeight, child: WalkMap(walk: walk)),
+                  SizedBox(height: mapHeight, child: map),
                   const SizedBox(height: GlimgaSpace.sm),
                   note,
+                  const SizedBox(height: GlimgaSpace.xl),
+                  guide,
                   const SizedBox(height: GlimgaSpace.xl),
                   stopList,
                 ],
@@ -182,6 +261,159 @@ class _WalkContent extends ConsumerWidget {
         );
       },
     );
+    return Stack(
+      children: [
+        Positioned.fill(child: content),
+        Positioned.fill(
+          child: Align(alignment: Alignment.topCenter, child: GlimgaConfetti(controller: _confetti)),
+        ),
+      ],
+    );
+  }
+}
+
+/// In-app guide under the map: one stop at a time with "Directions to this
+/// stop" and "I'm here", then a small "Walk complete" moment. Progress is
+/// kept per day (walkProgressProvider), so leaving the tab keeps it.
+class _StepGuide extends StatelessWidget {
+  const _StepGuide({
+    required this.walk,
+    required this.step,
+    required this.language,
+    required this.onNext,
+    required this.onRestart,
+  });
+
+  final ResolvedWalk walk;
+  final int step;
+  final AppLanguage language;
+  final VoidCallback onNext;
+  final VoidCallback onRestart;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
+    final n = walk.stops.length;
+    final title = Semantics(header: true, child: Text(s.walkGuideTitle, style: GlimgaText.navTitle));
+
+    if (step >= n) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          title,
+          const SizedBox(height: GlimgaSpace.md),
+          GlimgaCard(
+            key: const Key('walk-guide-complete'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    const IconTile(icon: GlimgaIcons.done, size: 48, background: GlimgaColors.glimmer),
+                    const SizedBox(width: GlimgaSpace.md),
+                    Expanded(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(s.walkComplete, style: GlimgaText.cardTitle),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: GlimgaSpace.md),
+                Text(s.walkCompleteBody, style: GlimgaText.body),
+                const SizedBox(height: GlimgaSpace.lg),
+                GlimgaButton(
+                  key: const Key('walk-restart'),
+                  label: s.walkRestart,
+                  icon: GlimgaIcons.reset,
+                  kind: GlimgaButtonKind.secondary,
+                  onPressed: onRestart,
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+
+    final stop = walk.stops[step];
+    final name = stop.stop.name.resolve(language);
+    final note = stop.stop.note.resolve(language);
+    final last = step == n - 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        title,
+        const SizedBox(height: GlimgaSpace.md),
+        GlimgaCard(
+          key: const Key('walk-guide'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  StopNumber(number: step + 1, size: 48, active: true),
+                  const SizedBox(width: GlimgaSpace.md),
+                  Expanded(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.walkStepOf(step + 1, n),
+                            key: const Key('walk-guide-step'),
+                            style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft),
+                          ),
+                          Text(name, key: const Key('walk-guide-name'), style: GlimgaText.cardTitle),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (note.isNotEmpty) ...[
+                const SizedBox(height: GlimgaSpace.sm),
+                Text(note, style: GlimgaText.body),
+              ],
+              const SizedBox(height: GlimgaSpace.lg),
+              GlimgaButton(
+                key: const Key('walk-guide-directions'),
+                label: s.walkDirectionsToStop,
+                icon: GlimgaIcons.directions,
+                kind: GlimgaButtonKind.secondary,
+                onPressed: () => unawaited(_directions(context, stop)),
+              ),
+              const SizedBox(height: GlimgaSpace.sm),
+              GlimgaButton(
+                key: const Key('walk-guide-next'),
+                label: last ? s.walkImHereFinish : s.walkImHereNext,
+                icon: last ? GlimgaIcons.done : GlimgaIcons.next,
+                kind: GlimgaButtonKind.secondary,
+                onPressed: onNext,
+              ),
+              if (step > 0) ...[
+                const SizedBox(height: GlimgaSpace.sm),
+                GlimgaButton(
+                  key: const Key('walk-restart'),
+                  label: s.walkRestart,
+                  icon: GlimgaIcons.reset,
+                  kind: GlimgaButtonKind.link,
+                  onPressed: onRestart,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _directions(BuildContext context, ResolvedStop stop) async {
+    final failed = AppStrings.of(context).walkMapsFailed;
+    final ok = await openFirstAvailable([googleMapsWalkingTo(stop.point)]);
+    if (!ok && context.mounted) showGlimgaToast(context, failed, icon: GlimgaIcons.info);
   }
 }
 
@@ -269,11 +501,15 @@ class _StopTile extends StatelessWidget {
 }
 
 /// Numbered stop marker (amber fill, navy number and ring).
+/// [active]: the stop the user is walking to (navy fill, amber ring).
+/// [done]: already visited (white fill).
 class StopNumber extends StatelessWidget {
-  const StopNumber({super.key, required this.number, this.size = 40});
+  const StopNumber({super.key, required this.number, this.size = 40, this.active = false, this.done = false});
 
   final int number;
   final double size;
+  final bool active;
+  final bool done;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -282,14 +518,25 @@ class StopNumber extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: GlimgaColors.glimmer,
+            color: active
+                ? GlimgaColors.ink
+                : done
+                    ? GlimgaColors.surface
+                    : GlimgaColors.glimmer,
             shape: BoxShape.circle,
-            border: Border.all(color: GlimgaColors.ink, width: GlimgaSize.controlBorder),
+            border: Border.all(
+              color: active ? GlimgaColors.glimmer : GlimgaColors.ink,
+              width: active ? GlimgaSize.controlBorder * 2 : GlimgaSize.controlBorder,
+            ),
           ),
           child: Text(
             '$number',
             textScaler: TextScaler.noScaling,
-            style: GlimgaText.label.copyWith(fontSize: size * 0.45, height: 1),
+            style: GlimgaText.label.copyWith(
+              fontSize: size * 0.45,
+              height: 1,
+              color: active ? GlimgaColors.surface : GlimgaColors.ink,
+            ),
           ),
         ),
       );
@@ -298,9 +545,13 @@ class StopNumber extends StatelessWidget {
 /// OSM map with numbered markers and straight dashed lines. When tiles keep
 /// failing (offline) the map area shows a calm message with "Try again".
 class WalkMap extends ConsumerStatefulWidget {
-  const WalkMap({super.key, required this.walk});
+  const WalkMap({super.key, required this.walk, this.activeIndex});
 
   final ResolvedWalk walk;
+
+  /// Stop the user is walking to (highlighted, map centred on it once the
+  /// walk has started). Null: no stop highlighted (not started / finished).
+  final int? activeIndex;
 
   /// Tile errors before we give up and show the offline message. A single
   /// flaky tile is not worth hiding the whole map for.
@@ -313,6 +564,41 @@ class WalkMap extends ConsumerStatefulWidget {
 class _WalkMapState extends ConsumerState<WalkMap> {
   int _errors = 0;
   int _attempt = 0;
+  MapController _controller = MapController();
+  bool _ready = false;
+
+  /// Zoom when centring on one stop.
+  static const _stopZoom = 16.0;
+
+  List<LatLng> get _points => [for (final st in widget.walk.stops) st.point];
+
+  CameraFit get _fitAll => CameraFit.coordinates(coordinates: _points, padding: const EdgeInsets.all(48), maxZoom: 17);
+
+  void _focus() {
+    if (!_ready) return;
+    final active = widget.activeIndex;
+    try {
+      if (active != null && active > 0 && active < _points.length) {
+        _controller.move(_points[active], _stopZoom);
+      } else {
+        _controller.fitCamera(_fitAll);
+      }
+    } on Object catch (_) {
+      // The map can be mid-rebuild (e.g. retry); the next change refocuses.
+    }
+  }
+
+  @override
+  void didUpdateWidget(WalkMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.activeIndex != widget.activeIndex) _focus();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   void _onTileError(Object error) {
     if (!mounted || _errors >= WalkMap.errorThreshold) return;
@@ -325,7 +611,8 @@ class _WalkMapState extends ConsumerState<WalkMap> {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final points = [for (final st in widget.walk.stops) st.point];
+    final points = _points;
+    final active = widget.activeIndex;
     final failed = _errors >= WalkMap.errorThreshold;
     final tileProvider = ref.watch(walkTileProviderProvider);
 
@@ -350,6 +637,9 @@ class _WalkMapState extends ConsumerState<WalkMap> {
                     onAction: () => setState(() {
                       _errors = 0;
                       _attempt++;
+                      _ready = false;
+                      _controller.dispose();
+                      _controller = MapController();
                     }),
                   ),
                 ),
@@ -362,12 +652,14 @@ class _WalkMapState extends ConsumerState<WalkMap> {
                     const Positioned.fill(child: Skeleton(child: SkeletonBox(height: double.infinity, radius: 0))),
                     FlutterMap(
                       key: ValueKey(_attempt),
+                      mapController: _controller,
                       options: MapOptions(
-                        initialCameraFit: CameraFit.coordinates(
-                          coordinates: points,
-                          padding: const EdgeInsets.all(48),
-                          maxZoom: 17,
-                        ),
+                        initialCameraFit: _fitAll,
+                        onMapReady: () {
+                          _ready = true;
+                          // Coming back mid-walk: centre on the current stop.
+                          if ((active ?? 0) > 0) _focus();
+                        },
                         backgroundColor: const Color(0x00000000),
                         interactionOptions: const InteractionOptions(
                           flags: InteractiveFlag.pinchZoom | InteractiveFlag.doubleTapZoom,
@@ -394,7 +686,30 @@ class _WalkMapState extends ConsumerState<WalkMap> {
                         MarkerLayer(
                           markers: [
                             for (var i = 0; i < points.length; i++)
-                              Marker(point: points[i], width: 40, height: 40, child: StopNumber(number: i + 1)),
+                              if (i != active)
+                                Marker(
+                                  point: points[i],
+                                  width: 40,
+                                  height: 40,
+                                  child: StopNumber(
+                                    key: Key('walk-marker-${i + 1}'),
+                                    number: i + 1,
+                                    done: active != null ? i < active : false,
+                                  ),
+                                ),
+                            // The current stop: bigger, on top.
+                            if (active != null && active < points.length)
+                              Marker(
+                                point: points[active],
+                                width: 52,
+                                height: 52,
+                                child: StopNumber(
+                                  key: Key('walk-marker-active-${active + 1}'),
+                                  number: active + 1,
+                                  size: 52,
+                                  active: true,
+                                ),
+                              ),
                           ],
                         ),
                       ],

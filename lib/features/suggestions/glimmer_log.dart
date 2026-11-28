@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/app_prefs.dart';
 import '../../data/providers.dart';
+import '../glimmer_walk/walk_progress.dart';
 import '../mission/mission_state.dart';
 import 'suggestions_controller.dart';
 
@@ -36,9 +37,10 @@ int countThisWeek(List<DateTime> log, DateTime now) {
   return log.where((t) => !t.isBefore(monday) && t.isBefore(end)).length;
 }
 
-/// "I'll do it" taps plus done tiny missions this week.
+/// "I'll do it" taps, done tiny missions and finished walks this week.
 final glimmersThisWeekProvider = Provider<int>(
   (ref) =>
       countThisWeek(ref.watch(glimmerLogProvider), ref.watch(nowProvider)) +
-      countMissionsThisWeek(ref.watch(missionLogProvider).dates, ref.watch(effectiveNowProvider)),
+      countMissionsThisWeek(ref.watch(missionLogProvider).dates, ref.watch(effectiveNowProvider)) +
+      countWalksThisWeek(ref.watch(walkProgressProvider).done, ref.watch(effectiveNowProvider)),
 );

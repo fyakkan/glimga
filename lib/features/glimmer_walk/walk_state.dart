@@ -136,6 +136,28 @@ List<Uri> mapsUris(LatLng p, String label, {required TargetPlatform platform}) {
   };
 }
 
+String _ll(LatLng p) => '${p.latitude.toStringAsFixed(5)},${p.longitude.toStringAsFixed(5)}';
+
+/// One Google Maps walking route through ALL [stops] in order (Google Maps
+/// URLs format, no key). No origin, so Maps starts at the user's location;
+/// the last stop is the destination, the others are waypoints separated by
+/// an encoded "|" (%7C). Opens the Google Maps app if installed, otherwise
+/// the browser – on iOS too (Apple Maps URLs cannot do several stops).
+Uri googleMapsWalkingRoute(List<LatLng> stops) {
+  if (stops.isEmpty) return googleMapsWalkingTo(null);
+  final destination = _ll(stops.last);
+  final waypoints = stops.sublist(0, stops.length - 1).map(_ll).join('%7C');
+  final buffer = StringBuffer('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=$destination');
+  if (waypoints.isNotEmpty) buffer.write('&waypoints=$waypoints');
+  return Uri.parse(buffer.toString());
+}
+
+/// Walking directions from the user's location to one stop.
+Uri googleMapsWalkingTo(LatLng? stop) => Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&travelmode=walking'
+      '${stop == null ? '' : '&destination=${_ll(stop)}'}',
+    );
+
 /// Map tile source; null = flutter_map's default network provider (OSM).
 /// Overridden in tests to simulate being offline.
 final walkTileProviderProvider = Provider<TileProvider?>((ref) => null);
