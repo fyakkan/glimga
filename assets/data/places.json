@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "Opening hours are conservative approximations (so we never suggest a closed place). Verify before the demo. muenchen_de_url is intentionally empty until a human adds the official page.",
+  "version": 2,
+  "note": "Winter opening hours (2026/27) and free/paid status verified on official pages on 2026-11-28 (see docs/DATA_SOURCES.md). weekday_hours (1 = Monday ... 7 = Sunday) and date_hours override the daily window. Places without hours are open spaces (parks, squares). Seasonal places (beer garden, rowing boats) are only suggested in their seasons.",
   "items": [
     {
       "id": "eisbach-wave",
@@ -15,7 +15,8 @@
         "en": "Right in the city, people surf a standing river wave – even in winter, in wetsuits. Just watch from the bridge."
       },
       "phrase_hint": { "phrase": "Schau amoi!", "meaning": { "de": "Schau mal!", "en": "Look at that!" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""}
     },
     {
@@ -30,7 +31,8 @@
         "de": "Ein kleiner griechischer Tempel auf einem Hügel. Oben siehst du die Türme der Altstadt über den Bäumen.",
         "en": "A little Greek temple on a hill. From the top you see the old town's towers above the trees."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/monopteros",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/monopteros",
       "photo": {"image_asset":"assets/images/places/monopteros.jpg","author":"Jakub Hałun","licence":"CC BY 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Monopteros,_Englischer_Garten,_Munich,_20251110_0835_6028.jpg"}
     },
     {
@@ -46,7 +48,8 @@
         "en": "A wooden pagoda, brass music and long benches under chestnut trees. In Munich beer gardens you may bring your own picnic."
       },
       "phrase_hint": { "phrase": "Brotzeit", "meaning": { "de": "Vesper, kleine Mahlzeit", "en": "a hearty snack / picnic" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
       "photo": {"image_asset":"assets/images/places/chinesischer-turm.jpg","author":"Diliff","licence":"CC BY 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Munich_English_Gardens_-_Chinese_Tower_Beer_Garden_-_August_2006.jpg"}
     },
     {
@@ -61,7 +64,8 @@
         "de": "Ein Boot mieten, um die kleinen Inseln rudern und den Enten zuschauen. Ganz gemütlich.",
         "en": "Rent a boat, row around the little islands and watch the ducks. Very relaxed."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/attractions/english-garden",
       "photo": {"image_asset":"assets/images/places/kleinhesseloher-see.jpg","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Kleinhesseloher_See.jpg"}
     },
     {
@@ -72,13 +76,15 @@
       "indoor": false, "free": true, "duration_minutes": 45,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "seasons": [],
-      "opens_at": "08:00", "closes_at": "18:00", "closed_weekdays": [7],
+      "opens_at": "10:00", "closes_at": "17:00", "closed_weekdays": [7],
+      "weekday_hours": {"6": "10:00-15:00"},
       "description": {
         "de": "Obst, Blumen, Käse und der blau-weiße Maibaum. Schauen kostet nichts – probieren ist erlaubt.",
         "en": "Fruit, flowers, cheese and the blue-and-white maypole. Looking is free – tasting is encouraged."
       },
       "phrase_hint": { "phrase": "Grüß Gott", "meaning": { "de": "Guten Tag", "en": "hello (polite)" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/attractions/viktualienmarkt-top-sight-munich",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/attractions/viktualienmarkt-top-sight-munich",
       "photo": {"image_asset":"assets/images/places/viktualienmarkt.jpg","author":"Wikiolo","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Viktualienmarkt_2016.jpg"}
     },
     {
@@ -94,7 +100,8 @@
         "de": "Im Rathausturm tanzen Figuren den Schäfflertanz – täglich um 11 und 12 Uhr, von März bis Oktober auch um 17 Uhr.",
         "en": "Figures in the town hall tower dance the coopers' dance – daily at 11 and 12, and from March to October also at 5 pm."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/marienplatz",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/marienplatz",
       "photo": {"image_asset":"assets/images/places/marienplatz-glockenspiel.jpg","author":"Steffen Flor","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Neues_Rathaus_M%C3%BCnchen_2018_(cropped).jpg"}
     },
     {
@@ -105,13 +112,16 @@
       "indoor": false, "free": false, "duration_minutes": 45,
       "suitable_for": ["alone", "kids", "friends", "partner"],
       "seasons": [],
-      "opens_at": "10:00", "closes_at": "17:00",
+      "opens_at": "09:00", "closes_at": "18:30",
+      "weekday_hours": {"6": "09:00-19:30", "7": "09:00-19:30"},
+      "date_hours": {"2026-12-24": "09:00-14:00", "2026-12-25": "closed", "2026-12-31": "09:00-14:00", "2027-01-01": "closed"},
       "description": {
         "de": "Rund 300 Stufen bis zur Aussicht über die Dächer. An klaren Tagen siehst du die Alpen.",
         "en": "About 300 steps up to a view over the rooftops. On clear days you can see the Alps."
       },
       "phrase_hint": { "phrase": "Föhn", "meaning": { "de": "warmer Wind, Alpen ganz nah", "en": "warm wind – the Alps look close" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter",
       "photo": {"image_asset":"assets/images/places/alter-peter.jpg","author":"Jorge Royan","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Munich_-_The_Alter_Peter_tower_-_7411.jpg"}
     },
     {
@@ -127,7 +137,8 @@
         "de": "Im Eingang ist ein Fußabdruck im Boden. Die Legende sagt: Der Teufel hat hier vor Wut gestampft.",
         "en": "There is a footprint in the floor at the entrance. Legend says the devil stamped here in anger."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/churches/cathedral-church-our-lady-all-about-frauenkirche-munich",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/churches/cathedral-church-our-lady-all-about-frauenkirche-munich",
       "photo": {"image_asset":"assets/images/places/frauenkirche-teufelstritt.jpg","author":"Diliff","licence":"CC BY 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Frauenkirche_Munich_-_View_from_Peterskirche_Tower.jpg"}
     },
     {
@@ -139,11 +150,13 @@
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "09:00", "closes_at": "18:00",
+      "weekday_hours": {"5": "13:00-18:00"},
       "description": {
         "de": "Winzig von außen, innen ein Feuerwerk aus Gold und Marmor. Die Brüder Asam bauten sie als eigene Kirche.",
         "en": "Tiny from outside, a firework of gold and marble inside. The Asam brothers built it as their own church."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/churches/asam-church-late-baroque-masterpiece-sendlinger-strasse",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/churches/asam-church-late-baroque-masterpiece-sendlinger-strasse",
       "photo": {"image_asset":"assets/images/places/asamkirche.jpg","author":"Wikiolo, derivative work Lämpel","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:St._Nepomuk_retusche.jpg"}
     },
     {
@@ -155,11 +168,13 @@
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "09:00", "closes_at": "17:00",
+      "date_hours": {"2026-12-24": "closed", "2026-12-25": "closed", "2026-12-31": "closed", "2027-01-01": "closed"},
       "description": {
         "de": "Flugzeuge, Schiffe, Bergwerk und Experimente zum Anfassen – auf einer Insel in der Isar.",
         "en": "Planes, ships, a mine and hands-on experiments – on an island in the Isar."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.deutsches-museum.de/museumsinsel/besuch/oeffnungszeiten",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/deutsches-museum-muenchen",
       "photo": {"image_asset":"assets/images/places/deutsches-museum.jpg","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Deutsches_Museum_Portrait_4.jpg"}
     },
     {
@@ -171,11 +186,13 @@
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "weekday_hours": {"4": "10:00-20:00"},
       "description": {
         "de": "Kunst, Design und Architektur unter einer riesigen Glaskuppel. Sonntags kostet der Eintritt nur 1 Euro.",
         "en": "Art, design and architecture under a huge glass dome. On Sundays entry is just 1 euro."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.pinakothek-der-moderne.de/besuch-planen/",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/pinakothek-der-moderne",
       "photo": {"image_asset":"assets/images/places/pinakothek-der-moderne.jpg","author":"B. Erdödy","licence":"CC BY-SA 2.0 de","source_url":"https://commons.wikimedia.org/wiki/File:PinamodernBRI3860.jpg"}
     },
     {
@@ -187,11 +204,13 @@
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "weekday_hours": {"2": "10:00-20:00", "3": "10:00-20:00"},
       "description": {
-        "de": "Alte Meister wie Rubens und Dürer. Sonntags kostet der Eintritt nur 1 Euro.",
-        "en": "Old masters like Rubens and Dürer. On Sundays entry is just 1 euro."
+        "de": "Alte Meister wie Rubens und Dürer. Sonntags ist der Eintritt günstiger.",
+        "en": "Old masters like Rubens and Dürer. Entry is cheaper on Sundays."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.pinakothek.de/de/besuch",
+      "muenchen_de_url": "https://www.muenchen.de/alte-pinakothek",
       "photo": {"image_asset":"assets/images/places/alte-pinakothek.jpg","author":"Detroit Publishing Co.","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_Alte_Pinakothek_um_1900.jpg"}
     },
     {
@@ -203,11 +222,14 @@
       "suitable_for": ["alone", "friends", "partner"],
       "seasons": [],
       "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "weekday_hours": {"4": "10:00-20:00"},
+      "date_hours": {"2026-12-24": "closed", "2026-12-25": "closed", "2026-12-31": "closed"},
       "description": {
         "de": "Moderne Kunst in einem Haus aus tausenden bunten Keramikstäben. Sonntags kostet der Eintritt nur 1 Euro.",
         "en": "Modern art in a building covered in thousands of colourful ceramic rods. On Sundays entry is just 1 euro."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-brandhorst",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-brandhorst",
       "photo": {"image_asset":"assets/images/places/museum-brandhorst.jpg","author":"Raimond Spekking","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Museum_Brandhorst_M%C3%BCnchen,_s%C3%BCdwestliche_Seite-7625.jpg"}
     },
     {
@@ -219,11 +241,13 @@
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "weekday_hours": {"4": "10:00-20:00"},
       "description": {
         "de": "Blaue Pferde und leuchtende Farben von Franz Marc, Kandinsky und Gabriele Münter in einer gelben Villa.",
         "en": "Blue horses and glowing colours by Franz Marc, Kandinsky and Gabriele Münter in a yellow villa."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/lenbachhaus-muenchen",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/lenbachhaus-muenchen",
       "photo": {"image_asset":"assets/images/places/lenbachhaus.jpg","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Lenbachhaus_in_M%C3%BCnchen_07.jpg"}
     },
     {
@@ -239,6 +263,7 @@
         "de": "Ein wildes Glasdach, glänzende Autos und Motorräder – das Gebäude ist frei zugänglich, ideal bei Regen.",
         "en": "A wild glass roof, shiny cars and motorbikes – the building is free to enter, ideal on rainy days."
       },
+      "source_url": "https://branchenbuch.portal.muenchen.de/mhp/1352438/",
       "muenchen_de_url": "",
       "photo": {"image_asset":"assets/images/places/bmw-welt.jpg","author":"Richard Bartz","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:BMW_Welt_Night.jpg"}
     },
@@ -255,7 +280,8 @@
         "en": "An easy hill with views over the tent roof, the Olympic lake and – on Föhn days – all the way to the Alps."
       },
       "phrase_hint": { "phrase": "Schee", "meaning": { "de": "schön", "en": "beautiful" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/olympiaberg",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/olympiaberg",
       "photo": {"image_asset":"assets/images/places/olympiaberg.jpg","author":"Andreas Thum","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Olympiaberg2006.jpg"}
     },
     {
@@ -267,11 +293,14 @@
       "suitable_for": ["kids", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "10:00", "closes_at": "17:00",
+      "weekday_hours": {"6": "09:00-18:00", "7": "09:00-18:00"},
+      "date_hours": {"2026-12-24": "closed"},
       "description": {
         "de": "Haie, Seepferdchen und ein Tunnel unter dem Wasser. Warm und trocken für kleine Entdecker.",
         "en": "Sharks, seahorses and a tunnel under the water. Warm and dry for little explorers."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/node/5647",
+      "muenchen_de_url": "https://www.muenchen.de/node/5647",
       "photo": {"image_asset":"assets/images/places/sea-life.jpg","author":"Maximilian Dörrbecker","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Sea_Life.JPG"}
     },
     {
@@ -286,6 +315,7 @@
         "de": "Im kleinen Dianatempel in der Mitte spielen oft Straßenmusiker. Die Akustik ist wunderbar.",
         "en": "Street musicians often play in the little Diana temple in the middle. The acoustics are wonderful."
       },
+      "source_url": "",
       "muenchen_de_url": "",
       "photo": {"image_asset":"assets/images/places/hofgarten.jpg","author":"Oliver Kurmis","licence":"CC BY-SA 3.0 de","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_Hofgartentempel.jpg"}
     },
@@ -301,7 +331,8 @@
         "de": "Schwäne, Kanäle und kleine versteckte Schlösschen. Der Park selbst kostet keinen Eintritt.",
         "en": "Swans, canals and little hidden pavilions. The park itself is free to enter."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/parks/nymphenburg-palace-park",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/parks/nymphenburg-palace-park",
       "photo": {"image_asset":"assets/images/places/nymphenburg-park.jpg","author":"GFreihalter","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen-Nymphenburg_Schlosspark_Monopteros_801.jpg"}
     },
     {
@@ -313,11 +344,13 @@
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "09:00", "closes_at": "16:00",
+      "date_hours": {"2026-12-24": "closed", "2026-12-31": "closed"},
       "description": {
         "de": "Tropische Wärme, Riesenseerosen und Kakteen – perfekt, wenn es draußen grau ist.",
         "en": "Tropical warmth, giant water lilies and cacti – perfect when it's grey outside."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/museums/botanical-garden",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/museums/botanical-garden",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""}
     },
     {
@@ -328,12 +361,15 @@
       "indoor": true, "free": false, "duration_minutes": 90,
       "suitable_for": ["kids", "grandparents", "partner", "alone"],
       "seasons": [],
-      "opens_at": "10:00", "closes_at": "17:00", "closed_weekdays": [1],
+      "opens_at": "09:00", "closes_at": "17:00", "closed_weekdays": [1],
+      "weekday_hours": {"6": "10:00-18:00", "7": "10:00-18:00"},
+      "date_hours": {"2026-12-24": "closed", "2026-12-25": "closed", "2026-12-31": "closed", "2027-01-01": "closed"},
       "description": {
         "de": "Dinosaurier, Kristalle und ein Mammutzahn im Nordflügel von Schloss Nymphenburg. Günstig und kinderfreundlich.",
         "en": "Dinosaurs, crystals and a mammoth tooth in the north wing of Nymphenburg Palace. Cheap and kid-friendly."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/museums/museum-mensch-und-natur-en",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/museums/museum-mensch-und-natur-en",
       "photo": {"image_asset":"assets/images/places/museum-mensch-natur.jpg","author":"Maximilian Dörrbecker","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Museum_Mensch_und_Natur_(Schild).JPG"}
     },
     {
@@ -348,7 +384,8 @@
         "de": "Ein japanischer Garten, eine thailändische Sala, eine nepalesische Pagode und ein Rosengarten – Weltreise zu Fuß.",
         "en": "A Japanese garden, a Thai sala, a Nepalese pagoda and a rose garden – a world trip on foot."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/parks/westpark",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/parks/westpark",
       "photo": {"image_asset":"assets/images/places/westpark.jpg","author":"Maximilian Dörrbecker (Chumwa)","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Westpark_(M%C3%BCnchen)_-_Panoramablick_in_den_Ostteil.jpg"}
     },
     {
@@ -364,6 +401,7 @@
         "en": "The Isar becomes a city beach: feet in the cold water, a picnic on the pebbles, sunset."
       },
       "phrase_hint": { "phrase": "Bassd scho", "meaning": { "de": "passt schon, alles gut", "en": "it's all good" } },
+      "source_url": "",
       "muenchen_de_url": "",
       "photo": {"image_asset":"assets/images/places/flaucher.jpg","author":"Achim Lammerts (Syntaxys)","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:2015-10-24_D300-3666_Achim-Lammerts_Munich-Isar-Flaucher.jpg"}
     },
@@ -375,12 +413,15 @@
       "indoor": true, "free": false, "duration_minutes": 120,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "seasons": [],
-      "opens_at": "08:00", "closes_at": "22:00",
+      "opens_at": "07:30", "closes_at": "22:00",
+      "weekday_hours": {"1": "15:00-22:00", "5": "11:00-21:00", "6": "11:00-21:00", "7": "10:00-18:00"},
+      "date_hours": {"2026-12-24": "closed", "2026-12-31": "closed", "2027-01-01": "closed"},
       "description": {
         "de": "Ein Jugendstil-Hallenbad von 1901 direkt an der Isar – wie Schwimmen in einem Palast.",
         "en": "An Art Nouveau swimming hall from 1901 right by the Isar – like swimming in a palace."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/freizeit/hallenbaeder/muellersches-volksbad",
+      "muenchen_de_url": "https://www.muenchen.de/freizeit/hallenbaeder/muellersches-volksbad",
       "photo": {"image_asset":"assets/images/places/muellersches-volksbad.jpg","author":"S nova","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Muellersches_Volksbad,_Muenchen.jpg"}
     },
     {
@@ -392,11 +433,13 @@
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "seasons": [],
       "opens_at": "09:00", "closes_at": "17:00",
+      "date_hours": {"2026-12-24": "09:00-16:00", "2026-12-31": "09:00-16:00"},
       "description": {
         "de": "Eisbären, Elefanten und Pinguine an der Isar. Die Tiere leben nach Kontinenten sortiert.",
         "en": "Polar bears, elephants and penguins by the Isar. The animals live sorted by continent."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.hellabrunn.de/en/park-visit/general-information/opening-hours-and-directions",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/tierpark-hellabrunn/besucherservice",
       "photo": {"image_asset":"assets/images/places/tierpark-hellabrunn.jpg","author":"STSprenzel","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:TierparkHellabrunn_aerial_view.jpg"}
     },
     {
@@ -412,6 +455,7 @@
         "en": "The giant bronze lady with her lion watches over the Wiesn. Outside Oktoberfest there is wonderful open space."
       },
       "phrase_hint": { "phrase": "Wiesn", "meaning": { "de": "das Oktoberfest", "en": "Oktoberfest" } },
+      "source_url": "",
       "muenchen_de_url": "",
       "photo": {"image_asset":"assets/images/places/bavaria-theresienwiese.jpg","author":"Hvezd (assumed)","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Bavaria_2.jpg"}
     },
@@ -428,7 +472,8 @@
         "de": "Säulen wie im alten Griechenland, weite Rasenflächen – abends wunderschön beleuchtet.",
         "en": "Columns like ancient Greece and wide lawns – beautifully lit in the evening."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/konigsplatz-munich-sights-events-and-history",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/konigsplatz-munich-sights-events-and-history",
       "photo": {"image_asset":"assets/images/places/koenigsplatz.jpg","author":"Tk","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Koenigsplatz.jpg"}
     },
     {
@@ -445,7 +490,8 @@
         "en": "A round flower square in front of the theatre. Sit down, watch people, enjoy the neighbourhood."
       },
       "phrase_hint": { "phrase": "Servus", "meaning": { "de": "Hallo / Tschüss", "en": "hello / bye" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/sehenswerte-plaetze/gaertnerplatz",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/sehenswerte-plaetze/gaertnerplatz",
       "photo": {"image_asset":"assets/images/places/gaertnerplatz.jpg","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_G%C3%A4rtnerplatzviertel_(view_from_the_east).jpg"}
     },
     {
@@ -460,7 +506,8 @@
         "de": "Ein Gehege mit Hirschen direkt neben einem der größten Biergärten der Stadt. Kinder lieben es.",
         "en": "A deer enclosure right next to one of the city's biggest beer gardens. Kids love it."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/parks/hirschgarten",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/parks/hirschgarten",
       "photo": {"image_asset":"assets/images/places/hirschgarten.jpg","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Hirschgarten_in_Munich_(view_from_the_southwest).jpg"}
     },
     {
@@ -475,7 +522,8 @@
         "de": "Der Hügel wurde aus Trümmern des Krieges aufgeschüttet – heute ein grüner Aussichtspunkt über Schwabing.",
         "en": "The hill was built from wartime rubble – today it is a green viewpoint over Schwabing."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/parks/luitpoldpark",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/parks/luitpoldpark",
       "photo": {"image_asset":"assets/images/places/luitpoldpark.jpg","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Luitpoldpark_in_Munich_(view_from_the_southwest).jpg"}
     },
     {
@@ -486,12 +534,13 @@
       "indoor": true, "free": false, "duration_minutes": 90,
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "seasons": [],
-      "opens_at": "10:00", "closes_at": "23:00",
+      "opens_at": "11:00", "closes_at": "23:30",
       "description": {
         "de": "Holzbänke, Blasmusik und riesige Brezn. Touristisch? Ja. Gemütlich bei Regen? Auch ja.",
         "en": "Wooden benches, brass music and huge pretzels. Touristy? Yes. Cosy on a rainy day? Also yes."
       },
       "phrase_hint": { "phrase": "A Mass", "meaning": { "de": "ein Liter Bier", "en": "a litre of beer" } },
+      "source_url": "https://www.hofbraeuhaus.de/",
       "muenchen_de_url": "",
       "photo": {"image_asset":"assets/images/places/hofbraeuhaus.jpg","author":"Kiban","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Hofbrauhaus.JPG"}
     },
@@ -509,7 +558,8 @@
         "en": "The palace of Bavaria's kings with lavish halls. Rub the lions' shields at the entrance for luck first!"
       },
       "phrase_hint": { "phrase": "Kini", "meaning": { "de": "König (meist Ludwig II.)", "en": "king (usually Ludwig II)" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/residenz",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/museen/residenz",
       "photo": {"image_asset":"assets/images/places/residenz.jpg","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Munich_Residenz.jpg"}
     },
     {
@@ -524,7 +574,8 @@
         "de": "Am Karlsplatz sprudelt im Sommer ein großer Brunnen. Hinsetzen, Füße rein, durchatmen.",
         "en": "In summer a big fountain bubbles at Karlsplatz. Sit down, dip your feet, breathe."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/sehenswuerdigkeiten/sehenswerte-plaetze/karlsplatz-stachus",
+      "muenchen_de_url": "https://www.muenchen.de/sehenswuerdigkeiten/sehenswerte-plaetze/karlsplatz-stachus",
       "photo": {"image_asset":"assets/images/places/karlsplatz-brunnen.jpg","author":"Lars Steffens","licence":"CC BY-SA 2.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen,_Stachus_(9447537798)_(3).jpg"}
     },
     {
@@ -540,7 +591,8 @@
         "de": "Über die Isarbrücke zum Sitz des Bayerischen Landtags. Abends leuchtet die Fassade golden.",
         "en": "Cross the Isar bridge to the seat of the Bavarian parliament. In the evening the façade glows golden."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/maximilianeum",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/maximilianeum",
       "photo": {"image_asset":"assets/images/places/maximilianeum.jpg","author":"High Contrast","licence":"CC BY 3.0 de","source_url":"https://commons.wikimedia.org/wiki/File:Westseite_des_Maximilianeum,_2013.jpg"}
     },
     {
@@ -556,7 +608,8 @@
         "de": "Ein goldener Engel auf einer hohen Säule über der Isar. Von den Stufen aus schaust du die Prinzregentenstraße hinunter.",
         "en": "A golden angel on a tall column above the Isar. From the steps you look down Prinzregentenstraße."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/en/sights/parks/maximiliansanlagen",
+      "muenchen_de_url": "https://www.muenchen.de/en/sights/parks/maximiliansanlagen",
       "photo": {"image_asset":"assets/images/places/friedensengel.jpg","author":"Guido Radig","licence":"CC BY 3.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Friedensengel_mit_Font%C3%A4ne_(tone-mapping).jpg"}
     }
   ]

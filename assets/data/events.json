@@ -1,212 +1,200 @@
 {
-  "version": 1,
-  "note": "ALL dates and hours are estimates based on previous years and MUST be verified for 2026 (set verified: true once checked). Hours are simplified to one daily window.",
+  "version": 2,
+  "note": "Dates and hours verified on the official muenchen.de pages on 2026-11-28 (see docs/DATA_SOURCES.md). Optional weekday_hours (1 = Monday ... 7 = Sunday) and date_hours override the daily window; \"closed\" closes a whole day.",
   "items": [
     {
       "id": "christkindlmarkt-marienplatz",
       "name": { "de": "Christkindlmarkt am Marienplatz", "en": "Christmas market at Marienplatz" },
       "category": "christmas_market", "area": "Altstadt",
       "lat": 48.1372, "lon": 11.5757,
-      "start_date": "2026-11-23", "end_date": "2026-12-24",
+      "start_date": "2026-11-20", "end_date": "2026-12-24",
       "opens_at": "10:00", "closes_at": "21:00",
+      "weekday_hours": {"7": "10:00-20:00"},
+      "date_hours": {"2026-11-22": "closed", "2026-12-24": "10:00-14:00"},
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
-        "de": "Der große Markt vor dem Rathaus: riesiger Christbaum, Krippen, gebrannte Mandeln und Glühwein.",
-        "en": "The big market in front of the town hall: a giant Christmas tree, nativity scenes, roasted almonds and mulled wine."
+        "de": "Der große Markt rund um den Marienplatz mit Rindermarkt und Kripperlmarkt am Alten Peter: riesiger Christbaum, Krippen, gebrannte Mandeln und Glühwein.",
+        "en": "The big market around Marienplatz, Rindermarkt and the nativity market at Alter Peter: a giant Christmas tree, nativity scenes, roasted almonds and mulled wine."
       },
       "phrase_hint": { "phrase": "Schmankerl", "meaning": { "de": "Leckerei", "en": "a tasty treat" } },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/muenchner-christkindlmarkt-marienplatz",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/muenchner-christkindlmarkt-marienplatz",
       "photo": {"image_asset":"assets/images/events/christkindlmarkt-marienplatz.jpg","author":"Ramessos","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:WeihnachtsmarktMuenchen.jpg"},
-      "verified": false
+      "verified": true
     },
     {
       "id": "weihnachtsdorf-residenz",
       "name": { "de": "Weihnachtsdorf im Kaiserhof der Residenz", "en": "Christmas village in the Residenz courtyard" },
       "category": "christmas_market", "area": "Altstadt",
       "lat": 48.1413, "lon": 11.5788,
-      "start_date": "2026-11-23", "end_date": "2026-12-22",
+      "start_date": "2026-11-16", "end_date": "2026-12-22",
       "opens_at": "11:00", "closes_at": "21:00",
+      "date_hours": {"2026-12-22": "11:00-20:00"},
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
         "de": "Kleine Holzhäuschen im Schlosshof, mit Märchenfiguren für Kinder. Ruhiger als der Marienplatz.",
         "en": "Little wooden huts in the palace courtyard, with fairy-tale figures for kids. Calmer than Marienplatz."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsdorf-der-residenz",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsdorf-der-residenz",
       "photo": {"image_asset":"assets/images/events/weihnachtsdorf-residenz.jpg","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Residenz_M%C3%BCnchen_Weihnachtsdorf_04.jpg"},
-      "verified": false
+      "verified": true
     },
     {
       "id": "mittelaltermarkt-wittelsbacherplatz",
       "name": { "de": "Mittelaltermarkt am Wittelsbacherplatz", "en": "Medieval market at Wittelsbacherplatz" },
       "category": "christmas_market", "area": "Altstadt",
       "lat": 48.1430, "lon": 11.5765,
-      "start_date": "2026-11-23", "end_date": "2026-12-23",
+      "start_date": "2026-11-20", "end_date": "2026-12-23",
       "opens_at": "11:00", "closes_at": "21:00",
+      "date_hours": {"2026-11-22": "closed"},
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
-        "de": "Gaukler, Fackeln, Schmiede und Met – Weihnachtsmarkt wie vor 500 Jahren.",
-        "en": "Jugglers, torches, blacksmiths and mead – a Christmas market like 500 years ago."
+        "de": "Historische Marktstände und Handwerk, an den Adventswochenenden Gaukler, Musikanten und Feuerkünstler – Weihnachtsmarkt wie früher.",
+        "en": "Historic stalls and crafts; at Advent weekends jugglers, musicians and fire artists – a Christmas market like long ago."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/muenchner-adventsspektakel",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/muenchner-adventsspektakel",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""},
-      "verified": false
+      "verified": true
     },
     {
       "id": "tollwood-winter",
       "name": { "de": "Tollwood Winterfestival", "en": "Tollwood Winter Festival" },
       "category": "christmas_market", "area": "Theresienwiese",
       "lat": 48.1318, "lon": 11.5490,
-      "start_date": "2026-11-25", "end_date": "2026-12-31",
-      "opens_at": "14:00", "closes_at": "23:00",
+      "start_date": "2026-11-24", "end_date": "2026-12-23",
+      "opens_at": "14:00", "closes_at": "23:30",
+      "weekday_hours": {"1": "14:00-22:30", "6": "11:00-23:30", "7": "11:00-22:30"},
+      "date_hours": {"2026-12-23": "14:00-22:00"},
       "indoor": false, "free": true, "duration_minutes": 120,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
         "de": "Bunte Zelte auf der Theresienwiese: Essen aus aller Welt, Kunsthandwerk und Musik. Der Eintritt aufs Gelände ist frei.",
         "en": "Colourful tents on the Theresienwiese: food from around the world, crafts and music. Entry to the grounds is free."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""},
-      "verified": false
+      "verified": true
     },
     {
       "id": "christkindlmarkt-chinesischer-turm",
       "name": { "de": "Christkindlmarkt am Chinesischen Turm", "en": "Christmas market at the Chinese Tower" },
       "category": "christmas_market", "area": "Englischer Garten",
       "lat": 48.1527, "lon": 11.5921,
-      "start_date": "2026-11-27", "end_date": "2026-12-23",
-      "opens_at": "12:00", "closes_at": "20:30",
+      "start_date": "2026-11-19", "end_date": "2026-12-23",
+      "opens_at": "11:30", "closes_at": "20:30",
+      "closed_weekdays": [1, 2],
+      "weekday_hours": {"6": "11:00-20:30", "7": "11:00-20:30"},
+      "date_hours": {"2026-12-21": "11:00-20:30", "2026-12-22": "11:00-20:30", "2026-12-23": "11:00-20:30"},
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
-        "de": "Mitten im Englischen Garten, mit Kinderkarussell und Eisstockbahn unter der leuchtenden Pagode.",
-        "en": "In the middle of the English Garden, with a kids' carousel and curling lanes beneath the glowing pagoda."
+        "de": "Mitten im Englischen Garten: am Wochenende Musik vom Turm und Kutschfahrten durch den Park.",
+        "en": "In the middle of the English Garden: music from the tower and horse-drawn carriage rides at weekends."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-am-chinesischen-turm",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-am-chinesischen-turm",
       "photo": {"image_asset":"assets/images/events/christkindlmarkt-chinesischer-turm.jpg","author":"Usien","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Chinesischer_Turm_Englischer_Garten_Muenchen_Weihnachtsmarkt.JPG"},
-      "verified": false
+      "verified": true
     },
     {
       "id": "pink-christmas",
       "name": { "de": "Pink Christmas am Stephansplatz", "en": "Pink Christmas at Stephansplatz" },
       "category": "christmas_market", "area": "Altstadt",
       "lat": 48.1335, "lon": 11.5670,
-      "start_date": "2026-11-23", "end_date": "2026-12-23",
-      "opens_at": "12:00", "closes_at": "22:00",
+      "start_date": "2026-11-20", "end_date": "2026-12-20",
+      "opens_at": "16:00", "closes_at": "22:00",
+      "weekday_hours": {"6": "14:00-22:00", "7": "14:00-22:00"},
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "friends", "partner"],
       "description": {
         "de": "Münchens queerer Weihnachtsmarkt: viel Pink, viel Glitzer, sehr herzlich.",
         "en": "Munich's queer Christmas market: lots of pink, lots of glitter, very warm-hearted."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/pink-christmas",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/pink-christmas",
       "photo": {"image_asset":"assets/images/events/pink-christmas.jpg","author":"Rob Young from United Kingdom","licence":"CC BY 2.0","source_url":"https://commons.wikimedia.org/wiki/File:Pink_Christmas,_Munich_(27441302778).jpg"},
-      "verified": false
+      "verified": true
     },
     {
       "id": "weihnachtsmarkt-haidhausen",
       "name": { "de": "Haidhauser Weihnachtsmarkt am Weißenburger Platz", "en": "Haidhausen Christmas market at Weißenburger Platz" },
       "category": "christmas_market", "area": "Haidhausen",
       "lat": 48.1285, "lon": 11.5960,
-      "start_date": "2026-11-23", "end_date": "2026-12-24",
-      "opens_at": "11:00", "closes_at": "20:30",
+      "start_date": "2026-11-20", "end_date": "2026-12-24",
+      "opens_at": "11:00", "closes_at": "21:00",
+      "date_hours": {"2026-11-22": "closed", "2026-12-24": "10:00-14:00"},
       "indoor": false, "free": true, "duration_minutes": 45,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
       "description": {
         "de": "Ein kleiner Viertelmarkt rund um den Brunnen – hier treffen sich die Nachbarn.",
         "en": "A small neighbourhood market around the fountain – this is where the neighbours meet."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/haidhauser-weihnachtsmarkt",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/haidhauser-weihnachtsmarkt",
       "photo": {"image_asset":"assets/images/events/weihnachtsmarkt-haidhausen.jpg","author":"Strubbl","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Haidhauser_Weihnachtsmarkt_Bild_4_2024-12-11.jpg"},
-      "verified": false
+      "verified": true
     },
     {
       "id": "eiszauber-karlsplatz",
       "name": { "de": "Eislaufen beim Münchner Eiszauber", "en": "Ice skating at Münchner Eiszauber" },
       "category": "ice_skating", "area": "Karlsplatz",
       "lat": 48.1392, "lon": 11.5658,
-      "start_date": "2026-11-20", "end_date": "2027-01-06",
-      "opens_at": "10:00", "closes_at": "22:00",
+      "start_date": "2026-11-13", "end_date": "2027-01-10",
+      "opens_at": "10:30", "closes_at": "22:00",
+      "date_hours": {"2026-11-15": "closed", "2026-11-22": "closed"},
       "indoor": false, "free": false, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner"],
       "description": {
-        "de": "Eislaufen mitten in der Stadt am Stachus, mit Musik und Lichtern. Schlittschuhe kann man leihen.",
-        "en": "Ice skating in the city centre at Stachus, with music and lights. You can rent skates."
+        "de": "Schlittschuhlaufen unter freiem Himmel am Stachus, dazu Hütten mit bayerischen Schmankerln und heißen Getränken.",
+        "en": "Ice skating under the open sky at Stachus, with huts selling Bavarian snacks and hot drinks."
       },
-      "muenchen_de_url": "",
+      "source_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/muenchner-eiszauber",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/muenchner-eiszauber",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""},
-      "verified": false
+      "verified": true
     },
     {
-      "id": "tollwood-sommer",
-      "name": { "de": "Tollwood Sommerfestival", "en": "Tollwood Summer Festival" },
-      "category": "festival", "area": "Olympiapark",
-      "lat": 48.1690, "lon": 11.5470,
-      "start_date": "2026-06-24", "end_date": "2026-07-19",
-      "opens_at": "14:00", "closes_at": "23:00",
-      "indoor": false, "free": true, "duration_minutes": 120,
-      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
-      "description": {
-        "de": "Zelte, Musik und Essen aus aller Welt im Olympiapark Süd. Das Gelände ist frei zugänglich.",
-        "en": "Tents, music and food from around the world in the south of the Olympic Park. The grounds are free to enter."
-      },
-      "muenchen_de_url": "",
-      "photo": {"image_asset":"assets/images/events/tollwood-sommer.jpg","author":"Diego Delso","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Tollwood,_M%C3%BAnich,_Alemania,_2012-07-15,_DD_02.jpg"},
-      "verified": false
-    },
-    {
-      "id": "kocherlball",
-      "name": { "de": "Kocherlball am Chinesischen Turm", "en": "Kocherlball at the Chinese Tower" },
-      "category": "festival", "area": "Englischer Garten",
-      "lat": 48.1525, "lon": 11.5920,
-      "start_date": "2026-07-19", "end_date": "2026-07-19",
-      "opens_at": "06:00", "closes_at": "10:00",
-      "indoor": false, "free": true, "duration_minutes": 120,
+      "id": "krampuslauf",
+      "name": { "de": "Krampuslauf durch die Altstadt", "en": "Krampus run through the old town" },
+      "category": "festival", "area": "Altstadt",
+      "lat": 48.1372, "lon": 11.5757,
+      "start_date": "2026-12-13", "end_date": "2026-12-13",
+      "opens_at": "15:00", "closes_at": "17:00",
+      "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "friends", "partner", "grandparents"],
       "description": {
-        "de": "Früh um sechs wird im Biergarten getanzt – wie früher, als Köchinnen und Diener vor der Arbeit feierten.",
-        "en": "At six in the morning people dance in the beer garden – like the cooks and servants who partied before work long ago."
+        "de": "Mehr als 300 Krampusse, Perchten und Klause mit Fellen, Masken und Glocken ziehen vom Frauenplatz bis zum Alten Rathaus. Früh kommen lohnt sich.",
+        "en": "More than 300 Krampus and Perchten figures with furs, carved masks and bells walk from Frauenplatz to the Old Town Hall. Come early for a good spot."
       },
-      "muenchen_de_url": "",
+      "phrase_hint": { "phrase": "Pfiat di", "meaning": { "de": "Tschüss", "en": "bye" } },
+      "source_url": "https://www.muenchen.de/veranstaltungen/weihnachten/krampuslauf-2026",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/weihnachten/krampuslauf-2026",
       "photo": {"image_asset":"","author":"","licence":"","source_url":""},
-      "verified": false
+      "verified": true
     },
     {
-      "id": "jakobidult",
-      "name": { "de": "Jakobidult am Mariahilfplatz", "en": "Jakobidult fair at Mariahilfplatz" },
-      "category": "market", "area": "Au",
-      "lat": 48.1270, "lon": 11.5810,
-      "start_date": "2026-07-25", "end_date": "2026-08-02",
-      "opens_at": "10:00", "closes_at": "20:00",
-      "indoor": false, "free": true, "duration_minutes": 90,
-      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "id": "himmelswerkstatt",
+      "name": { "de": "Himmelswerkstatt im Rathaus", "en": "Angel workshop in the town hall" },
+      "category": "kids", "area": "Altstadt",
+      "lat": 48.1376, "lon": 11.5759,
+      "start_date": "2026-11-26", "end_date": "2026-12-13",
+      "opens_at": "14:30", "closes_at": "18:00",
+      "indoor": true, "free": true, "duration_minutes": 90,
+      "suitable_for": ["kids"],
       "description": {
-        "de": "Der Sommer-Jahrmarkt in der Au: Töpfe, Trödel, Karussells und Steckerlfisch.",
-        "en": "The summer fair in the Au: pots and pans, flea market finds, carousels and grilled fish on a stick."
+        "de": "Kinder von 6 bis 12 basteln als Weihnachtsengerl Geschenke in der Ratstrinkstube. Kostenlos, aber nur mit Anmeldung beim Kindermuseum (öffnet 10 Tage vorher).",
+        "en": "Children aged 6 to 12 dress up as little angels and make presents in the town hall. Free, but only with a booking at the Kindermuseum (opens 10 days ahead)."
       },
-      "muenchen_de_url": "",
-      "photo": {"image_asset":"assets/images/events/jakobidult.jpg","author":"H-stt","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Auer_Dult_2026-04_3328.jpg"},
-      "verified": false
-    },
-    {
-      "id": "oktoberfest",
-      "name": { "de": "Oktoberfest", "en": "Oktoberfest" },
-      "category": "festival", "area": "Theresienwiese",
-      "lat": 48.1316, "lon": 11.5497,
-      "start_date": "2026-09-19", "end_date": "2026-10-04",
-      "opens_at": "10:00", "closes_at": "23:00",
-      "indoor": false, "free": true, "duration_minutes": 180,
-      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
-      "description": {
-        "de": "Fahrgeschäfte, Lebkuchenherzen und Blasmusik. Unter der Woche vormittags ist es am entspanntesten.",
-        "en": "Rides, gingerbread hearts and brass bands. Weekday mornings are the most relaxed."
-      },
-      "phrase_hint": { "phrase": "O'zapft is!", "meaning": { "de": "Es ist angezapft!", "en": "The keg is tapped!" } },
-      "muenchen_de_url": "",
-      "photo": {"image_asset":"assets/images/events/oktoberfest.jpg","author":"Stefan Weigel","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Wiesn2006_Luftaufnahme.jpg"},
-      "verified": false
+      "source_url": "https://www.muenchen.de/veranstaltungen/kinder/himmelswerkstatt-christkindlmarkt-2026",
+      "muenchen_de_url": "https://www.muenchen.de/veranstaltungen/kinder/himmelswerkstatt-christkindlmarkt-2026",
+      "photo": {"image_asset":"","author":"","licence":"","source_url":""},
+      "verified": true
     }
   ]
 }

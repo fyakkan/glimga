@@ -130,20 +130,66 @@ class ClockTime implements Comparable<ClockTime> {
   String toString() => format();
 }
 
+/// One day's window, e.g. "10:00-20:00"; `null` window = closed all day.
+class DayHours {
+  const DayHours({this.opensAt, this.closesAt, this.closed = false});
+
+  static const closedDay = DayHours(closed: true);
+
+  /// "closed" or "HH:MM-HH:MM"; anything else is ignored (`null`).
+  static DayHours? tryParse(Object? raw) {
+    if (raw is! String) return null;
+    final v = raw.trim().toLowerCase();
+    if (v == 'closed') return closedDay;
+    final parts = v.split('-');
+    if (parts.length != 2) return null;
+    final open = ClockTime.tryParse(parts[0].trim());
+    final close = ClockTime.tryParse(parts[1].trim());
+    if (open == null || close == null) return null;
+    return DayHours(opensAt: open, closesAt: close);
+  }
+
+  final ClockTime? opensAt;
+  final ClockTime? closesAt;
+  final bool closed;
+}
+
 /// Opening hours shared by places and events.
 ///
 /// Missing [opensAt]/[closesAt] means "always open" (parks, squares).
+/// Optional overrides: [weekdayHours] (e.g. Sundays close earlier) and
+/// [dateHours] (e.g. Christmas Eve, a single closed day) – use [on] to get
+/// the plain hours that apply on one day.
 class OpeningHours {
-  const OpeningHours({this.opensAt, this.closesAt, this.closedWeekdays = const {}});
+  const OpeningHours({
+    this.opensAt,
+    this.closesAt,
+    this.closedWeekdays = const {},
+    this.weekdayHours = const {},
+    this.dateHours = const {},
+  });
 
   factory OpeningHours.fromJson(JsonMap json) {
     final weekdays = readIntList(json, 'closed_weekdays')
         .where((d) => d >= DateTime.monday && d <= DateTime.sunday)
         .toSet();
+    final byWeekday = <int, DayHours>{};
+    for (final e in (asJsonMap(json['weekday_hours']) ?? const <String, Object?>{}).entries) {
+      final day = int.tryParse(e.key);
+      final hours = DayHours.tryParse(e.value);
+      if (day != null && day >= DateTime.monday && day <= DateTime.sunday && hours != null) byWeekday[day] = hours;
+    }
+    final byDate = <String, DayHours>{};
+    for (final e in (asJsonMap(json['date_hours']) ?? const <String, Object?>{}).entries) {
+      final hours = DayHours.tryParse(e.value);
+      if (RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(e.key) && hours != null) byDate[e.key] = hours;
+    }
     return OpeningHours(
       opensAt: ClockTime.tryParse(readStringOrNull(json, 'opens_at')),
       closesAt: ClockTime.tryParse(readStringOrNull(json, 'closes_at')),
       closedWeekdays: weekdays,
+      weekdayHours: byWeekday,
+      dateHours: byDate,
     );
   }
 
@@ -153,9 +199,34 @@ class OpeningHours {
   /// 1 = Monday ... 7 = Sunday.
   final Set<int> closedWeekdays;
 
+  /// Different hours on some weekdays (1 = Monday ... 7 = Sunday).
+  final Map<int, DayHours> weekdayHours;
+
+  /// Different hours on single dates, keyed "YYYY-MM-DD" (wins over
+  /// [weekdayHours] and [closedWeekdays]).
+  final Map<String, DayHours> dateHours;
+
+  static String dateKey(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// The plain hours that apply on [day] (overrides resolved). Only valid
+  /// for that one day.
+  OpeningHours on(DateTime day) {
+    if (weekdayHours.isEmpty && dateHours.isEmpty) return this;
+    final special = dateHours[dateKey(day)] ??
+        (closedWeekdays.contains(day.weekday) ? DayHours.closedDay : weekdayHours[day.weekday]);
+    if (special == null) return OpeningHours(opensAt: opensAt, closesAt: closesAt);
+    if (special.closed) return OpeningHours(closedWeekdays: {day.weekday});
+    return OpeningHours(opensAt: special.opensAt, closesAt: special.closesAt);
+  }
+
   bool get hasHours => opensAt != null || closesAt != null;
 
-  bool isClosedOn(DateTime day) => closedWeekdays.contains(day.weekday);
+  bool isClosedOn(DateTime day) {
+    final special = dateHours[dateKey(day)];
+    if (special != null) return special.closed;
+    return closedWeekdays.contains(day.weekday);
+  }
 
   /// Closing minute of day. A closing time at or before the opening time
   /// (e.g. 14:00-01:00) is treated as open until midnight.

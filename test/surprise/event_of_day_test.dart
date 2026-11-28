@@ -30,7 +30,7 @@ void main() {
     expect(pick, isNotNull);
     expect(pick?.isEvent, isTrue);
     expect(pick?.suggestion.category, 'christmas_market');
-    expect(pick?.suggestion.verified, isFalse);
+    expect(pick?.suggestion.verified, isTrue);
     expect(pick?.suggestion.startMonth, 11);
   });
 

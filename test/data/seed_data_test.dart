@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -35,13 +36,39 @@ void main() {
     expect(places.where((p) => p.free), isNotEmpty);
   });
 
-  test('events.json: valid and all marked unverified', () {
+  test('events.json: valid; verified events have an official muenchen.de page and run this season', () {
     final events = all('events.json', CityEvent.fromJson);
     expect(events, isNotEmpty);
     expect(events.where((e) => e.category == 'christmas_market').length, greaterThanOrEqualTo(5));
+    final raw = (jsonDecode(File('assets/data/events.json').readAsStringSync()) as Map<String, Object?>)['items'];
+    final sources = {
+      for (final item in raw is List ? raw : const <Object?>[])
+        if (item is Map<String, Object?>) item['id']: item['source_url'],
+    };
     for (final e in events) {
-      expect(e.verified, isFalse, reason: '${e.id} must be verified by a human');
+      // Nothing from a past season stays in the data.
+      expect(e.endDate.isBefore(DateTime(2026, 11, 1)), isFalse, reason: '${e.id} is over');
+      if (!e.verified) continue;
+      expect(e.muenchenDeUrl, startsWith('https://www.muenchen.de/'), reason: e.id);
+      expect('${sources[e.id]}', startsWith('https://'), reason: '${e.id}: source_url');
     }
+  });
+
+  test('Christkindlmarkt hours are exactly the official 2026 ones', () {
+    final market = all('events.json', CityEvent.fromJson).firstWhere((e) => e.id == 'christkindlmarkt-marienplatz');
+    expect(market.verified, isTrue);
+    expect(market.startDate, DateTime(2026, 11, 20));
+    expect(market.endDate, DateTime(2026, 12, 24));
+    String window(DateTime d) {
+      final h = market.hours.on(d);
+      return h.isClosedOn(d) ? 'closed' : '${h.opensAt}-${h.closesAt}';
+    }
+
+    expect(window(DateTime(2026, 11, 28)), '10:00-21:00'); // Saturday
+    expect(window(DateTime(2026, 11, 29)), '10:00-20:00'); // Sunday
+    expect(window(DateTime(2026, 11, 22)), 'closed'); // Totensonntag
+    expect(window(DateTime(2026, 12, 24)), '10:00-14:00'); // Christmas Eve
+    expect(market.runsOn(DateTime(2026, 11, 22, 12)), isFalse);
   });
 
   test('missions.json >= 20, bingo_items.json >= 30, phrases.json >= 15', () {

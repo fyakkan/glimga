@@ -50,8 +50,10 @@ class SuggestionEngine {
 
     // ---------- Hard filters ----------
     if (c.seasons.isNotEmpty && !c.seasons.contains(ctx.season)) return null;
-    if (c.hours.isClosedOn(ctx.now)) return null;
-    final minutesLeft = c.hours.minutesUntilClose(ctx.now);
+    // Today's hours (Sunday hours, Christmas Eve, a single closed day...).
+    final hours = c.hours.on(ctx.now);
+    if (hours.isClosedOn(ctx.now)) return null;
+    final minutesLeft = hours.minutesUntilClose(ctx.now);
     if (minutesLeft != null) {
       final needed = c.durationMinutes < 45 ? c.durationMinutes : 45;
       if (minutesLeft < needed) return null;
@@ -116,7 +118,7 @@ class SuggestionEngine {
     }
 
     // Opens later today: still fine, slightly less attractive.
-    final untilOpen = c.hours.minutesUntilOpen(ctx.now);
+    final untilOpen = hours.minutesUntilOpen(ctx.now);
     if (untilOpen > 0) add(untilOpen > 180 ? -1.5 : -0.5);
 
     if (c.isEvent) add(1, WhyReason.happeningToday);
@@ -148,8 +150,8 @@ class SuggestionEngine {
       muenchenDeUrl: c.muenchenDeUrl,
       lat: c.lat,
       lon: c.lon,
-      opensAt: untilOpen > 0 ? c.hours.opensAt : null,
-      closesAt: c.hours.closesAt,
+      opensAt: untilOpen > 0 ? hours.opensAt : null,
+      closesAt: hours.closesAt,
       verified: c.verified,
       startMonth: c.startMonth,
       // Every card gets a photo: its own, else a general Munich one.

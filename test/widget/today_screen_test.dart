@@ -67,7 +67,9 @@ void main() {
     await tester.tap(find.text('More info').hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Close'), findsOneWidget);
-    expect(find.textContaining('Dates not yet verified'), findsOneWidget);
+    // Verified market: official link instead of "not verified".
+    expect(find.textContaining('Dates not yet verified'), findsNothing);
+    expect(find.text('More on muenchen.de'), findsOneWidget);
     await tester.ensureVisible(find.text('Close'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Close'));
