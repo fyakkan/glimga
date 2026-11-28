@@ -77,13 +77,13 @@ void main() {
       }
     });
 
-    test('shipped stops: names checked in Maps; only Olympiaberg uses coordinates (its name found the whole park)', () {
+    test('shipped stops: ambiguous names (Olympiaberg, Theatron, tea house, garden court) use coordinates', () {
       final content = realContent();
       final stops = [
         for (final w in [...resolveWalks(content), ...resolveWalks(content, routes: true)]) ...w.stops,
       ];
-      final byCoords = stops.where((s) => s.stop.mapsName.isEmpty).map((s) => s.stop.placeId).toSet();
-      expect(byCoords, {'olympiaberg'});
+      final byCoords = stops.where((s) => s.stop.mapsName.isEmpty).map((s) => s.stop.name.de).toSet();
+      expect(byCoords, {'Olympiaberg (Aussicht)', 'Theatron am Olympiasee', 'Japanisches Teehaus', 'Kabinettsgarten der Residenz'});
     });
 
     test('directions to one stop: walking, destination only, no origin', () {
@@ -278,9 +278,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       expect(find.byKey(const Key('walk-start-google-maps')), findsOneWidget);
       await tester.scrollUntilVisible(find.byKey(const Key('walk-guide')), 150, scrollable: find.byType(Scrollable).last);
-      expect(find.text('Stop 1 of 4'), findsOneWidget);
+      expect(find.text('Stop 1 of 3'), findsOneWidget);
       // Per-stop "Open in Maps" stays in the list.
-      await tester.scrollUntilVisible(find.byKey(const Key('walk-stop-4')), 200, scrollable: find.byType(Scrollable).last);
+      await tester.scrollUntilVisible(find.byKey(const Key('walk-stop-3')), 200, scrollable: find.byType(Scrollable).last);
       expect(find.text('Open in Maps'), findsWidgets);
       expect(tester.takeException(), isNull);
     });

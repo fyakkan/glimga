@@ -154,10 +154,42 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
           ),
         ),
         const SizedBox(height: GlimgaSpace.sm),
-        MetaRow(icon: GlimgaIcons.duration, text: s.walkDuration(w.durationMinutes, w.area)),
+        MetaRow(
+          key: const Key('walk-meta'),
+          icon: GlimgaIcons.walkType(w.type),
+          text: [
+            s.walkTypeLabel(w.type),
+            if (w.distanceMeters > 0) s.walkLength(w.distanceMeters, w.durationMinutes)
+            else s.walkDuration(w.durationMinutes, ''),
+          ].join(' · '),
+        ),
         if (intro.isNotEmpty) ...[
           const SizedBox(height: GlimgaSpace.md),
           Text(intro, style: GlimgaText.bodyLarge),
+        ],
+        if (isRoute && walk.stops.length > 1) ...[
+          const SizedBox(height: GlimgaSpace.md),
+          InfoTip(
+            key: const Key('walk-via'),
+            icon: GlimgaIcons.route,
+            text: s.walkVia(
+              [for (final st in walk.stops.take(walk.stops.length - 1)) st.stop.name.resolve(language)].join(', '),
+            ),
+          ),
+        ],
+        if (!isRoute) ...[
+          const SizedBox(height: GlimgaSpace.md),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: GlimgaButton(
+              key: const Key('walk-show-another'),
+              label: s.walkShowAnother,
+              icon: GlimgaIcons.replay,
+              kind: GlimgaButtonKind.secondary,
+              expand: false,
+              onPressed: () => ref.read(walkShuffleProvider.notifier).next(),
+            ),
+          ),
         ],
         if (wet) ...[
           const SizedBox(height: GlimgaSpace.md),
@@ -167,7 +199,6 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
     );
 
     final stopList = _StopList(walk: walk, language: language);
-    final note = MetaRow(icon: GlimgaIcons.info, text: s.walkStraightLines);
     final n = walk.stops.length;
     final step = ref.watch(walkProgressProvider.select((p) => p.stepOf(_progressKey))).clamp(0, n);
     final int? active = step < n ? step : null;
@@ -195,7 +226,8 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
       onNext: () => unawaited(_next()),
       onRestart: () => unawaited(_restart()),
     );
-    final map = WalkMap(walk: walk, activeIndex: active);
+    // Keyed by walk: "Show another" builds a fresh map that fits the new route.
+    final map = WalkMap(key: ValueKey('walk-map-${walk.walk.id}'), walk: walk, activeIndex: active);
 
     final content = LayoutBuilder(
       builder: (context, constraints) {
@@ -213,8 +245,6 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(child: map),
-                      const SizedBox(height: GlimgaSpace.sm),
-                      note,
                     ],
                   ),
                 ),
@@ -251,8 +281,6 @@ class _WalkContentState extends ConsumerState<_WalkContent> {
                   startButton,
                   const SizedBox(height: GlimgaSpace.xl),
                   SizedBox(height: mapHeight, child: map),
-                  const SizedBox(height: GlimgaSpace.sm),
-                  note,
                   const SizedBox(height: GlimgaSpace.xl),
                   guide,
                   const SizedBox(height: GlimgaSpace.xl),
@@ -561,7 +589,8 @@ class StopNumber extends StatelessWidget {
       );
 }
 
-/// OSM map with numbered markers and straight dashed lines. When tiles keep
+/// OSM map with the real walking path (bundled, also offline) and numbered
+/// stops on top. When tiles keep
 /// failing (offline) the map area shows a calm message with "Try again".
 class WalkMap extends ConsumerStatefulWidget {
   const WalkMap({super.key, required this.walk, this.activeIndex});
@@ -591,7 +620,9 @@ class _WalkMapState extends ConsumerState<WalkMap> {
 
   List<LatLng> get _points => [for (final st in widget.walk.stops) st.point];
 
-  CameraFit get _fitAll => CameraFit.coordinates(coordinates: _points, padding: const EdgeInsets.all(48), maxZoom: 17);
+  /// The whole route (not only the stops) fits on open.
+  CameraFit get _fitAll =>
+      CameraFit.coordinates(coordinates: widget.walk.line, padding: const EdgeInsets.all(40), maxZoom: 17);
 
   void _focus() {
     if (!_ready) return;
@@ -694,11 +725,16 @@ class _WalkMapState extends ConsumerState<WalkMap> {
                         ),
                         PolylineLayer(
                           polylines: [
+                            // Smooth, rounded route in teal with a soft white
+                            // outline so it reads on any tile colour.
                             Polyline(
-                              points: points,
-                              color: GlimgaColors.ink,
-                              strokeWidth: 4,
-                              pattern: StrokePattern.dashed(segments: const [14, 10]),
+                              points: widget.walk.line,
+                              color: GlimgaColors.teal,
+                              strokeWidth: 5,
+                              borderStrokeWidth: 2.5,
+                              borderColor: GlimgaColors.surface.withValues(alpha: 0.9),
+                              strokeCap: StrokeCap.round,
+                              strokeJoin: StrokeJoin.round,
                             ),
                           ],
                         ),

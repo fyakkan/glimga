@@ -366,6 +366,45 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 - The secret "Eisbach wave": the story is historical (1970s, legal since 2010); whether the wave is
   up right now was not checked (it was gone for a while in late 2025).
 
+## Scenic walks on real paths (Sun 29 Nov)
+
+- Every walk now carries its **real walking path**, pre-computed at build time by
+  `tools/walk_routes/build_routes.py` (one OSRM request per walk to the FOSSGIS `routed-foot` service on
+  routing.openstreetmap.de, polite User-Agent, 1.5 s pause). Stored in the JSON as an encoded polyline
+  (~1 point per 12 m) plus distance, per-leg distances and walking time at 4.5 km/h. The app never calls
+  a routing service; route and stops show offline, only tiles may be missing.
+- **Route data © OpenStreetMap contributors, routed with OSRM.** Stop coordinates checked against
+  de.wikipedia.org and OpenStreetMap (Nominatim) on 29 Nov.
+- Map: teal rounded route line with a white edge, numbered stops on top, camera fits the whole route;
+  dashed straight lines and the "straight lines" note removed. Header: type icon, distance + time, why
+  it's beautiful; routes add "We take you the beautiful way via …".
+- Surprise me: walk of the day by date; rain/snow puts rain-friendly walks first, shortest first;
+  "Show another" cycles through all walks.
+- Sanity check (route vs straight-line legs): ratio 1.2–1.4 for most; above 1.6 and accepted: the
+  Olympiapark walks (2.1–2.2, switchback paths up the Olympiaberg), Hofgarten–Residenz (1.7, the
+  garden court is entered round the corner), Isar and to-English-Garden (1.7, bridges to the island /
+  tea house). Park walks run on unnamed park paths; roads only as bridges and short crossings.
+- Verified on the Android emulator (release): English Garden loop, Along the Isar and To Marienplatz
+  follow real paths; stop numbers and leg minutes match; Google Maps opened in walking mode with the
+  Isar stops in order (Deutsches Museum, Muffathalle, Prater Island, Maximilianeum, Angel of Peace).
+  Bug found and fixed: after "Show another" the map kept the previous walk's camera.
+- Not verified: real phone; the other routes in Google Maps (names unchanged where reused;
+  Olympiaberg, Theatron, Japanese tea house and the Kabinettsgarten go to Maps as coordinates).
+
+Walks (Surprise me):
+  - `altstadt-glimmers` (city, rain ok): 1.0 km, ~13 min – Asamkirche → Maypole at Viktualienmarkt → Fish Fountain at Marienplatz
+  - `englischer-garten-loop` (nature): 5.7 km, ~76 min – Eisbach wave by the Haus der Kunst → Japanese Tea House → Monopteros → Chinese Tower → Seehaus at Kleinhesseloher See → back to start
+  - `isar-river` (river): 3.0 km, ~40 min – Deutsches Museum → Muffatwerk → Praterinsel → Maximilianeum → Angel of Peace
+  - `olympiapark-view` (view): 2.5 km, ~33 min – Olympic Tower → Theatron by the Olympic lake → Olympiaberg (view) → back to start
+  - `nymphenburg-park` (nature): 3.2 km, ~42 min – Nymphenburg Palace → Amalienburg → Badenburg → Pagodenburg → back to start
+  - `hofgarten-residenz` (city, rain ok): 0.8 km, ~11 min – Diana Temple in the Hofgarten → Residenz garden court (Kabinettsgarten) → Feldherrnhalle on Odeonsplatz
+
+Routes (I want to go somewhere):
+  - `to-marienplatz` (city, rain ok): 0.9 km, ~12 min – Diana Temple in the Hofgarten → Feldherrnhalle on Odeonsplatz → Marienplatz
+  - `to-englischer-garten` (nature): 2.0 km, ~27 min – Eisbach wave by the Haus der Kunst → Japanese Tea House → Monopteros → Chinese Tower
+  - `to-olympiapark` (view): 1.4 km, ~19 min – Olympiaberg (view) → Theatron by the Olympic lake → Olympic Tower
+  - `to-deutsches-museum` (river): 1.5 km, ~20 min – Gärtnerplatz → Reichenbach Bridge → Deutsches Museum
+
 ## In progress
 
 - Nothing. UI feedback round stopped for review.

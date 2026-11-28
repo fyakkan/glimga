@@ -87,6 +87,14 @@ abstract final class GlimgaIcons {
         WeatherCondition.unknown => PhosphorIconsRegular.cloudSun,
       };
 
+  /// Walk types: nature / river / view / city.
+  static IconData walkType(String type) => switch (type) {
+        'nature' => PhosphorIconsRegular.tree,
+        'river' => PhosphorIconsRegular.waves,
+        'view' => PhosphorIconsRegular.mountains,
+        _ => PhosphorIconsRegular.buildings,
+      };
+
   static IconData company(Company c) => switch (c) {
         Company.alone => PhosphorIconsRegular.user,
         Company.kids => PhosphorIconsRegular.baby,

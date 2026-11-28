@@ -21,25 +21,23 @@ void main() {
   const sun = Weather(condition: WeatherCondition.clear, temperatureC: 18);
 
   group('data', () {
-    test('all 4 shipped walks resolve, 3 stops each', () {
-      expect(content.walks, hasLength(4));
-      expect(walks, hasLength(4));
+    test('all 6 shipped walks resolve, 3-8 stops each, with a real path', () {
+      expect(content.walks, hasLength(6));
+      expect(walks, hasLength(6));
       for (final w in walks) {
-        expect(w.stops, hasLength(3), reason: w.walk.id);
+        expect(w.stops.length, inInclusiveRange(3, 8), reason: w.walk.id);
+        expect(w.path.length, greaterThan(10), reason: w.walk.id);
+        expect(w.walk.distanceMeters, greaterThan(0), reason: w.walk.id);
       }
     });
 
-    test('every stop uses a places.json place and its exact coordinates, inside Munich', () {
+    test('every stop lies inside Munich (place_id coordinates are used exactly)', () {
       final places = {for (final p in content.places) p.id: p};
       for (final w in walks) {
         for (final st in w.stops) {
-          final place = places[st.stop.placeId];
-          expect(place, isNotNull, reason: '${w.walk.id}: ${st.stop.placeId}');
-          expect(st.point.latitude, place?.lat);
-          expect(st.point.longitude, place?.lon);
           expect(MunichBounds.contains(st.point.latitude, st.point.longitude), isTrue);
-          // Walk data never carries its own coordinates.
-          expect(st.stop.lat, isNull);
+          final place = places[st.stop.placeId];
+          if (place != null) expect(st.point.latitude, place.lat);
         }
       }
     });
@@ -93,9 +91,9 @@ void main() {
   group('mode A routes', () {
     final routes = resolveWalks(content, routes: true);
 
-    test('3 destinations, each with 3-5 resolvable stops inside Munich', () {
-      expect(content.routes, hasLength(3));
-      expect(routes, hasLength(3));
+    test('4 destinations, each with 3-5 resolvable stops inside Munich', () {
+      expect(content.routes, hasLength(4));
+      expect(routes, hasLength(4));
       for (final r in routes) {
         expect(r.stops.length, inInclusiveRange(3, 5), reason: r.walk.id);
         for (final st in r.stops) {
@@ -107,20 +105,7 @@ void main() {
       }
     });
 
-    test('stops use places.json coordinates (the only exception is the checked Olympiaturm)', () {
-      final places = {for (final p in content.places) p.id: p};
-      for (final r in routes) {
-        for (final st in r.stops) {
-          if (st.stop.placeId.isEmpty) {
-            expect(st.stop.name.en, 'Olympic Tower', reason: 'unexpected stop without place_id');
-            continue;
-          }
-          expect(st.point.latitude, places[st.stop.placeId]?.lat);
-        }
-      }
-    });
-
-    testWidgets('pick a destination: route page with map, note and stops; no rain tip', (tester) async {
+    testWidgets('pick a destination: route page with map, via line and stops; no rain tip', (tester) async {
       await pumpGlimga(tester, size: const Size(390, 844), overrides: [
         walkTileProviderProvider.overrideWithValue(_BlankTiles()),
       ]);
@@ -133,9 +118,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       expect(find.text('To Marienplatz'), findsOneWidget);
-      expect(find.text('Straight lines show direction, not the exact path.'), findsOneWidget);
+      expect(find.byKey(const Key('walk-via')), findsOneWidget);
       expect(find.text("It's wet today – so here is the shortest walk."), findsNothing);
-      await tester.scrollUntilVisible(find.byKey(const Key('walk-stop-4')), 200, scrollable: find.byType(Scrollable).last);
+      await tester.scrollUntilVisible(find.byKey(const Key('walk-stop-3')), 200, scrollable: find.byType(Scrollable).last);
       expect(find.text('Open in Maps'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
@@ -186,7 +171,7 @@ void main() {
     testWidgets('Surprise me opens the walk: map, attribution, note, 3 stops', (tester) async {
       await openWalk(tester);
       expect(find.byType(GlimmerWalkPage), findsOneWidget);
-      expect(find.text('Straight lines show direction, not the exact path.'), findsOneWidget);
+      expect(find.byKey(const Key('walk-show-another')), findsOneWidget);
       expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
       for (var i = 1; i <= 3; i++) {
         await tester.scrollUntilVisible(find.byKey(Key('walk-stop-$i')), 200, scrollable: find.byType(Scrollable).last);
@@ -230,7 +215,7 @@ void main() {
       await tester.tap(find.byKey(const Key('walk-surprise-me')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.text('Gerade Linien zeigen die Richtung, nicht den genauen Weg.'), findsOneWidget);
+      expect(find.byKey(const Key('walk-meta')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

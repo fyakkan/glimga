@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "Seed walks: 3 stops each, ordered for walking. Coordinates come from places.json via place_id (never stored here). Straight-line display only, no routing API.",
+  "version": 2,
+  "note": "Glimmer walks for 'Surprise me'. Stop coordinates checked against de.wikipedia.org and OpenStreetMap (Nominatim) on 2026-11-29; altstadt-glimmers takes them from places.json. path / distance_m / leg_distances_m / duration_minutes are written by tools/walk_routes/build_routes.py (route data (c) OpenStreetMap contributors, routed with OSRM routed-foot on routing.openstreetmap.de). maps_name empty = Google Maps gets coordinates.",
   "items": [
     {
       "id": "altstadt-glimmers",
@@ -12,67 +12,366 @@
         "de": "Gold, Marmor und Marktduft – in einer halben Stunde.",
         "en": "Gold, marble and market smells – in half an hour."
       },
+      "type": "city",
+      "rain_ok": true,
+      "loop": false,
       "area": "Altstadt",
-      "duration_minutes": 35,
       "stops": [
-        {"place_id": "asamkirche", "name": {"de": "Asamkirche", "en": "Asamkirche"}, "maps_name": "Asamkirche", "kind": "church", "note": {"de": "Kurz rein und nach oben schauen.", "en": "Pop in and look up."}},
-        {"place_id": "viktualienmarkt", "name": {"de": "Maibaum am Viktualienmarkt", "en": "Maypole at Viktualienmarkt"}, "maps_name": "Viktualienmarkt", "kind": "market", "note": {"de": "Welche Handwerke zeigen die Figuren?", "en": "Which trades do the figures show?"}},
-        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Fischbrunnen am Marienplatz", "en": "Fish Fountain at Marienplatz"}, "maps_name": "Fischbrunnen", "kind": "fountain", "note": {"de": "Ein Münchner Treffpunkt seit Generationen.", "en": "A Munich meeting point for generations."}}
-      ]
+        {
+          "place_id": "asamkirche",
+          "name": {
+            "de": "Asamkirche",
+            "en": "Asamkirche"
+          },
+          "maps_name": "Asamkirche",
+          "kind": "church",
+          "note": {
+            "de": "Kurz rein und nach oben schauen.",
+            "en": "Pop in and look up."
+          }
+        },
+        {
+          "place_id": "viktualienmarkt",
+          "name": {
+            "de": "Maibaum am Viktualienmarkt",
+            "en": "Maypole at Viktualienmarkt"
+          },
+          "maps_name": "Viktualienmarkt",
+          "kind": "market",
+          "note": {
+            "de": "Welche Handwerke zeigen die Figuren?",
+            "en": "Which trades do the figures show?"
+          }
+        },
+        {
+          "place_id": "marienplatz-glockenspiel",
+          "name": {
+            "de": "Fischbrunnen am Marienplatz",
+            "en": "Fish Fountain at Marienplatz"
+          },
+          "maps_name": "Fischbrunnen",
+          "kind": "fountain",
+          "note": {
+            "de": "Ein Münchner Treffpunkt seit Generationen.",
+            "en": "A Munich meeting point for generations."
+          }
+        }
+      ],
+      "path": "{jxdHoureAOe@Uw@a@sAK[[iAI_@a@oA_@iAu@_C~@aCJ[Tg@RYXg@H_@Dg@Fk@Dk@?c@Lu@RWh@kBQUFw@Gv@eB}Ao@j@Ua@w@^SdBOl@Oj@]SW]QQUQYCIn@a@@YKAF",
+      "distance_m": 989,
+      "leg_distances_m": [
+        591,
+        398
+      ],
+      "duration_minutes": 13
     },
     {
-      "id": "english-garden",
+      "id": "englischer-garten-loop",
       "title": {
-        "de": "Welle, Tempel, Turm",
-        "en": "Wave, temple, tower"
+        "de": "Runde durch den Englischen Garten",
+        "en": "English Garden loop"
       },
       "intro": {
-        "de": "Der Englische Garten in drei Stationen.",
-        "en": "The English Garden in three stops."
+        "de": "Surfer, Teehaus, Tempelblick und Seeufer – fast nur auf Parkwegen.",
+        "en": "Surfers, a tea house, a temple view and a lake shore – almost all on park paths."
       },
+      "type": "nature",
+      "rain_ok": false,
+      "loop": true,
       "area": "Englischer Garten",
-      "duration_minutes": 50,
       "stops": [
-        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "maps_name": "Eisbachwelle", "kind": "water", "note": {"de": "Wie lange schafft es ein Surfer?", "en": "How long can a surfer stay on?"}},
-        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "maps_name": "Monopteros", "kind": "view", "note": {"de": "Oben: Blick auf die Türme der Stadt.", "en": "At the top: a view of the city's towers."}},
-        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "maps_name": "Chinesischer Turm", "kind": "sight", "note": {"de": "Zähl die Stockwerke der Pagode.", "en": "Count the pagoda's storeys."}}
-      ]
+        {
+          "name": {
+            "de": "Eisbachwelle am Haus der Kunst",
+            "en": "Eisbach wave by the Haus der Kunst"
+          },
+          "lat": 48.14349,
+          "lon": 11.58776,
+          "maps_name": "Eisbachwelle"
+        },
+        {
+          "name": {
+            "de": "Japanisches Teehaus",
+            "en": "Japanese Tea House"
+          },
+          "lat": 48.14536,
+          "lon": 11.58588,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Monopteros",
+            "en": "Monopteros"
+          },
+          "lat": 48.14988,
+          "lon": 11.59092,
+          "maps_name": "Monopteros"
+        },
+        {
+          "name": {
+            "de": "Chinesischer Turm",
+            "en": "Chinese Tower"
+          },
+          "lat": 48.1525,
+          "lon": 11.5921,
+          "maps_name": "Chinesischer Turm"
+        },
+        {
+          "name": {
+            "de": "Seehaus am Kleinhesseloher See",
+            "en": "Seehaus at Kleinhesseloher See"
+          },
+          "lat": 48.16028,
+          "lon": 11.59794,
+          "maps_name": "Seehaus im Englischen Garten"
+        }
+      ],
+      "path": "y_zdHcgveA^DId@If@UGmAIm@BWF[Dm@Bg@VQTUv@a@`AM\\A`@Q^TOEa@Pm@Vg@^qAPUf@Wl@CZEVGl@ClAHTFHg@Fa@S]_@Jk@QYH[@m@Eq@@k@Aa@F[ES_@OWY}@URe@u@Q_@k@XM[a@Jc@B_@KM[[q@SSYOUCw@e@QWQWYY[]WYS]]W_@EUCk@?m@@m@HYLYP[LQUJq@Ck@Qe@WKSVB^C_@NUIq@O]e@Qm@KWIM[USY@M^y@^]BYAWOQ[Ks@Ge@Ig@k@Rc@NUJI^?i@E_ACe@McAMi@oAAe@LiDhA_@yAGe@I_AK]Rm@C_@Iw@Io@g@eAe@UkAm@uEiDa@_@iAqB]}@]Wm@a@q@k@i@Kg@BcA^_@E_CcAa@KO^[?We@k@bAQ~@WDe@Sd@RVEJa@f@eA`@HZ?N_@Lw@VmA^H^?h@ElA?bCNfAJfARx@h@t@p@tB`Cz@|@VFPPd@Dd@GRRp@lA`@Wf@MZk@ZQ^CJ\\Nn@ZZ`Az@\\FXDpBpBVDTN`@Nz@?v@B^JXFXNTTXLXHjBx@v@Tf@Lv@V`@Dj@VRLZVPVPRf@X\\n@RTlAz@N\\^NjAXb@JNUXU\\DVHj@TVNd@Zx@l@j@j@f@j@RV\\h@NVNVn@jAZn@Pb@Pd@j@lBV~@Nj@Lh@H\\@`@LXTPIh@In@Kx@UYIR",
+      "distance_m": 5680,
+      "leg_distances_m": [
+        349,
+        1250,
+        424,
+        1219,
+        2439
+      ],
+      "duration_minutes": 76
     },
     {
-      "id": "isar-lights",
+      "id": "isar-river",
       "title": {
-        "de": "Isar-Lichter",
-        "en": "Isar lights"
+        "de": "Die Isar entlang",
+        "en": "Along the Isar"
       },
       "intro": {
-        "de": "Am schönsten in der Dämmerung.",
-        "en": "Loveliest at dusk."
+        "de": "Vom Museum über die Insel bis zum goldenen Engel – immer am Wasser.",
+        "en": "From the museum over the island to the golden angel – always by the water."
       },
-      "area": "Lehel / Haidhausen",
-      "duration_minutes": 45,
+      "type": "river",
+      "rain_ok": false,
+      "loop": false,
+      "area": "Isarvorstadt · Lehel",
       "stops": [
-        {"place_id": "muellersches-volksbad", "name": {"de": "Müller'sches Volksbad", "en": "Müller'sches Volksbad"}, "maps_name": "Müller'sches Volksbad", "kind": "sight", "note": {"de": "Jugendstil-Türmchen an der Isar.", "en": "Art Nouveau turrets by the Isar."}},
-        {"place_id": "maximilianeum", "name": {"de": "Maximilianeum", "en": "Maximilianeum"}, "maps_name": "Maximilianeum", "kind": "view", "note": {"de": "Abends leuchtet die Fassade golden.", "en": "In the evening the façade glows golden."}},
-        {"place_id": "friedensengel", "name": {"de": "Friedensengel", "en": "Angel of Peace"}, "maps_name": "Friedensengel", "kind": "view", "note": {"de": "Setz dich auf die Stufen und schau zur Stadt.", "en": "Sit on the steps and look back at the city."}}
-      ]
+        {
+          "name": {
+            "de": "Deutsches Museum",
+            "en": "Deutsches Museum"
+          },
+          "lat": 48.1301,
+          "lon": 11.5838,
+          "maps_name": "Deutsches Museum"
+        },
+        {
+          "name": {
+            "de": "Muffatwerk",
+            "en": "Muffatwerk"
+          },
+          "lat": 48.13278,
+          "lon": 11.58944,
+          "maps_name": "Muffatwerk"
+        },
+        {
+          "name": {
+            "de": "Praterinsel",
+            "en": "Praterinsel"
+          },
+          "lat": 48.13625,
+          "lon": 11.59053,
+          "maps_name": "Praterinsel"
+        },
+        {
+          "name": {
+            "de": "Maximilianeum",
+            "en": "Maximilianeum"
+          },
+          "lat": 48.13639,
+          "lon": 11.59417,
+          "maps_name": "Maximilianeum"
+        },
+        {
+          "name": {
+            "de": "Friedensengel",
+            "en": "Angel of Peace"
+          },
+          "lat": 48.14139,
+          "lon": 11.59694,
+          "maps_name": "Friedensengel"
+        }
+      ],
+      "path": "}kwdHwmueADm@P_@Lg@jAuCPa@oBaCUWs@}@UYuAuBc@o@Yc@Ka@QS[AUSMy@Ao@]{BuA}@iAo@i@YI^H_@h@X`Ar@_@b@e@f@c@d@sCwA_B}AWQyB~C[l@q@CgA}@gAeAa@c@eAgAOg@Vg@RUSTWf@u@fBUMq@UUGf@wEVuBr@oGL_@NWKi@YMSSOYUm@Ei@pB^aBi@OTNr@Zp@RRXLSRg@S[k@Sq@_@]i@[a@Eq@?YGk@c@Eu@Gq@Am@K}@a@aAK[i@e@[[[_@_@Yg@Sg@GcBe@_AYYIc@[m@WUBV}Ck@xCGb@@d@UJGC",
+      "distance_m": 2972,
+      "leg_distances_m": [
+        689,
+        690,
+        592,
+        1001
+      ],
+      "duration_minutes": 40
     },
     {
-      "id": "kunstareal",
+      "id": "olympiapark-view",
       "title": {
-        "de": "Grüne Ecke im Kunstareal",
-        "en": "Green corner of the art quarter"
+        "de": "Olympiapark mit Aussicht",
+        "en": "Olympic Park with a view"
       },
       "intro": {
-        "de": "Ein griechischer Platz, eine gelbe Villa und eine große Wiese.",
-        "en": "A Greek square, a yellow villa and a big lawn."
+        "de": "Seeufer, Zeltdach und der Blick vom Olympiaberg bis zu den Alpen.",
+        "en": "Lake shore, tent roof and the view from the Olympiaberg to the Alps."
       },
-      "area": "Maxvorstadt",
-      "duration_minutes": 30,
+      "type": "view",
+      "rain_ok": false,
+      "loop": true,
+      "area": "Olympiapark",
       "stops": [
-        {"place_id": "koenigsplatz", "name": {"de": "Königsplatz", "en": "Königsplatz"}, "maps_name": "Königsplatz", "kind": "square", "note": {"de": "Säulen wie in Athen.", "en": "Columns like in Athens."}},
-        {"place_id": "lenbachhaus", "name": {"de": "Garten am Lenbachhaus", "en": "Lenbachhaus garden"}, "maps_name": "Lenbachhaus", "kind": "park", "note": {"de": "Ein ruhiger Garten vor der gelben Villa.", "en": "A quiet garden in front of the yellow villa."}},
-        {"place_id": "alte-pinakothek", "name": {"de": "Wiese vor der Alten Pinakothek", "en": "Lawn at the Alte Pinakothek"}, "maps_name": "Alte Pinakothek", "kind": "park", "note": {"de": "Schau auf die Fassade: Die schlichten Ziegel zeigen, wo im Krieg Lücken waren.", "en": "Look at the façade: the plain bricks show where war damage was repaired."}}
-      ]
+        {
+          "name": {
+            "de": "Olympiaturm",
+            "en": "Olympic Tower"
+          },
+          "lat": 48.17442,
+          "lon": 11.55374,
+          "maps_name": "Olympiaturm"
+        },
+        {
+          "name": {
+            "de": "Theatron am Olympiasee",
+            "en": "Theatron by the Olympic lake"
+          },
+          "lat": 48.17307,
+          "lon": 11.55058,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Olympiaberg (Aussicht)",
+            "en": "Olympiaberg (view)"
+          },
+          "lat": 48.169878,
+          "lon": 11.551566,
+          "maps_name": ""
+        }
+      ],
+      "path": "ga`eH}poeAaAAD~AVH`@?ZAb@FTHRYJs@DcA^Pf@Nl@P\\BVDRNNXNj@Fd@Fh@Al@Sl@On@A`@Lj@F^?p@Gb@Yf@UDUEGb@Gl@Id@Dx@L`@XZnBv@XVTZXfAFl@@t@p@p@`@J\\DZERYTYZg@f@gA\\o@h@c@d@[b@WXg@Ni@Di@?cAEsAE_@E_@Ga@`@UPUP_@Rs@Dc@QSUPUV[n@P[Tc@VQQQWQa@KJc@Qa@Q[Ee@{@Am@_@_@O[Ac@EYSUYY_@[q@k@Ua@[Q[OWUHIi@M]g@Ak@[Ue@Q]c@u@UUYSk@Mi@D[@UKe@N_@V[PUQ[Ea@TBh@G^?`A@`AHfB?vAn@@p@SN?",
+      "distance_m": 2506,
+      "leg_distances_m": [
+        571,
+        863,
+        1072
+      ],
+      "duration_minutes": 33
+    },
+    {
+      "id": "nymphenburg-park",
+      "title": {
+        "de": "Im Nymphenburger Schlosspark",
+        "en": "Nymphenburg palace park"
+      },
+      "intro": {
+        "de": "Kanäle, alte Bäume und drei kleine Schlösschen im Park.",
+        "en": "Canals, old trees and three little palaces hidden in the park."
+      },
+      "type": "nature",
+      "rain_ok": false,
+      "loop": true,
+      "area": "Nymphenburg",
+      "stops": [
+        {
+          "name": {
+            "de": "Schloss Nymphenburg",
+            "en": "Nymphenburg Palace"
+          },
+          "lat": 48.15806,
+          "lon": 11.50361,
+          "maps_name": "Schloss Nymphenburg"
+        },
+        {
+          "name": {
+            "de": "Amalienburg",
+            "en": "Amalienburg"
+          },
+          "lat": 48.15611,
+          "lon": 11.5004,
+          "maps_name": "Amalienburg"
+        },
+        {
+          "name": {
+            "de": "Badenburg",
+            "en": "Badenburg"
+          },
+          "lat": 48.15429,
+          "lon": 11.49356,
+          "maps_name": "Badenburg"
+        },
+        {
+          "name": {
+            "de": "Pagodenburg",
+            "en": "Pagodenburg"
+          },
+          "lat": 48.16007,
+          "lon": 11.49281,
+          "maps_name": "Pagodenburg"
+        }
+      ],
+      "path": "{z|dH{xeeALd@BfBj@CRMNpK^AJdAVp@Xr@\\R^FX?`ACVAAa@@`@TEVM\\c@dBUHf@Jd@Pr@X~@EfA?x@BvADj@Jz@\\lCH`A@~@?t@EhB@lB@lBB^Fl@PzAFl@Gm@Q{AGm@C_@e@@Y@UDmA|@o@\\s@f@aDxDo@b@]R}@Dg@@k@Be@@k@Do@A@x@C|@En@Ol@El@Oj@U\\UV_@z@_@jAk@gAYi@Cc@Ca@Oc@m@a@w@WS]\\Ob@QV]N[Ns@@a@Cq@]?\\??iAGm@Gi@R}@PYN[HcA@g@Fo@L_ABa@AaADcAFc@He@Tq@Pi@J]Dk@@_ACw@d@k@R]Rs@LkAFa@?q@ZQEkCE{CC}CE}BCiBPkAA{@d@Kp@C",
+      "distance_m": 3154,
+      "leg_distances_m": [
+        451,
+        663,
+        1099,
+        942
+      ],
+      "duration_minutes": 42
+    },
+    {
+      "id": "hofgarten-residenz",
+      "title": {
+        "de": "Hofgarten und Residenz",
+        "en": "Hofgarten and Residenz"
+      },
+      "intro": {
+        "de": "Kurz und mitten in der Stadt: Arkaden, Gartenhof und Odeonsplatz.",
+        "en": "Short and right in town: arcades, a garden court and Odeonsplatz."
+      },
+      "type": "city",
+      "rain_ok": true,
+      "loop": false,
+      "area": "Altstadt",
+      "stops": [
+        {
+          "name": {
+            "de": "Dianatempel im Hofgarten",
+            "en": "Diana Temple in the Hofgarten"
+          },
+          "lat": 48.14292,
+          "lon": 11.58006,
+          "maps_name": "Dianatempel"
+        },
+        {
+          "name": {
+            "de": "Kabinettsgarten der Residenz",
+            "en": "Residenz garden court (Kabinettsgarten)"
+          },
+          "lat": 48.14074,
+          "lon": 11.579949,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Feldherrnhalle am Odeonsplatz",
+            "en": "Feldherrnhalle on Odeonsplatz"
+          },
+          "lat": 48.14169,
+          "lon": 11.57731,
+          "maps_name": "Feldherrnhalle"
+        }
+      ],
+      "path": "c|ydH{vteAHb@\\Lf@RVHTHTHf@RNoAb@gBJy@JiAL[TTj@XVJn@RKfAp@RE`@Ip@Fi@SQg@Q_@K[h@k@|EA`@E^MfAMhAIv@WNIt@THHD",
+      "distance_m": 801,
+      "leg_distances_m": [
+        442,
+        359
+      ],
+      "duration_minutes": 11
     }
   ]
 }

@@ -1,45 +1,220 @@
 {
-  "version": 1,
-  "note": "Walk mode A: one hand-curated route per destination, ordered for walking, last stop = destination. Coordinates come from places.json via place_id; the only exception (olympiaturm) carries lat/lon checked against de.wikipedia.org. Straight-line display only, no routing API.",
+  "version": 2,
+  "note": "Walk mode A: one scenic approach per destination, last stop = destination. Same sources and build tool as walks.json.",
   "items": [
     {
       "id": "to-marienplatz",
-      "title": {"de": "Marienplatz", "en": "Marienplatz"},
-      "intro": {"de": "Vom Deutschen Museum an der Isar durchs Gärtnerplatzviertel und über den Viktualienmarkt.", "en": "From the Deutsches Museum by the Isar, through the Gärtnerplatz quarter and across the Viktualienmarkt."},
-      "area": "Isarvorstadt / Altstadt",
-      "duration_minutes": 30,
+      "title": {
+        "de": "Marienplatz",
+        "en": "Marienplatz"
+      },
+      "intro": {
+        "de": "Durch den Hofgarten und über den Odeonsplatz statt an der Straße entlang.",
+        "en": "Through the Hofgarten and across Odeonsplatz instead of along busy roads."
+      },
+      "type": "city",
+      "rain_ok": true,
+      "loop": false,
+      "area": "Altstadt",
       "stops": [
-        {"place_id": "deutsches-museum", "name": {"de": "Deutsches Museum", "en": "Deutsches Museum"}, "maps_name": "Deutsches Museum", "kind": "water", "note": {"de": "Start auf der Museumsinsel – die Isar rauscht auf beiden Seiten.", "en": "Start on the museum island – the Isar rushes past on both sides."}},
-        {"place_id": "gaertnerplatz", "name": {"de": "Gärtnerplatz", "en": "Gärtnerplatz"}, "maps_name": "Gärtnerplatz", "kind": "square", "note": {"de": "Ein runder Platz voller Blumen vor dem Theater.", "en": "A round square full of flowers in front of the theatre."}},
-        {"place_id": "viktualienmarkt", "name": {"de": "Viktualienmarkt", "en": "Viktualienmarkt"}, "maps_name": "Viktualienmarkt", "kind": "market", "note": {"de": "Einmal quer über den Markt, vorbei am Maibaum.", "en": "Straight across the market, past the maypole."}},
-        {"place_id": "marienplatz-glockenspiel", "name": {"de": "Marienplatz", "en": "Marienplatz"}, "maps_name": "Marienplatz", "kind": "square", "note": {"de": "Angekommen! Schau hoch zum Glockenspiel am Rathaus.", "en": "You made it! Look up at the Glockenspiel on the town hall."}}
-      ]
+        {
+          "name": {
+            "de": "Dianatempel im Hofgarten",
+            "en": "Diana Temple in the Hofgarten"
+          },
+          "lat": 48.14292,
+          "lon": 11.58006,
+          "maps_name": "Dianatempel"
+        },
+        {
+          "name": {
+            "de": "Feldherrnhalle am Odeonsplatz",
+            "en": "Feldherrnhalle on Odeonsplatz"
+          },
+          "lat": 48.14169,
+          "lon": 11.57731,
+          "maps_name": "Feldherrnhalle"
+        },
+        {
+          "name": {
+            "de": "Marienplatz",
+            "en": "Marienplatz"
+          },
+          "lat": 48.13739,
+          "lon": 11.57497,
+          "maps_name": "Marienplatz"
+        }
+      ],
+      "path": "c|ydH{vteAHb@DbBLXZLVHTJQvASbBPRT`@hBp@It@THUIK|@\\N^Nn@X|@^TJn@VhCdAf@Rr@d@^VX@b@TZJpAXf@P|@\\p@Ll@Jb@J",
+      "distance_m": 921,
+      "leg_distances_m": [
+        345,
+        577
+      ],
+      "duration_minutes": 12
     },
     {
       "id": "to-englischer-garten",
-      "title": {"de": "Englischer Garten", "en": "English Garden"},
-      "intro": {"de": "Vom Hofgarten zur Surferwelle, hinauf zum Monopteros und weiter zum Chinesischen Turm.", "en": "From the Hofgarten to the surf wave, up to the Monopteros and on to the Chinese Tower."},
-      "area": "Altstadt / Englischer Garten",
-      "duration_minutes": 40,
+      "title": {
+        "de": "Chinesischer Turm",
+        "en": "Chinese Tower"
+      },
+      "intro": {
+        "de": "Vorbei an den Surfern und dem Teehaus, hoch zum Monopteros.",
+        "en": "Past the surfers and the tea house, up to the Monopteros."
+      },
+      "type": "nature",
+      "rain_ok": false,
+      "loop": false,
+      "area": "Englischer Garten",
       "stops": [
-        {"place_id": "hofgarten", "name": {"de": "Hofgarten", "en": "Hofgarten"}, "maps_name": "Hofgarten", "kind": "park", "note": {"de": "Start am kleinen Tempel in der Mitte.", "en": "Start at the little temple in the middle."}},
-        {"place_id": "eisbach-wave", "name": {"de": "Eisbachwelle", "en": "Eisbach wave"}, "maps_name": "Eisbachwelle", "kind": "water", "note": {"de": "Von der Brücke aus den Surfern zuschauen.", "en": "Watch the surfers from the bridge."}},
-        {"place_id": "monopteros", "name": {"de": "Monopteros", "en": "Monopteros"}, "maps_name": "Monopteros", "kind": "view", "note": {"de": "Kurz hinauf – oben siehst du die Türme der Stadt.", "en": "A short climb – from the top you see the city's towers."}},
-        {"place_id": "chinesischer-turm", "name": {"de": "Chinesischer Turm", "en": "Chinese Tower"}, "maps_name": "Chinesischer Turm", "kind": "sight", "note": {"de": "Angekommen, mitten im Englischen Garten.", "en": "You made it, right in the middle of the English Garden."}}
-      ]
+        {
+          "name": {
+            "de": "Eisbachwelle am Haus der Kunst",
+            "en": "Eisbach wave by the Haus der Kunst"
+          },
+          "lat": 48.14349,
+          "lon": 11.58776,
+          "maps_name": "Eisbachwelle"
+        },
+        {
+          "name": {
+            "de": "Japanisches Teehaus",
+            "en": "Japanese Tea House"
+          },
+          "lat": 48.14536,
+          "lon": 11.58588,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Monopteros",
+            "en": "Monopteros"
+          },
+          "lat": 48.14988,
+          "lon": 11.59092,
+          "maps_name": "Monopteros"
+        },
+        {
+          "name": {
+            "de": "Chinesischer Turm",
+            "en": "Chinese Tower"
+          },
+          "lat": 48.1525,
+          "lon": 11.5921,
+          "maps_name": "Chinesischer Turm"
+        }
+      ],
+      "path": "y_zdHcgveA^DId@If@UGmAIm@BWF[Dm@Bg@VQTUv@a@`AM\\A`@Q^TOEa@Pm@Vg@^qAPUf@Wl@CZEVGl@ClAHTFHg@Fa@S]_@Jk@QYH[@m@Eq@@k@Aa@F[ES_@OWY}@URe@u@Q_@k@XM[a@Jc@B_@KM[[q@SSYOUCw@e@QWQWYY[]WYS]]W_@EUCk@?m@@m@HYLYP[LQUJq@Ck@Qe@WKSVB^C_@NUIq@O]e@Qm@KWIM[USY@M^y@^]BYAWOQ[Ks@Ge@Ig@k@Rc@NUJI^",
+      "distance_m": 2023,
+      "leg_distances_m": [
+        349,
+        1250,
+        424
+      ],
+      "duration_minutes": 27
     },
     {
       "id": "to-olympiapark",
-      "title": {"de": "Olympiapark", "en": "Olympic Park"},
-      "intro": {"de": "Vom Luitpoldhügel an der BMW Welt vorbei zum Olympiaturm und hinauf auf den Olympiaberg.", "en": "From the Luitpold hill past BMW Welt to the Olympic Tower and up the Olympiaberg."},
-      "area": "Schwabing / Milbertshofen",
-      "duration_minutes": 45,
+      "title": {
+        "de": "Olympiapark",
+        "en": "Olympic Park"
+      },
+      "intro": {
+        "de": "Über den Olympiaberg mit Aussicht und am See entlang.",
+        "en": "Over the Olympiaberg with its view and along the lake."
+      },
+      "type": "view",
+      "rain_ok": false,
+      "loop": false,
+      "area": "Olympiapark",
       "stops": [
-        {"place_id": "luitpoldpark", "name": {"de": "Luitpoldhügel", "en": "Luitpold hill"}, "maps_name": "Luitpoldpark", "kind": "view", "note": {"de": "Start mit Blick über den Norden der Stadt.", "en": "Start with a view over the north of the city."}},
-        {"place_id": "bmw-welt", "name": {"de": "BMW Welt", "en": "BMW Welt"}, "maps_name": "BMW Welt", "kind": "sight", "note": {"de": "Das Dach sieht aus wie eine Wolke aus Glas und Stahl.", "en": "The roof looks like a cloud of glass and steel."}},
-        {"name": {"de": "Olympiaturm", "en": "Olympic Tower"}, "maps_name": "Olympiaturm", "lat": 48.1744, "lon": 11.5536, "coords_source": "de.wikipedia.org: Olympiaturm", "kind": "view", "note": {"de": "Schau hinauf: 291 Meter hoch.", "en": "Look up: 291 metres tall."}},
-        {"place_id": "olympiaberg", "name": {"de": "Olympiaberg", "en": "Olympiaberg"}, "maps_name": "", "kind": "view", "note": {"de": "Angekommen! Oben liegt dir der ganze Park zu Füßen.", "en": "You made it! From the top the whole park lies at your feet."}}
-      ]
+        {
+          "name": {
+            "de": "Olympiaberg (Aussicht)",
+            "en": "Olympiaberg (view)"
+          },
+          "lat": 48.169878,
+          "lon": 11.551566,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Theatron am Olympiasee",
+            "en": "Theatron by the Olympic lake"
+          },
+          "lat": 48.17307,
+          "lon": 11.55058,
+          "maps_name": ""
+        },
+        {
+          "name": {
+            "de": "Olympiaturm",
+            "en": "Olympic Tower"
+          },
+          "lat": 48.17442,
+          "lon": 11.55374,
+          "maps_name": "Olympiaturm"
+        }
+      ],
+      "path": "}d_eHodoeARa@Tc@VQV@Cl@Sr@Q^QT[N@f@D^D^Bz@B|@Gl@Kv@M^e@^s@f@i@b@]n@g@fAWb@Y\\SX[D]Ea@Kq@q@Au@Gm@YgAU[YW_Bk@]WS[Ky@Bg@Lc@Ae@L]TJ\\YPg@De@Eo@I_@Gk@Hk@Tw@Fi@Ac@M{@Ok@OYSOWE]Cm@QUIq@WCf@MnAK^]Oc@G[@a@?WA?iAj@[N?",
+      "distance_m": 1434,
+      "leg_distances_m": [
+        863,
+        571
+      ],
+      "duration_minutes": 19
+    },
+    {
+      "id": "to-deutsches-museum",
+      "title": {
+        "de": "Deutsches Museum",
+        "en": "Deutsches Museum"
+      },
+      "intro": {
+        "de": "Vom Gärtnerplatz an die Isar und am Ufer entlang zum Museum.",
+        "en": "From Gärtnerplatz down to the Isar and along the bank to the museum."
+      },
+      "type": "river",
+      "rain_ok": false,
+      "loop": false,
+      "area": "Isarvorstadt",
+      "stops": [
+        {
+          "name": {
+            "de": "Gärtnerplatz",
+            "en": "Gärtnerplatz"
+          },
+          "lat": 48.1317,
+          "lon": 11.576,
+          "maps_name": "Gärtnerplatz"
+        },
+        {
+          "name": {
+            "de": "Reichenbachbrücke",
+            "en": "Reichenbach Bridge"
+          },
+          "lat": 48.12722,
+          "lon": 11.57709,
+          "maps_name": "Reichenbachbrücke"
+        },
+        {
+          "name": {
+            "de": "Deutsches Museum",
+            "en": "Deutsches Museum"
+          },
+          "lat": 48.1301,
+          "lon": 11.5838,
+          "maps_name": "Deutsches Museum"
+        }
+      ],
+      "path": "avwdH_}seAN_@PUPSJ`@B^pF\\pEZbBJZBXe@PWh@u@N\\RQPWPU~@wAZe@[d@_AvAQTQVQRQ_@]iAQe@eBiEUy@a@oAq@kBM[[s@a@_AeD_Iw@aBi@_ADi@b@i@dAoARQq@eBX]V[X_@PU\\@SdA",
+      "distance_m": 1527,
+      "leg_distances_m": [
+        582,
+        945
+      ],
+      "duration_minutes": 20
     }
   ]
 }

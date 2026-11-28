@@ -77,11 +77,12 @@ void main() {
     expect(all('phrases.json', Phrase.fromJson).length, greaterThanOrEqualTo(15));
   });
 
-  test('walks.json: every walk has 3 stops', () {
+  test('walks.json: every walk has 3-8 stops and a built path', () {
     final walks = all('walks.json', GlimmerWalk.fromJson);
     expect(walks, isNotEmpty);
     for (final w in walks) {
-      expect(w.stops, hasLength(3), reason: w.id);
+      expect(w.stops.length, inInclusiveRange(3, 8), reason: w.id);
+      expect(w.path, isNotEmpty, reason: w.id);
     }
   });
 

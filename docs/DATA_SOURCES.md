@@ -85,3 +85,7 @@ the Old Town Hall, the Wolpertinger museum, "Englischer Garten is larger than Ce
 - **A "Musäum" in a city gate** (Isartor): https://de.wikipedia.org/wiki/Valentin-Karlstadt-Mus%C3%A4um
 - **A piece of Florence** (Feldherrnhalle): https://de.wikipedia.org/wiki/Feldherrnhalle
 - **Only the brass band goes up** (Chinese Tower): https://de.wikipedia.org/wiki/Chinesischer_Turm_(M%C3%BCnchen)
+
+## Walks (assets/data/walks.json, routes.json)
+
+Stop coordinates checked against de.wikipedia.org and OpenStreetMap (Nominatim) on 29 Nov 2026. Walking paths pre-computed by `tools/walk_routes/build_routes.py`: route data © OpenStreetMap contributors, routed with OSRM (FOSSGIS `routed-foot`, routing.openstreetmap.de).

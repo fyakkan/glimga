@@ -127,7 +127,8 @@ class WalkStop {
   final LocalizedText note;
 }
 
-/// A 3-stop mini walk.
+/// A walk: 3-8 stops in order, plus the real walking path pre-computed at
+/// build time (tools/walk_routes/build_routes.py, OSRM on OpenStreetMap).
 class GlimmerWalk {
   const GlimmerWalk({
     required this.id,
@@ -136,6 +137,12 @@ class GlimmerWalk {
     this.intro = const LocalizedText(),
     this.durationMinutes = 45,
     this.area = '',
+    this.type = 'city',
+    this.rainOk = false,
+    this.loop = false,
+    this.path = '',
+    this.distanceMeters = 0,
+    this.legDistancesMeters = const [],
   });
 
   /// A walk needs at least two valid stops; bad stops are skipped.
@@ -145,6 +152,7 @@ class GlimmerWalk {
     final stops = parseItems(json['stops'], WalkStop.fromJson, label: 'walk $id stops');
     if (id.isEmpty || title.isEmpty || stops.length < 2) return null;
     final duration = readInt(json, 'duration_minutes', fallback: 45);
+    final rawLegs = json['leg_distances_m'];
     return GlimmerWalk(
       id: id,
       title: title,
@@ -152,15 +160,45 @@ class GlimmerWalk {
       intro: LocalizedText.fromJson(json['intro']),
       durationMinutes: duration > 0 ? duration : 45,
       area: readString(json, 'area'),
+      type: readString(json, 'type', fallback: 'city'),
+      rainOk: readBool(json, 'rain_ok'),
+      loop: readBool(json, 'loop'),
+      path: readString(json, 'path'),
+      distanceMeters: readInt(json, 'distance_m'),
+      legDistancesMeters: [
+        if (rawLegs is List)
+          for (final leg in rawLegs)
+            if (leg is num && leg >= 0) leg.round(),
+      ],
     );
   }
 
   final String id;
   final LocalizedText title;
+
+  /// One line: why this walk is beautiful.
   final LocalizedText intro;
   final List<WalkStop> stops;
   final int durationMinutes;
   final String area;
+
+  /// nature / river / view / city.
+  final String type;
+
+  /// Fine in the rain (short, in town).
+  final bool rainOk;
+
+  /// Ends where it starts (the path goes back to the first stop).
+  final bool loop;
+
+  /// Encoded polyline (precision 5) of the real walking path; empty = draw
+  /// straight lines between the stops.
+  final String path;
+  final int distanceMeters;
+
+  /// Walking distance from each stop to the next (length = stops - 1, or
+  /// stops for a loop).
+  final List<int> legDistancesMeters;
 }
 
 /// A positive Munich news item, written in our own words by the offline

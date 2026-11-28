@@ -438,10 +438,19 @@ class AppStrings {
   String get newsRead => _t('Lesen', 'Read');
 
   // ---------- Glimmer Walk ----------
-  String get walkStraightLines => _t(
-        'Gerade Linien zeigen die Richtung, nicht den genauen Weg.',
-        'Straight lines show direction, not the exact path.',
-      );
+  String walkTypeLabel(String type) => switch (type) {
+        'nature' => _t('Natur', 'Nature'),
+        'river' => _t('Am Fluss', 'River'),
+        'view' => _t('Aussicht', 'View'),
+        _ => _t('Stadt', 'City'),
+      };
+  String walkLength(int meters, int minutes) {
+    final km = (meters / 1000).toStringAsFixed(1);
+    return _t('${km.replaceAll('.', ',')} km · etwa $minutes Min.', '$km km · about $minutes min');
+  }
+  String walkVia(String names) =>
+      _t('Wir nehmen den schönen Weg über $names.', 'We take you the beautiful way via $names.');
+  String get walkShowAnother => _t('Anderen Spaziergang zeigen', 'Show another');
   String get walkOpenInMaps => _t('In Karten öffnen', 'Open in Maps');
   String get walkStartHere => _t('Hier geht es los', 'Start here');
   String walkMinutesFromLast(int n) =>

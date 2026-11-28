@@ -35,10 +35,52 @@ class ResolvedStop {
 }
 
 class ResolvedWalk {
-  const ResolvedWalk({required this.walk, required this.stops});
+  const ResolvedWalk({required this.walk, required this.stops, this.path = const []});
 
   final GlimmerWalk walk;
   final List<ResolvedStop> stops;
+
+  /// The real walking path (bundled, works offline); empty = none was
+  /// built, the map then joins the stops with straight lines.
+  final List<LatLng> path;
+
+  /// What the map draws.
+  List<LatLng> get line => path.length >= 2 ? path : [for (final s in stops) s.point];
+}
+
+/// Decodes a Google/OSRM encoded polyline (precision 5). Returns an empty
+/// list (never throws) on malformed input.
+List<LatLng> decodePolyline(String encoded) {
+  final points = <LatLng>[];
+  var index = 0;
+  var lat = 0;
+  var lon = 0;
+  try {
+    while (index < encoded.length) {
+      final deltas = <int>[];
+      for (var coord = 0; coord < 2; coord++) {
+        var shift = 0;
+        var result = 0;
+        int b;
+        do {
+          if (index >= encoded.length) return const [];
+          b = encoded.codeUnitAt(index++) - 63;
+          result |= (b & 0x1f) << shift;
+          shift += 5;
+        } while (b >= 0x20);
+        deltas.add((result & 1) != 0 ? ~(result >> 1) : result >> 1);
+      }
+      lat += deltas[0];
+      lon += deltas[1];
+      final la = lat / 1e5;
+      final lo = lon / 1e5;
+      if (!MunichBounds.contains(la, lo)) return const [];
+      points.add(LatLng(la, lo));
+    }
+  } on Object {
+    return const [];
+  }
+  return points;
 }
 
 /// Straight-line distance in metres.
@@ -74,14 +116,19 @@ ResolvedWalk? resolveWalk(GlimmerWalk walk, Map<String, Place> placesById) {
     }
     final point = LatLng(lat, lon);
     final prev = out.isEmpty ? null : out.last.point;
-    out.add(ResolvedStop(
-      stop: stop,
-      point: point,
-      walkMinutesFromPrevious: prev == null ? 0 : walkingMinutes(distanceMeters(prev, point)),
-    ));
+    final legs = walk.legDistancesMeters;
+    final i = out.length;
+    // Real walking distance of the leg when the route was built, else the
+    // straight line plus ~30 %.
+    final minutes = prev == null
+        ? 0
+        : (i - 1 < legs.length && legs[i - 1] > 0
+            ? math.max(1, (legs[i - 1] / 75).ceil())
+            : walkingMinutes(distanceMeters(prev, point)));
+    out.add(ResolvedStop(stop: stop, point: point, walkMinutesFromPrevious: minutes));
   }
   if (out.length < 2) return null;
-  return ResolvedWalk(walk: walk, stops: List.unmodifiable(out));
+  return ResolvedWalk(walk: walk, stops: List.unmodifiable(out), path: decodePolyline(walk.path));
 }
 
 List<ResolvedWalk> resolveWalks(ContentBundle content, {bool routes = false}) {
@@ -95,27 +142,52 @@ final routesProvider = Provider<AsyncValue<List<ResolvedWalk>>>(
   (ref) => ref.watch(contentProvider).whenData((c) => resolveWalks(c, routes: true)),
 );
 
-/// Walk of the day: the same for everyone on a date. On rain or snow the
-/// shortest walk, so nobody gets soaked.
-ResolvedWalk? pickWalk(List<ResolvedWalk> walks, DateTime date, {Weather? weather}) {
-  if (walks.isEmpty) return null;
+/// "Surprise me" order for a date: the walk of the day first, then the
+/// others (for "Show another"). The same for everyone on a date. On rain or
+/// snow the rain-friendly walks come first, shortest first.
+List<ResolvedWalk> walkOrder(List<ResolvedWalk> walks, DateTime date, {Weather? weather}) {
+  if (walks.isEmpty) return const [];
   final sorted = [...walks]..sort((a, b) => a.walk.id.compareTo(b.walk.id));
   final dry = weather?.condition.isDry ?? true;
   if (!dry) {
+    int rank(ResolvedWalk w) => w.walk.rainOk ? 0 : 1;
     sorted.sort((a, b) {
+      final byRain = rank(a).compareTo(rank(b));
+      if (byRain != 0) return byRain;
       final byDuration = a.walk.durationMinutes.compareTo(b.walk.durationMinutes);
       return byDuration != 0 ? byDuration : a.walk.id.compareTo(b.walk.id);
     });
-    return sorted.first;
+    return sorted;
   }
   final seed = date.year * 10000 + date.month * 100 + date.day;
-  return sorted[math.Random(seed).nextInt(sorted.length)];
+  final first = math.Random(seed).nextInt(sorted.length);
+  return [...sorted.sublist(first), ...sorted.sublist(0, first)];
 }
+
+/// Walk of the day (first of [walkOrder]).
+ResolvedWalk? pickWalk(List<ResolvedWalk> walks, DateTime date, {Weather? weather}) {
+  final order = walkOrder(walks, date, weather: weather);
+  return order.isEmpty ? null : order.first;
+}
+
+/// How often "Show another" was tapped (this session).
+class WalkShuffle extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void next() => state++;
+}
+
+final walkShuffleProvider = NotifierProvider<WalkShuffle, int>(WalkShuffle.new);
 
 final walkOfTheDayProvider = Provider<AsyncValue<ResolvedWalk?>>((ref) {
   final now = ref.watch(effectiveNowProvider);
   final weather = ref.watch(effectiveWeatherProvider);
-  return ref.watch(contentProvider).whenData((c) => pickWalk(resolveWalks(c), now, weather: weather));
+  final shuffle = ref.watch(walkShuffleProvider);
+  return ref.watch(contentProvider).whenData((c) {
+    final order = walkOrder(resolveWalks(c), now, weather: weather);
+    return order.isEmpty ? null : order[shuffle % order.length];
+  });
 });
 
 /// Links that open the stop in a real maps app for navigation.
