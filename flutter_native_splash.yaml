@@ -1,0 +1,17 @@
+# Launch screen: cream background with the icon centred (Android incl. the
+# Android 12+ splash API, and iOS). Generate with:
+#   dart run flutter_native_splash:create
+# If assets/branding/splash.png exists, replace icon.png below with it.
+flutter_native_splash:
+  color: "#FBF6EE"
+  image: assets/branding/icon.png
+  android_12:
+    # Android 12+ shows the icon in a circle: keep important parts in the
+    # middle two thirds of the image.
+    image: assets/branding/icon.png
+    color: "#FBF6EE"
+    icon_background_color: "#FBF6EE"
+  ios: true
+  android: true
+  web: false
+  fullscreen: false
