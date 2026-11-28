@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/links.dart';
 import '../../../core/sun.dart';
+import '../../../core/widgets/glimga_sheet.dart';
 import '../../../core/widgets/glimga_widgets.dart';
 import '../../../data/models/common.dart';
 import '../../../l10n/app_strings.dart';
@@ -56,14 +57,8 @@ class SuggestionCard extends StatelessWidget {
     final description = sug.description.resolve(language);
 
     void openDetails() => unawaited(
-          showSuggestionDetails(
-            buildContext,
-            suggestion: sug,
-            context: context,
-            language: language,
-            phraseHint: hint,
-          ),
-        );
+      showSuggestionDetails(buildContext, suggestion: sug, context: context, language: language, phraseHint: hint),
+    );
 
     final summary = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,10 +70,7 @@ class SuggestionCard extends StatelessWidget {
         InfoTip(text: whyNowLine(s, context, sug)),
         const SizedBox(height: GlimgaSpace.md),
         _MetaWrap(suggestion: sug, strings: s),
-        if (hint != null) ...[
-          const SizedBox(height: GlimgaSpace.md),
-          _PhraseBox(hint: hint, language: language),
-        ],
+        if (hint != null) ...[const SizedBox(height: GlimgaSpace.md), _PhraseBox(hint: hint, language: language)],
         if (description.isNotEmpty) ...[
           const SizedBox(height: GlimgaSpace.md),
           Text(description, style: GlimgaText.body, maxLines: 3, overflow: TextOverflow.ellipsis),
@@ -120,7 +112,10 @@ class SuggestionCard extends StatelessWidget {
             ],
           ),
         ),
-        const ColoredBox(color: GlimgaColors.border, child: SizedBox(height: 1.5, width: double.infinity)),
+        const ColoredBox(
+          color: GlimgaColors.border,
+          child: SizedBox(height: 1.5, width: double.infinity),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
           child: Align(
@@ -182,10 +177,10 @@ Future<void> showSuggestionDetails(
   required AppLanguage language,
   PhraseHint? phraseHint,
 }) {
-  return showModalBottomSheet<void>(
-    context: buildContext,
-    isScrollControlled: true,
-    builder: (_) => _SuggestionDetailsSheet(
+  return showGlimgaSheet<void>(
+    buildContext,
+    builder: (_, controller) => _SuggestionDetailsSheet(
+      controller: controller,
       suggestion: suggestion,
       suggestionContext: context,
       language: language,
@@ -196,12 +191,14 @@ Future<void> showSuggestionDetails(
 
 class _SuggestionDetailsSheet extends StatelessWidget {
   const _SuggestionDetailsSheet({
+    required this.controller,
     required this.suggestion,
     required this.suggestionContext,
     required this.language,
     this.phraseHint,
   });
 
+  final ScrollController controller;
   final Suggestion suggestion;
   final SuggestionContext suggestionContext;
   final AppLanguage language;
@@ -213,54 +210,40 @@ class _SuggestionDetailsSheet extends StatelessWidget {
     final sug = suggestion;
     final hint = phraseHint;
     final description = sug.description.resolve(language);
-    final maxHeight = MediaQuery.sizeOf(context).height * 0.85;
 
-    return SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(GlimgaSpace.xl, 0, GlimgaSpace.xl, GlimgaSpace.xl),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _CategoryRow(suggestion: sug, strings: s),
-                  const SizedBox(height: GlimgaSpace.lg),
-                  Text(sug.title.resolve(language), style: GlimgaText.title),
-                  const SizedBox(height: GlimgaSpace.lg),
-                  InfoTip(text: whyNowLine(s, suggestionContext, sug)),
-                  const SizedBox(height: GlimgaSpace.lg),
-                  _MetaWrap(suggestion: sug, strings: s),
-                  if (description.isNotEmpty) ...[
-                    const SizedBox(height: GlimgaSpace.lg),
-                    Text(description, style: GlimgaText.bodyLarge),
-                  ],
-                  if (hint != null) ...[
-                    const SizedBox(height: GlimgaSpace.lg),
-                    _PhraseBox(hint: hint, language: language),
-                  ],
-                  if (!sug.verified) ...[
-                    const SizedBox(height: GlimgaSpace.md),
-                    MetaRow(icon: GlimgaIcons.info, text: s.notVerified),
-                  ],
-                  if (sug.muenchenDeUrl.isNotEmpty) ...[
-                    const SizedBox(height: GlimgaSpace.lg),
-                    _MuenchenDeButton(url: sug.muenchenDeUrl, label: s.moreOnMuenchenDe, failed: s.linkFailed),
-                  ],
-                  const SizedBox(height: GlimgaSpace.xl),
-                  GlimgaButton(
-                    label: s.close,
-                    kind: GlimgaButtonKind.secondary,
-                    onPressed: () => Navigator.of(context).maybePop(),
-                  ),
-                ],
-              ),
-            ),
+    return GlimgaSheetBody(
+      controller: controller,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _CategoryRow(suggestion: sug, strings: s),
+          const SizedBox(height: GlimgaSpace.lg),
+          Text(sug.title.resolve(language), style: GlimgaText.title),
+          const SizedBox(height: GlimgaSpace.lg),
+          InfoTip(text: whyNowLine(s, suggestionContext, sug)),
+          const SizedBox(height: GlimgaSpace.lg),
+          _MetaWrap(suggestion: sug, strings: s),
+          if (description.isNotEmpty) ...[
+            const SizedBox(height: GlimgaSpace.lg),
+            Text(description, style: GlimgaText.bodyLarge),
+          ],
+          if (hint != null) ...[const SizedBox(height: GlimgaSpace.lg), _PhraseBox(hint: hint, language: language)],
+          if (!sug.verified) ...[
+            const SizedBox(height: GlimgaSpace.md),
+            MetaRow(icon: GlimgaIcons.info, text: s.notVerified),
+          ],
+          if (sug.muenchenDeUrl.isNotEmpty) ...[
+            const SizedBox(height: GlimgaSpace.lg),
+            _MuenchenDeButton(url: sug.muenchenDeUrl, label: s.moreOnMuenchenDe, failed: s.linkFailed),
+          ],
+          const SizedBox(height: GlimgaSpace.xl),
+          GlimgaButton(
+            label: s.close,
+            kind: GlimgaButtonKind.secondary,
+            onPressed: () => Navigator.of(context).maybePop(),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -307,7 +290,10 @@ class _MetaWrap extends StatelessWidget {
       runSpacing: GlimgaSpace.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        if (sug.free) GlimmerTag(text: s.free, icon: GlimgaIcons.free) else MetaRow(icon: GlimgaIcons.paid, text: s.paidLabel),
+        if (sug.free)
+          GlimmerTag(text: s.free, icon: GlimgaIcons.free)
+        else
+          MetaRow(icon: GlimgaIcons.paid, text: s.paidLabel),
         MetaRow(icon: GlimgaIcons.duration, text: s.durationLabel(sug.durationMinutes)),
         MetaRow(icon: sug.indoor ? GlimgaIcons.indoor : GlimgaIcons.outdoor, text: sug.indoor ? s.indoor : s.outdoor),
         if (opens != null)
@@ -331,10 +317,7 @@ class _PhraseBox extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(GlimgaSpace.md),
-      decoration: BoxDecoration(
-        color: GlimgaColors.glimmerSoft,
-        borderRadius: BorderRadius.circular(GlimgaRadius.sm),
-      ),
+      decoration: BoxDecoration(color: GlimgaColors.glimmerSoft, borderRadius: BorderRadius.circular(GlimgaRadius.sm)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -349,7 +332,10 @@ class _PhraseBox extends StatelessWidget {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: '„${hint.phrase}“', style: const TextStyle(fontWeight: FontWeight.w800)),
+                      TextSpan(
+                        text: '„${hint.phrase}“',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
                       TextSpan(text: ' = ${hint.meaning.resolve(language)}'),
                     ],
                   ),

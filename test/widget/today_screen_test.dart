@@ -138,6 +138,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('dragging down on the More info sheet content closes the sheet', (tester) async {
+    await _pumpApp(tester, size: const Size(390, 844));
+    await tester.tap(find.text('More info').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsOneWidget);
+
+    // Drag on the content (the "not verified" line), not on the handle.
+    await tester.drag(find.textContaining('Dates not yet verified'), const Offset(0, 700));
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('onboarding: three steps lead to the Today screen', (tester) async {
     await _pumpApp(tester, size: const Size(390, 844), onboarded: false);
     expect(find.byType(OnboardingScreen), findsOneWidget);
