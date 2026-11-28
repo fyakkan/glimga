@@ -100,7 +100,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           final header = _headerHeight ?? 150 * textScale.clamp(1.0, 1.8);
           final stackHeight = wide
               ? (viewHeight - topBar - GlimgaSpace.sm - gap).clamp(480.0, 780.0)
-              : (viewHeight - topBar - GlimgaSpace.sm - header - gap * 2).clamp(300.0, 700.0);
+              : (viewHeight - topBar - GlimgaSpace.sm - header - gap * 2).clamp(260.0, 700.0);
           _scheduleMeasure();
 
           final stack = SuggestionStack(height: stackHeight);
@@ -141,8 +141,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    FadeSlideIn(
-                      child: KeyedSubtree(key: _headerKey, child: const WeatherHeader()),
+                    // Re-measured whenever the header changes size (e.g. the
+                    // "offline" line appears after the weather loaded).
+                    NotificationListener<SizeChangedLayoutNotification>(
+                      onNotification: (_) {
+                        _scheduleMeasure();
+                        return true;
+                      },
+                      child: SizeChangedLayoutNotifier(
+                        child: FadeSlideIn(
+                          child: KeyedSubtree(key: _headerKey, child: const WeatherHeader()),
+                        ),
+                      ),
                     ),
                     SizedBox(height: gap),
                     FadeSlideIn(delay: const Duration(milliseconds: 60), child: stack),

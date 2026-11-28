@@ -219,7 +219,8 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
               scale: 0.94,
               // Gentle tilt while dragging.
               maxAngle: 12,
-              padding: const EdgeInsets.only(bottom: 40),
+              // Room for the cards peeking out below; less on tight screens.
+              padding: EdgeInsets.only(bottom: widget.height < 400 ? 22 : 40),
               onSwipe: (previousIndex, currentIndex, direction) {
                 _topIndex = currentIndex ?? 0;
                 _precacheNext(suggestions);

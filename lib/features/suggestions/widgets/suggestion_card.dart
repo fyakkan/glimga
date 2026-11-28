@@ -261,41 +261,28 @@ class _CardBottom extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: GlimgaSpace.sm),
-                // Area on the left, timing on the right edge; each may take
-                // up to half the width and ellipsizes beyond that.
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    if (area.isNotEmpty)
-                      Flexible(
-                        child: Row(
+                // Area on the left, timing on the right edge; when both do
+                // not fit (German, large text) the timing moves to its own
+                // line instead of being cut off.
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: GlimgaSpace.md,
+                    runSpacing: GlimgaSpace.xs,
+                    children: [
+                      if (area.isNotEmpty)
+                        Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(GlimgaIcons.location, size: 20, color: GlimgaColors.onPhoto),
                             const SizedBox(width: GlimgaSpace.xs),
-                            Flexible(
-                              child: Text(
-                                area,
-                                style: GlimgaText.photoMeta,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
+                            Flexible(child: Text(area, style: GlimgaText.photoMeta)),
                           ],
                         ),
-                      ),
-                    const SizedBox(width: GlimgaSpace.md),
-                    Flexible(
-                      child: Text(
-                        time,
-                        key: const Key('card-time'),
-                        style: GlimgaText.photoMeta,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                      ),
-                    ),
-                  ],
+                      Text(time, key: const Key('card-time'), style: GlimgaText.photoMeta),
+                    ],
+                  ),
                 ),
                 if (!showMoreInfo) const SizedBox(height: GlimgaSpace.md),
                 if (showMoreInfo)

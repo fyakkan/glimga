@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/fallback_photos.dart';
 import 'package:glimga/data/models/common.dart';
 import 'package:glimga/data/models/weather.dart';
@@ -13,6 +15,7 @@ import 'package:glimga/features/suggestions/widgets/suggestion_card.dart';
 import 'package:glimga/l10n/app_strings.dart';
 import 'package:glimga/theme/glimga_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
 
 import '../app_harness.dart';
@@ -204,10 +207,35 @@ void main() {
     testWidgets('360 dp phone, German, 1.3x: buttons visible without scrolling, no overflow', (tester) async {
       await pumpGlimga(tester, size: const Size(360, 740), textScale: 1.3, language: AppLanguage.de);
       expect(find.byKey(const Key('card-title')).hitTestable(), findsOneWidget);
+      // The timing is never cut off (it moves to its own line if needed).
+      final time = tester.widget<Text>(find.byKey(const Key('card-time')).hitTestable());
+      expect(time.maxLines, isNull);
+      expect(time.overflow, isNot(TextOverflow.ellipsis));
       for (final label in ['Weiter', 'Mach ich!']) {
         final f = find.text(label).hitTestable();
         expect(f, findsOneWidget, reason: label);
         expect(tester.getRect(f).bottom, lessThanOrEqualTo(740), reason: label);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('offline (header grows by the "last known weather" line): buttons still visible', (tester) async {
+      final prefs = AppPrefs.inMemory();
+      await prefs.setString(
+        PrefKeys.weatherCache,
+        jsonEncode(const Weather(condition: WeatherCondition.cloudy, temperatureC: -1).toJson()),
+      );
+      await pumpGlimga(
+        tester,
+        size: const Size(360, 740),
+        textScale: 1.3,
+        language: AppLanguage.de,
+        prefs: prefs,
+        weatherClient: MockClient((_) async => throw const SocketException('offline')),
+      );
+      expect(find.text('Offline – letztes bekanntes Wetter'), findsOneWidget);
+      for (final label in ['Weiter', 'Mach ich!']) {
+        expect(find.text(label).hitTestable(), findsOneWidget, reason: label);
       }
       expect(tester.takeException(), isNull);
     });
