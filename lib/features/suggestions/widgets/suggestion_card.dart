@@ -6,7 +6,9 @@ import '../../../core/links.dart';
 import '../../../core/sun.dart';
 import '../../../core/widgets/glimga_sheet.dart';
 import '../../../core/widgets/glimga_widgets.dart';
+import '../../../core/widgets/place_photo.dart';
 import '../../../data/models/common.dart';
+import '../../../data/models/place.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
@@ -78,58 +80,67 @@ class SuggestionCard extends StatelessWidget {
       ],
     );
 
-    final body = Column(
-      children: [
-        Expanded(
-          child: Stack(
-            children: [
-              // Deliberately non-scrolling viewport: clips instead of
-              // overflowing and never steals vertical drags from the page.
-              Positioned.fill(
-                child: SingleChildScrollView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.sm),
-                  child: summary,
+    // The photo band follows the card height (fixed by the stack), so small
+    // phones keep room for the title and the "why now" box.
+    final body = LayoutBuilder(
+      builder: (context, c) => Column(
+        children: [
+          _CardPhotoBand(
+            suggestion: sug,
+            language: language,
+            height: c.maxHeight.isFinite ? (c.maxHeight * 0.28).clamp(72.0, 170.0) : 120.0,
+          ),
+          Expanded(
+            child: Stack(
+              children: [
+                // Deliberately non-scrolling viewport: clips instead of
+                // overflowing and never steals vertical drags from the page.
+                Positioned.fill(
+                  child: SingleChildScrollView(
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.sm),
+                    child: summary,
+                  ),
                 ),
-              ),
-              const Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 28,
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0x00FFFFFF), GlimgaColors.surface],
+                const Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: 28,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x00FFFFFF), GlimgaColors.surface],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        const ColoredBox(
-          color: GlimgaColors.border,
-          child: SizedBox(height: 1.5, width: double.infinity),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: GlimgaButton(
-              label: s.moreInfo,
-              icon: GlimgaIcons.info,
-              kind: GlimgaButtonKind.link,
-              expand: false,
-              onPressed: openDetails,
+              ],
             ),
           ),
-        ),
-      ],
+          const ColoredBox(
+            color: GlimgaColors.border,
+            child: SizedBox(height: 1.5, width: double.infinity),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: GlimgaButton(
+                label: s.moreInfo,
+                icon: GlimgaIcons.info,
+                kind: GlimgaButtonKind.link,
+                expand: false,
+                onPressed: openDetails,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
 
     final progress = swipeProgress.clamp(-100, 100) / 100;
@@ -217,6 +228,17 @@ class _SuggestionDetailsSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (!sug.photo.isEmpty) ...[
+            PlacePhotoView(
+              photo: sug.photo,
+              fallbackIcon: GlimgaIcons.category(sug.category),
+              height: 200,
+              radius: GlimgaRadius.md,
+              semanticLabel: s.photoOf(sug.title.resolve(language)),
+            ),
+            PhotoAttribution(photo: sug.photo, strings: s),
+            const SizedBox(height: GlimgaSpace.md),
+          ],
           SuggestionCategoryRow(suggestion: sug, strings: s),
           const SizedBox(height: GlimgaSpace.lg),
           Text(sug.title.resolve(language), style: GlimgaText.title),
@@ -245,6 +267,51 @@ class _SuggestionDetailsSheet extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Photo band at the top of a card (fallback drawing when there is none).
+class _CardPhotoBand extends StatelessWidget {
+  const _CardPhotoBand({required this.suggestion, required this.language, required this.height});
+
+  final Suggestion suggestion;
+  final AppLanguage language;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings(language);
+    return PlacePhotoView(
+      key: Key('card-photo-${suggestion.id}'),
+      photo: suggestion.photo,
+      fallbackIcon: GlimgaIcons.category(suggestion.category),
+      height: height,
+      semanticLabel: suggestion.photo.isEmpty ? null : s.photoOf(suggestion.title.resolve(language)),
+    );
+  }
+}
+
+/// "Photo: author, licence, Wikimedia Commons" – opens the source page.
+class PhotoAttribution extends StatelessWidget {
+  const PhotoAttribution({super.key, required this.photo, required this.strings});
+
+  final PlacePhoto photo;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = strings.photoAttribution(photo.author, photo.licence);
+    return GlimgaButton(
+      key: const Key('photo-attribution'),
+      label: text,
+      icon: GlimgaIcons.openLink,
+      kind: GlimgaButtonKind.link,
+      expand: false,
+      onPressed: () async {
+        final ok = await openExternalUrl(photo.sourceUrl);
+        if (!ok && context.mounted) showGlimgaToast(context, strings.linkFailed, icon: GlimgaIcons.info);
+      },
     );
   }
 }

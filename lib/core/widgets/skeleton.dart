@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_theme.dart';
 
 /// Gentle shimmer in theme colours over [SkeletonBox] placeholders.
-/// Static (no animation) when the system asks to reduce motion.
+/// Static (no animation) when the system asks to reduce motion. Shimmers
+/// for a few seconds, then rests: a slow network should not mean an
+/// endlessly moving screen (and it lets tests settle).
 class Skeleton extends StatefulWidget {
   const Skeleton({super.key, required this.child, this.semanticLabel});
 
@@ -18,6 +22,9 @@ class Skeleton extends StatefulWidget {
 }
 
 class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin {
+  static const _cycles = 6;
+  bool _done = false;
+
   late final AnimationController _ctl =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
 
@@ -28,8 +35,8 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
     final ticking = TickerMode.valuesOf(context).enabled;
     if (reduce || !ticking) {
       _ctl.stop();
-    } else if (!_ctl.isAnimating) {
-      _ctl.repeat();
+    } else if (!_ctl.isAnimating && !_done) {
+      unawaited(_ctl.repeat(count: _cycles).whenComplete(() => _done = true));
     }
   }
 

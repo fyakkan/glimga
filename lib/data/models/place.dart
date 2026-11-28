@@ -20,6 +20,7 @@ class Place {
     this.hours = const OpeningHours(),
     this.phraseHint,
     this.muenchenDeUrl = '',
+    this.photo = PlacePhoto.none,
   });
 
   /// Returns `null` (item is skipped) when id or name is missing.
@@ -45,6 +46,7 @@ class Place {
       hours: OpeningHours.fromJson(json),
       phraseHint: PhraseHint.fromJson(json['phrase_hint']),
       muenchenDeUrl: readMuenchenDeUrl(json, 'muenchen_de_url'),
+      photo: PlacePhoto.fromJson(json['photo']),
     );
   }
 
@@ -70,4 +72,39 @@ class Place {
   final OpeningHours hours;
   final PhraseHint? phraseHint;
   final String muenchenDeUrl;
+  final PlacePhoto photo;
+}
+
+/// A free Wikimedia Commons photo, found by tools/place_photos (never
+/// guessed). Only shown with its attribution; empty when anything is off.
+class PlacePhoto {
+  const PlacePhoto({this.imageUrl = '', this.author = '', this.licence = '', this.sourceUrl = ''});
+
+  static const none = PlacePhoto();
+
+  /// Accepts only https Wikimedia image hosts and a Commons source page;
+  /// a photo without author or licence is dropped (attribution is required).
+  static PlacePhoto fromJson(Object? raw) {
+    final json = asJsonMap(raw);
+    if (json == null) return none;
+    final url = readString(json, 'image_url');
+    final source = readString(json, 'source_url');
+    final author = readString(json, 'author');
+    final licence = readString(json, 'licence');
+    final uri = Uri.tryParse(url);
+    final sourceUri = Uri.tryParse(source);
+    final okImage = uri != null &&
+        uri.scheme == 'https' &&
+        (uri.host == 'upload.wikimedia.org' || uri.host == 'thumb.wikimedia.org');
+    final okSource = sourceUri != null && sourceUri.scheme == 'https' && sourceUri.host == 'commons.wikimedia.org';
+    if (!okImage || !okSource || author.isEmpty || licence.isEmpty) return none;
+    return PlacePhoto(imageUrl: url, author: author, licence: licence, sourceUrl: source);
+  }
+
+  final String imageUrl;
+  final String author;
+  final String licence;
+  final String sourceUrl;
+
+  bool get isEmpty => imageUrl.isEmpty;
 }

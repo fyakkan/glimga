@@ -151,6 +151,7 @@ class SuggestionEngine {
       closesAt: c.hours.closesAt,
       verified: c.verified,
       startMonth: c.startMonth,
+      photo: c.photo,
     );
   }
 
@@ -189,6 +190,7 @@ class _Candidate {
     required this.isEvent,
     required this.verified,
     required this.startMonth,
+    this.photo = PlacePhoto.none,
   });
 
   factory _Candidate.fromPlace(Place p) => _Candidate(
@@ -211,6 +213,7 @@ class _Candidate {
         isEvent: false,
         verified: true,
         startMonth: null,
+        photo: p.photo,
       );
 
   factory _Candidate.fromEvent(CityEvent e) => _Candidate(
@@ -255,4 +258,5 @@ class _Candidate {
   final bool isEvent;
   final bool verified;
   final int? startMonth;
+  final PlacePhoto photo;
 }

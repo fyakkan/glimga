@@ -1,5 +1,6 @@
 import '../../../core/sun.dart';
 import '../../../data/models/common.dart';
+import '../../../data/models/place.dart';
 import '../../../data/models/weather.dart';
 
 /// How much time the user has.
@@ -120,6 +121,7 @@ class Suggestion {
     this.closesAt,
     this.verified = true,
     this.startMonth,
+    this.photo = PlacePhoto.none,
   });
 
   final String id;
@@ -150,6 +152,9 @@ class Suggestion {
   /// Month the event usually starts (events only). Used for vague wording
   /// like "usually in Advent" when the dates are not verified.
   final int? startMonth;
+
+  /// Wikimedia photo (places only); empty means the drawn fallback.
+  final PlacePhoto photo;
 
   WhyReason get mainReason => reasons.first;
 }

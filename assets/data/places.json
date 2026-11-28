@@ -15,7 +15,8 @@
         "en": "Right in the city, people surf a standing river wave – even in winter, in wetsuits. Just watch from the bridge."
       },
       "phrase_hint": { "phrase": "Schau amoi!", "meaning": { "de": "Schau mal!", "en": "Look at that!" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"","author":"","licence":"","source_url":""}
     },
     {
       "id": "monopteros",
@@ -29,7 +30,8 @@
         "de": "Ein kleiner griechischer Tempel auf einem Hügel. Oben siehst du die Türme der Altstadt über den Bäumen.",
         "en": "A little Greek temple on a hill. From the top you see the old town's towers above the trees."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Monopteros%2C_Englischer_Garten%2C_Munich%2C_20251110_0835_6028.jpg/960px-Monopteros%2C_Englischer_Garten%2C_Munich%2C_20251110_0835_6028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Jakub Hałun","licence":"CC BY 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Monopteros,_Englischer_Garten,_Munich,_20251110_0835_6028.jpg"}
     },
     {
       "id": "chinesischer-turm",
@@ -44,7 +46,8 @@
         "en": "A wooden pagoda, brass music and long benches under chestnut trees. In Munich beer gardens you may bring your own picnic."
       },
       "phrase_hint": { "phrase": "Brotzeit", "meaning": { "de": "Vesper, kleine Mahlzeit", "en": "a hearty snack / picnic" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Munich_English_Gardens_-_Chinese_Tower_Beer_Garden_-_August_2006.jpg/960px-Munich_English_Gardens_-_Chinese_Tower_Beer_Garden_-_August_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Diliff","licence":"CC BY 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Munich_English_Gardens_-_Chinese_Tower_Beer_Garden_-_August_2006.jpg"}
     },
     {
       "id": "kleinhesseloher-see",
@@ -58,7 +61,8 @@
         "de": "Ein Boot mieten, um die kleinen Inseln rudern und den Enten zuschauen. Ganz gemütlich.",
         "en": "Rent a boat, row around the little islands and watch the ducks. Very relaxed."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Aerial_image_of_Kleinhesseloher_See.jpg/960px-Aerial_image_of_Kleinhesseloher_See.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Kleinhesseloher_See.jpg"}
     },
     {
       "id": "viktualienmarkt",
@@ -74,7 +78,8 @@
         "en": "Fruit, flowers, cheese and the blue-and-white maypole. Looking is free – tasting is encouraged."
       },
       "phrase_hint": { "phrase": "Grüß Gott", "meaning": { "de": "Guten Tag", "en": "hello (polite)" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Viktualienmarkt_2016.jpg/960px-Viktualienmarkt_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Wikiolo","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Viktualienmarkt_2016.jpg"}
     },
     {
       "id": "marienplatz-glockenspiel",
@@ -89,7 +94,8 @@
         "de": "Im Rathausturm tanzen Figuren den Schäfflertanz – täglich um 11 und 12 Uhr, von März bis Oktober auch um 17 Uhr.",
         "en": "Figures in the town hall tower dance the coopers' dance – daily at 11 and 12, and from March to October also at 5 pm."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Neues_Rathaus_M%C3%BCnchen_2018_%28cropped%29.jpg/960px-Neues_Rathaus_M%C3%BCnchen_2018_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Steffen Flor","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Neues_Rathaus_M%C3%BCnchen_2018_(cropped).jpg"}
     },
     {
       "id": "alter-peter",
@@ -105,7 +111,8 @@
         "en": "About 300 steps up to a view over the rooftops. On clear days you can see the Alps."
       },
       "phrase_hint": { "phrase": "Föhn", "meaning": { "de": "warmer Wind, Alpen ganz nah", "en": "warm wind – the Alps look close" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Munich_-_The_Alter_Peter_tower_-_7411.jpg/960px-Munich_-_The_Alter_Peter_tower_-_7411.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Jorge Royan","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Munich_-_The_Alter_Peter_tower_-_7411.jpg"}
     },
     {
       "id": "frauenkirche-teufelstritt",
@@ -120,7 +127,8 @@
         "de": "Im Eingang ist ein Fußabdruck im Boden. Die Legende sagt: Der Teufel hat hier vor Wut gestampft.",
         "en": "There is a footprint in the floor at the entrance. Legend says the devil stamped here in anger."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Frauenkirche_Munich_-_View_from_Peterskirche_Tower.jpg/960px-Frauenkirche_Munich_-_View_from_Peterskirche_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Diliff","licence":"CC BY 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Frauenkirche_Munich_-_View_from_Peterskirche_Tower.jpg"}
     },
     {
       "id": "asamkirche",
@@ -135,7 +143,8 @@
         "de": "Winzig von außen, innen ein Feuerwerk aus Gold und Marmor. Die Brüder Asam bauten sie als eigene Kirche.",
         "en": "Tiny from outside, a firework of gold and marble inside. The Asam brothers built it as their own church."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/St._Nepomuk_retusche.jpg/960px-St._Nepomuk_retusche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Wikiolo, derivative work Lämpel","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:St._Nepomuk_retusche.jpg"}
     },
     {
       "id": "deutsches-museum",
@@ -150,7 +159,8 @@
         "de": "Flugzeuge, Schiffe, Bergwerk und Experimente zum Anfassen – auf einer Insel in der Isar.",
         "en": "Planes, ships, a mine and hands-on experiments – on an island in the Isar."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Deutsches_Museum_Portrait_4.jpg/960px-Deutsches_Museum_Portrait_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Deutsches_Museum_Portrait_4.jpg"}
     },
     {
       "id": "pinakothek-der-moderne",
@@ -165,7 +175,8 @@
         "de": "Kunst, Design und Architektur unter einer riesigen Glaskuppel. Sonntags kostet der Eintritt nur 1 Euro.",
         "en": "Art, design and architecture under a huge glass dome. On Sundays entry is just 1 euro."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://upload.wikimedia.org/wikipedia/commons/f/f2/PinamodernBRI3860.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled","author":"B. Erdödy","licence":"CC BY-SA 2.0 de","source_url":"https://commons.wikimedia.org/wiki/File:PinamodernBRI3860.jpg"}
     },
     {
       "id": "alte-pinakothek",
@@ -180,7 +191,8 @@
         "de": "Alte Meister wie Rubens und Dürer. Sonntags kostet der Eintritt nur 1 Euro.",
         "en": "Old masters like Rubens and Dürer. On Sundays entry is just 1 euro."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/M%C3%BCnchen_Alte_Pinakothek_um_1900.jpg/960px-M%C3%BCnchen_Alte_Pinakothek_um_1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Detroit Publishing Co.","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_Alte_Pinakothek_um_1900.jpg"}
     },
     {
       "id": "museum-brandhorst",
@@ -195,7 +207,8 @@
         "de": "Moderne Kunst in einem Haus aus tausenden bunten Keramikstäben. Sonntags kostet der Eintritt nur 1 Euro.",
         "en": "Modern art in a building covered in thousands of colourful ceramic rods. On Sundays entry is just 1 euro."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Museum_Brandhorst_M%C3%BCnchen%2C_s%C3%BCdwestliche_Seite-7625.jpg/960px-Museum_Brandhorst_M%C3%BCnchen%2C_s%C3%BCdwestliche_Seite-7625.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Raimond Spekking","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Museum_Brandhorst_M%C3%BCnchen,_s%C3%BCdwestliche_Seite-7625.jpg"}
     },
     {
       "id": "lenbachhaus",
@@ -210,7 +223,8 @@
         "de": "Blaue Pferde und leuchtende Farben von Franz Marc, Kandinsky und Gabriele Münter in einer gelben Villa.",
         "en": "Blue horses and glowing colours by Franz Marc, Kandinsky and Gabriele Münter in a yellow villa."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Lenbachhaus_in_M%C3%BCnchen_07.jpg/960px-Lenbachhaus_in_M%C3%BCnchen_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Burkhard Mücke","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Lenbachhaus_in_M%C3%BCnchen_07.jpg"}
     },
     {
       "id": "bmw-welt",
@@ -225,7 +239,8 @@
         "de": "Ein wildes Glasdach, glänzende Autos und Motorräder – das Gebäude ist frei zugänglich, ideal bei Regen.",
         "en": "A wild glass roof, shiny cars and motorbikes – the building is free to enter, ideal on rainy days."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/BMW_Welt_Night.jpg/960px-BMW_Welt_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Richard Bartz","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:BMW_Welt_Night.jpg"}
     },
     {
       "id": "olympiaberg",
@@ -240,7 +255,8 @@
         "en": "An easy hill with views over the tent roof, the Olympic lake and – on Föhn days – all the way to the Alps."
       },
       "phrase_hint": { "phrase": "Schee", "meaning": { "de": "schön", "en": "beautiful" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Olympiaberg2006.jpg/960px-Olympiaberg2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Andreas Thum","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Olympiaberg2006.jpg"}
     },
     {
       "id": "sea-life",
@@ -255,7 +271,8 @@
         "de": "Haie, Seepferdchen und ein Tunnel unter dem Wasser. Warm und trocken für kleine Entdecker.",
         "en": "Sharks, seahorses and a tunnel under the water. Warm and dry for little explorers."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/M%C3%BCnchen_-_Sea_Life.JPG/960px-M%C3%BCnchen_-_Sea_Life.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Maximilian Dörrbecker","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Sea_Life.JPG"}
     },
     {
       "id": "hofgarten",
@@ -269,7 +286,8 @@
         "de": "Im kleinen Dianatempel in der Mitte spielen oft Straßenmusiker. Die Akustik ist wunderbar.",
         "en": "Street musicians often play in the little Diana temple in the middle. The acoustics are wonderful."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/M%C3%BCnchen_Hofgartentempel.jpg/960px-M%C3%BCnchen_Hofgartentempel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Oliver Kurmis","licence":"CC BY-SA 3.0 de","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_Hofgartentempel.jpg"}
     },
     {
       "id": "nymphenburg-park",
@@ -283,7 +301,8 @@
         "de": "Schwäne, Kanäle und kleine versteckte Schlösschen. Der Park selbst kostet keinen Eintritt.",
         "en": "Swans, canals and little hidden pavilions. The park itself is free to enter."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/M%C3%BCnchen-Nymphenburg_Schlosspark_Monopteros_801.jpg/960px-M%C3%BCnchen-Nymphenburg_Schlosspark_Monopteros_801.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"GFreihalter","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen-Nymphenburg_Schlosspark_Monopteros_801.jpg"}
     },
     {
       "id": "botanischer-garten",
@@ -298,7 +317,8 @@
         "de": "Tropische Wärme, Riesenseerosen und Kakteen – perfekt, wenn es draußen grau ist.",
         "en": "Tropical warmth, giant water lilies and cacti – perfect when it's grey outside."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"","author":"","licence":"","source_url":""}
     },
     {
       "id": "museum-mensch-natur",
@@ -313,7 +333,8 @@
         "de": "Dinosaurier, Kristalle und ein Mammutzahn im Nordflügel von Schloss Nymphenburg. Günstig und kinderfreundlich.",
         "en": "Dinosaurs, crystals and a mammoth tooth in the north wing of Nymphenburg Palace. Cheap and kid-friendly."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/M%C3%BCnchen_-_Museum_Mensch_und_Natur_%28Schild%29.JPG/960px-M%C3%BCnchen_-_Museum_Mensch_und_Natur_%28Schild%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Maximilian Dörrbecker","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Museum_Mensch_und_Natur_(Schild).JPG"}
     },
     {
       "id": "westpark",
@@ -327,7 +348,8 @@
         "de": "Ein japanischer Garten, eine thailändische Sala, eine nepalesische Pagode und ein Rosengarten – Weltreise zu Fuß.",
         "en": "A Japanese garden, a Thai sala, a Nepalese pagoda and a rose garden – a world trip on foot."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Westpark_%28M%C3%BCnchen%29_-_Panoramablick_in_den_Ostteil.jpg/960px-Westpark_%28M%C3%BCnchen%29_-_Panoramablick_in_den_Ostteil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Maximilian Dörrbecker (Chumwa)","licence":"CC BY-SA 2.5","source_url":"https://commons.wikimedia.org/wiki/File:Westpark_(M%C3%BCnchen)_-_Panoramablick_in_den_Ostteil.jpg"}
     },
     {
       "id": "flaucher",
@@ -342,7 +364,8 @@
         "en": "The Isar becomes a city beach: feet in the cold water, a picnic on the pebbles, sunset."
       },
       "phrase_hint": { "phrase": "Bassd scho", "meaning": { "de": "passt schon, alles gut", "en": "it's all good" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2015-10-24_D300-3666_Achim-Lammerts_Munich-Isar-Flaucher.jpg/960px-2015-10-24_D300-3666_Achim-Lammerts_Munich-Isar-Flaucher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Achim Lammerts (Syntaxys)","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:2015-10-24_D300-3666_Achim-Lammerts_Munich-Isar-Flaucher.jpg"}
     },
     {
       "id": "muellersches-volksbad",
@@ -357,7 +380,8 @@
         "de": "Ein Jugendstil-Hallenbad von 1901 direkt an der Isar – wie Schwimmen in einem Palast.",
         "en": "An Art Nouveau swimming hall from 1901 right by the Isar – like swimming in a palace."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Muellersches_Volksbad%2C_Muenchen.jpg/960px-Muellersches_Volksbad%2C_Muenchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"S nova","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Muellersches_Volksbad,_Muenchen.jpg"}
     },
     {
       "id": "tierpark-hellabrunn",
@@ -372,7 +396,8 @@
         "de": "Eisbären, Elefanten und Pinguine an der Isar. Die Tiere leben nach Kontinenten sortiert.",
         "en": "Polar bears, elephants and penguins by the Isar. The animals live sorted by continent."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://upload.wikimedia.org/wikipedia/commons/9/9b/TierparkHellabrunn_aerial_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled","author":"STSprenzel","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:TierparkHellabrunn_aerial_view.jpg"}
     },
     {
       "id": "bavaria-theresienwiese",
@@ -387,7 +412,8 @@
         "en": "The giant bronze lady with her lion watches over the Wiesn. Outside Oktoberfest there is wonderful open space."
       },
       "phrase_hint": { "phrase": "Wiesn", "meaning": { "de": "das Oktoberfest", "en": "Oktoberfest" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Bavaria_2.jpg/960px-Bavaria_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Hvezd (assumed)","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Bavaria_2.jpg"}
     },
     {
       "id": "koenigsplatz",
@@ -402,7 +428,8 @@
         "de": "Säulen wie im alten Griechenland, weite Rasenflächen – abends wunderschön beleuchtet.",
         "en": "Columns like ancient Greece and wide lawns – beautifully lit in the evening."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Koenigsplatz.jpg/960px-Koenigsplatz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Tk","licence":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Koenigsplatz.jpg"}
     },
     {
       "id": "gaertnerplatz",
@@ -418,7 +445,8 @@
         "en": "A round flower square in front of the theatre. Sit down, watch people, enjoy the neighbourhood."
       },
       "phrase_hint": { "phrase": "Servus", "meaning": { "de": "Hallo / Tschüss", "en": "hello / bye" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Aerial_image_of_G%C3%A4rtnerplatzviertel_%28view_from_the_east%29.jpg/960px-Aerial_image_of_G%C3%A4rtnerplatzviertel_%28view_from_the_east%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_G%C3%A4rtnerplatzviertel_(view_from_the_east).jpg"}
     },
     {
       "id": "hirschgarten",
@@ -432,7 +460,8 @@
         "de": "Ein Gehege mit Hirschen direkt neben einem der größten Biergärten der Stadt. Kinder lieben es.",
         "en": "A deer enclosure right next to one of the city's biggest beer gardens. Kids love it."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Aerial_image_of_Hirschgarten_in_Munich_%28view_from_the_southwest%29.jpg/960px-Aerial_image_of_Hirschgarten_in_Munich_%28view_from_the_southwest%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Hirschgarten_in_Munich_(view_from_the_southwest).jpg"}
     },
     {
       "id": "luitpoldpark",
@@ -446,7 +475,8 @@
         "de": "Der Hügel wurde aus Trümmern des Krieges aufgeschüttet – heute ein grüner Aussichtspunkt über Schwabing.",
         "en": "The hill was built from wartime rubble – today it is a green viewpoint over Schwabing."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Aerial_image_of_Luitpoldpark_in_Munich_%28view_from_the_southwest%29.jpg/960px-Aerial_image_of_Luitpoldpark_in_Munich_%28view_from_the_southwest%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Luitpoldpark_in_Munich_(view_from_the_southwest).jpg"}
     },
     {
       "id": "hofbraeuhaus",
@@ -462,7 +492,8 @@
         "en": "Wooden benches, brass music and huge pretzels. Touristy? Yes. Cosy on a rainy day? Also yes."
       },
       "phrase_hint": { "phrase": "A Mass", "meaning": { "de": "ein Liter Bier", "en": "a litre of beer" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Hofbrauhaus.JPG/960px-Hofbrauhaus.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Kiban","licence":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Hofbrauhaus.JPG"}
     },
     {
       "id": "residenz",
@@ -478,7 +509,8 @@
         "en": "The palace of Bavaria's kings with lavish halls. Rub the lions' shields at the entrance for luck first!"
       },
       "phrase_hint": { "phrase": "Kini", "meaning": { "de": "König (meist Ludwig II.)", "en": "king (usually Ludwig II)" } },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Aerial_image_of_Munich_Residenz.jpg/960px-Aerial_image_of_Munich_Residenz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Carsten Steger","licence":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Munich_Residenz.jpg"}
     },
     {
       "id": "karlsplatz-brunnen",
@@ -492,7 +524,8 @@
         "de": "Am Karlsplatz sprudelt im Sommer ein großer Brunnen. Hinsetzen, Füße rein, durchatmen.",
         "en": "In summer a big fountain bubbles at Karlsplatz. Sit down, dip your feet, breathe."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/M%C3%BCnchen%2C_Stachus_%289447537798%29_%283%29.jpg/960px-M%C3%BCnchen%2C_Stachus_%289447537798%29_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Lars Steffens","licence":"CC BY-SA 2.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen,_Stachus_(9447537798)_(3).jpg"}
     },
     {
       "id": "maximilianeum",
@@ -507,7 +540,8 @@
         "de": "Über die Isarbrücke zum Sitz des Bayerischen Landtags. Abends leuchtet die Fassade golden.",
         "en": "Cross the Isar bridge to the seat of the Bavarian parliament. In the evening the façade glows golden."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Westseite_des_Maximilianeum%2C_2013.jpg/960px-Westseite_des_Maximilianeum%2C_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"High Contrast","licence":"CC BY 3.0 de","source_url":"https://commons.wikimedia.org/wiki/File:Westseite_des_Maximilianeum,_2013.jpg"}
     },
     {
       "id": "friedensengel",
@@ -522,7 +556,8 @@
         "de": "Ein goldener Engel auf einer hohen Säule über der Isar. Von den Stufen aus schaust du die Prinzregentenstraße hinunter.",
         "en": "A golden angel on a tall column above the Isar. From the steps you look down Prinzregentenstraße."
       },
-      "muenchen_de_url": ""
+      "muenchen_de_url": "",
+      "photo": {"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/M%C3%BCnchen_-_Friedensengel_mit_Font%C3%A4ne_%28tone-mapping%29.jpg/960px-M%C3%BCnchen_-_Friedensengel_mit_Font%C3%A4ne_%28tone-mapping%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","author":"Guido Radig","licence":"CC BY 3.0","source_url":"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Friedensengel_mit_Font%C3%A4ne_(tone-mapping).jpg"}
     }
   ]
 }

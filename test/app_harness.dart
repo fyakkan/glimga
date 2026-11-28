@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/app.dart';
 import 'package:glimga/core/json.dart';
+import 'package:glimga/core/widgets/place_photo.dart';
 import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/content_repository.dart';
 import 'package:glimga/data/models/common.dart';
@@ -72,6 +73,8 @@ Future<ProviderContainer> pumpGlimga(
             bundle: rootBundle,
           ),
         ),
+        // No network/cache plugins in tests: photos are a 1x1 image.
+        photoImageProvider.overrideWithValue((_) => MemoryImage(transparentPng)),
         ...overrides,
       ],
       child: const GlimgaApp(),
@@ -80,6 +83,15 @@ Future<ProviderContainer> pumpGlimga(
   await tester.pumpAndSettle();
   return ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
 }
+
+/// A valid 1x1 transparent PNG.
+final Uint8List transparentPng = Uint8List.fromList(const [
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, //
+  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
+  0x89, 0x00, 0x00, 0x00, 0x0B, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x60, 0x00, 0x02, 0x00,
+  0x00, 0x05, 0x00, 0x01, 0x7A, 0x5E, 0xAB, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44,
+  0xAE, 0x42, 0x60, 0x82,
+]);
 
 /// Access to the app's ProviderContainer from inside a test.
 abstract final class ProviderScopeHelper {

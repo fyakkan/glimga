@@ -413,4 +413,9 @@ class AppStrings {
   String get walkMapsFailed =>
       _t('Keine Karten-App gefunden.', 'No maps app found.');
   String get osmAttribution => _t('© OpenStreetMap-Mitwirkende', '© OpenStreetMap contributors');
+
+  // ---------- Place photos ----------
+  String photoAttribution(String author, String licence) =>
+      _t('Foto: $author, $licence, Wikimedia Commons', 'Photo: $author, $licence, Wikimedia Commons');
+  String photoOf(String name) => _t('Foto: $name', 'Photo: $name');
 }
