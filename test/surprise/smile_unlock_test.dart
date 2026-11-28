@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/app_prefs.dart';
+import 'package:glimga/data/models/common.dart';
 import 'package:glimga/features/smile_unlock/smile_service.dart';
 import 'package:glimga/features/smile_unlock/surprise_state.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -78,6 +79,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No camera permission – no problem, just skip.'), findsOneWidget);
     expect(created.single.stopped, isTrue);
+    // "Try again" starts a fresh session (e.g. after allowing in settings).
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(created, hasLength(2));
     await tester.tap(skip());
     await tester.pumpAndSettle();
     expect(find.text('Bingo of the day'), findsOneWidget);
@@ -168,5 +173,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.getStringList('${PrefKeys.bingoCheckedPrefix}2026-11-28'), contains(first.id));
     expect(find.text('1 of 9 spotted'), findsOneWidget);
+  });
+
+  testWidgets('permission dialog (app inactive) does not cancel the start', (tester) async {
+    await openSurprise(tester, () => FakeSmileService(result: SmileStartResult.permissionDenied));
+    await tester.tap(find.text('Start camera'));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.text('No camera permission – no problem, just skip.'), findsOneWidget);
+  });
+
+  testWidgets('backgrounding the app releases the camera', (tester) async {
+    await openSurprise(tester, FakeSmileService.new);
+    await tester.tap(find.text('Start camera'));
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pumpAndSettle();
+    expect(created.single.stopped, isTrue);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.text('Start camera'), findsOneWidget);
+  });
+
+  testWidgets('German bingo on a 360 dp phone at 1.3x text: no layout errors', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pumpGlimga(
+      tester,
+      size: const Size(360, 740),
+      textScale: 1.3,
+      language: AppLanguage.de,
+      overrides: [smileServiceFactoryProvider.overrideWithValue(FakeSmileService.new)],
+    );
+    await tester.tap(find.text('Lächeln'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Überspringen').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text('Bingo des Tages'),
+      find.byType(SingleChildScrollView).hitTestable().first,
+      const Offset(0, -300),
+    );
+    await tester.drag(find.byType(SingleChildScrollView).hitTestable().first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

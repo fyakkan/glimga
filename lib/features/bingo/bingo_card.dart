@@ -31,8 +31,9 @@ class BingoCardView extends ConsumerWidget {
       if (result != BingoCelebration.none) onCelebrate(result);
     }
 
-    Widget tile(BingoItem item) => _BingoTile(
+    Widget tile(BingoItem item, double textWidth) => _BingoTile(
           text: item.text.resolve(language),
+          textWidth: textWidth,
           checked: checked.contains(item.id),
           onTap: () => unawaited(toggle(item)),
         );
@@ -45,31 +46,47 @@ class BingoCardView extends ConsumerWidget {
         const SizedBox(height: GlimgaSpace.sm),
         MetaRow(icon: GlimgaIcons.grid, text: s.bingoProgress(done, card.length), color: GlimgaColors.teal),
         const SizedBox(height: GlimgaSpace.md),
-        for (var row = 0; row * 3 < card.length; row++) ...[
-          if (row > 0) const SizedBox(height: GlimgaSpace.sm),
-          IntrinsicHeight(
-            child: Row(
+        // Measure once here (LayoutBuilder is not allowed inside the
+        // IntrinsicHeight rows below).
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final tileWidth = (constraints.maxWidth - 2 * GlimgaSpace.sm) / 3;
+            final textWidth = tileWidth - 2 * (GlimgaSpace.sm + GlimgaSize.controlBorder);
+            return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var col = 0; col < 3; col++) ...[
-                  if (col > 0) const SizedBox(width: GlimgaSpace.sm),
-                  Expanded(
-                    child: row * 3 + col < card.length ? tile(card[row * 3 + col]) : const SizedBox.shrink(),
+                for (var row = 0; row * 3 < card.length; row++) ...[
+                  if (row > 0) const SizedBox(height: GlimgaSpace.sm),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var col = 0; col < 3; col++) ...[
+                          if (col > 0) const SizedBox(width: GlimgaSpace.sm),
+                          Expanded(
+                            child: row * 3 + col < card.length
+                                ? tile(card[row * 3 + col], textWidth)
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ],
               ],
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ],
     );
   }
 }
 
 class _BingoTile extends StatelessWidget {
-  const _BingoTile({required this.text, required this.checked, required this.onTap});
+  const _BingoTile({required this.text, required this.textWidth, required this.checked, required this.onTap});
 
   final String text;
+  final double textWidth;
   final bool checked;
   final VoidCallback onTap;
 
@@ -105,7 +122,12 @@ class _BingoTile extends StatelessWidget {
               Text(
                 text,
                 textAlign: TextAlign.center,
-                style: GlimgaText.body.copyWith(color: fg, fontWeight: FontWeight.w600, height: 1.25),
+                style: _fitLongestWord(
+                  context,
+                  text,
+                  GlimgaText.body.copyWith(color: fg, fontWeight: FontWeight.w600, height: 1.25),
+                  textWidth,
+                ),
               ),
             ],
           ),
@@ -113,4 +135,27 @@ class _BingoTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Long words (e.g. German compounds) must not break mid-word in narrow
+/// tiles: if the longest word does not fit, shrink the text slightly
+/// (never below 80 %).
+TextStyle _fitLongestWord(BuildContext context, String text, TextStyle style, double maxWidth) {
+  if (!maxWidth.isFinite || maxWidth <= 0) return style;
+  final scaler = MediaQuery.textScalerOf(context);
+  var widest = 0.0;
+  for (final word in text.split(RegExp(r'\s+'))) {
+    if (word.isEmpty) continue;
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    if (painter.width > widest) widest = painter.width;
+    painter.dispose();
+  }
+  if (widest <= maxWidth) return style;
+  final factor = (maxWidth / widest).clamp(0.8, 1.0);
+  return style.copyWith(fontSize: (style.fontSize ?? 16) * factor);
 }

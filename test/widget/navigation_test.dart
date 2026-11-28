@@ -45,6 +45,8 @@ void main() {
     await pumpGlimga(tester, size: const Size(1280, 800));
     expect(find.byType(GlimgaNavRail), findsOneWidget);
     expect(find.byType(GlimgaBottomBar), findsNothing);
+    // The rail spans the full height of the screen.
+    expect(tester.getSize(find.byType(GlimgaNavRail)).height, 800);
     await tester.tap(find.text('Me'));
     await tester.pumpAndSettle();
     expect(visible(MeScreen), findsWidgets);

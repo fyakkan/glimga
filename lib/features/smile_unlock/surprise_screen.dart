@@ -54,7 +54,9 @@ class _SurpriseScreenState extends ConsumerState<SurpriseScreen> {
         children: [
           LayoutBuilder(
             builder: (context, constraints) {
-              final wide = constraints.maxWidth >= Breakpoints.medium;
+              // Two columns only when each column is wide enough for a 3x3
+              // bingo (portrait tablets stack instead).
+              final wide = constraints.maxWidth >= Breakpoints.expanded;
               return SingleChildScrollView(
                 padding: const EdgeInsets.only(top: GlimgaSpace.lg, bottom: GlimgaSpace.xxxl),
                 child: ResponsiveCenter(

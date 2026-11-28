@@ -79,7 +79,11 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: 
   Unlock lasts for the day. Confetti = drawn stars, scaled by smile; skipped when reduce-motion is on.
   Bingo 3x3 by date + season, stored per date, line/full-card celebrations. Event of the day via the
   engine with a place fallback; unverified events say "usually in Advent", never exact dates/times.
-- 110 tests.
+- Fixes found while verifying on emulators: camera permission dialog (app `inactive`) no longer
+  cancels the start; "Try again" after a camera failure; nav rail full height; shell keeps one stable
+  structure so a 0x0 first frame on cold start no longer leaves the pages under the rail; bingo uses
+  two columns only >= 840 dp and shrinks long words (max 20 %) instead of breaking them mid-word.
+- 118 tests.
 
 ## In progress
 
@@ -117,7 +121,12 @@ Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summ
 - Reskin deviations from the kit (intentional): no bottom nav / tabs (features don't exist yet), no
   avatar illustration on Settings, both Today action buttons use radius 12 (kit mixes pill and 12),
   body text min 16 instead of the kit's 12–14 px labels, display title 40 instead of 56 (1.3x text).
-- Smile detection itself (ML Kit on real camera frames) can only be verified on a real phone; the
-  emulator has no real face. Skip, failure paths and the unlock logic are covered by tests.
+- Smile detection itself (ML Kit on a real face) is NOT verified: the emulator camera shows a
+  virtual scene with no face. Verified on the emulator: permission dialog (deny + allow), camera
+  opens (Camera2 + ML Kit face detector load), live preview, "no face" hint after 10 s, camera
+  released on tab switch and on Home (camera service log), Skip, demo "force smile success".
+  Needs a real phone: actual smile -> meter -> unlock, front-camera orientation, iOS camera.
+- At 1.3x text on a phone the Today card shows less (why-now line cut, rest under "More info") so
+  the buttons stay visible.
 - `adb input swipe` in quick succession produces "inconsistent event" drops on the emulator – a test
   harness artefact, not an app bug; use single gestures when scripting device checks.

@@ -60,14 +60,23 @@ class _AppShellState extends State<AppShell> {
     return ShellTabScope(
       current: _tab,
       child: Scaffold(
-        body: useRail
-            ? Row(
-                children: [
-                  GlimgaNavRail(items: items, selected: _tab.index, onSelect: _select),
-                  Expanded(child: pages),
-                ],
-              )
-            : pages,
+        // Same structure in both layouts (only the rail comes and goes), so
+        // the pages are never re-created when the width changes, e.g. on
+        // the first frames of a cold start or when rotating a tablet.
+        body: Row(
+          // Full-height rail, items at the top.
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (useRail)
+              GlimgaNavRail(
+                key: const ValueKey('rail'),
+                items: items,
+                selected: _tab.index,
+                onSelect: _select,
+              ),
+            Expanded(key: const ValueKey('pages'), child: pages),
+          ],
+        ),
         bottomNavigationBar:
             useRail ? null : GlimgaBottomBar(items: items, selected: _tab.index, onSelect: _select),
       ),

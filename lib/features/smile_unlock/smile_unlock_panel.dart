@@ -54,7 +54,13 @@ class _SmileUnlockPanelState extends ConsumerState<SmileUnlockPanel> with Widget
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed && _phase != _Phase.idle && _phase != _Phase.failed) {
+    // Only real backgrounding releases the camera. `inactive` also happens
+    // while the system permission dialog is shown – stopping then would
+    // throw away the permission result.
+    final backgrounded = state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached;
+    if (backgrounded && _phase != _Phase.idle && _phase != _Phase.failed) {
       _stop();
       if (mounted) setState(() {});
     }
@@ -169,12 +175,28 @@ class _SmileUnlockPanelState extends ConsumerState<SmileUnlockPanel> with Widget
                   : s.smileLookHere,
           meterLabel: s.smileMeter,
         ),
-      _Phase.failed => _FailureView(
-          text: switch (_failure) {
-            SmileStartResult.permissionDenied => s.smilePermissionDenied,
-            SmileStartResult.noFrontCamera => s.smileNoCamera,
-            _ => s.smileError,
-          },
+      _Phase.failed => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _FailureView(
+              text: switch (_failure) {
+                SmileStartResult.permissionDenied => s.smilePermissionDenied,
+                SmileStartResult.noFrontCamera => s.smileNoCamera,
+                _ => s.smileError,
+              },
+            ),
+            // E.g. after allowing the camera in the system settings.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: GlimgaButton(
+                label: s.retry,
+                icon: GlimgaIcons.replay,
+                kind: GlimgaButtonKind.link,
+                expand: false,
+                onPressed: _start,
+              ),
+            ),
+          ],
         ),
     };
 
