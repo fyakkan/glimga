@@ -29,6 +29,7 @@ ContentBundle realContent() {
     bingoItems: decodeItems(read('bingo_items.json'), BingoItem.fromJson),
     missions: decodeItems(read('missions.json'), Mission.fromJson),
     walks: decodeItems(read('walks.json'), GlimmerWalk.fromJson),
+    routes: decodeItems(read('routes.json'), GlimmerWalk.fromJson),
     goodNews: decodeItems(read('good_news.json'), GoodNewsItem.fromJson),
   );
 }

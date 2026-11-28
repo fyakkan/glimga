@@ -92,6 +92,67 @@ void main() {
     });
   });
 
+  group('mode A routes', () {
+    final routes = resolveWalks(content, routes: true);
+
+    test('3 destinations, each with 3-5 resolvable stops inside Munich', () {
+      expect(content.routes, hasLength(3));
+      expect(routes, hasLength(3));
+      for (final r in routes) {
+        expect(r.stops.length, inInclusiveRange(3, 5), reason: r.walk.id);
+        for (final st in r.stops) {
+          expect(MunichBounds.contains(st.point.latitude, st.point.longitude), isTrue);
+        }
+        for (final st in r.stops.skip(1)) {
+          expect(st.walkMinutesFromPrevious, inInclusiveRange(1, 25), reason: '${r.walk.id} ${st.stop.name.en}');
+        }
+      }
+    });
+
+    test('stops use places.json coordinates (the only exception is the checked Olympiaturm)', () {
+      final places = {for (final p in content.places) p.id: p};
+      for (final r in routes) {
+        for (final st in r.stops) {
+          if (st.stop.placeId.isEmpty) {
+            expect(st.stop.name.en, 'Olympic Tower', reason: 'unexpected stop without place_id');
+            continue;
+          }
+          expect(st.point.latitude, places[st.stop.placeId]?.lat);
+        }
+      }
+    });
+
+    testWidgets('pick a destination: route page with map, note and stops; no rain tip', (tester) async {
+      await pumpGlimga(tester, size: const Size(390, 844), overrides: [
+        walkTileProviderProvider.overrideWithValue(_BlankTiles()),
+      ]);
+      await tester.tap(find.text('Walk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('walk-go-somewhere')));
+      await tester.pumpAndSettle();
+      expect(find.text('Where would you like to go?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('route-to-marienplatz')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('To Marienplatz'), findsOneWidget);
+      expect(find.text('Straight lines show direction, not the exact path.'), findsOneWidget);
+      expect(find.text("It's wet today – so here is the shortest walk."), findsNothing);
+      await tester.scrollUntilVisible(find.byKey(const Key('walk-stop-4')), 200, scrollable: find.byType(Scrollable).last);
+      expect(find.text('Open in Maps'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('German at 1.3x on a small phone: picker has no overflow', (tester) async {
+      await pumpGlimga(tester, size: const Size(360, 740), textScale: 1.3, language: AppLanguage.de);
+      await tester.tap(find.text('Bummel'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('walk-go-somewhere')));
+      await tester.pumpAndSettle();
+      expect(find.text('Wohin möchtest du?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   test('maps links: geo on Android, Apple Maps on iOS, Google web as fallback', () {
     const p = LatLng(48.1372, 11.5755);
     final android = mapsUris(p, 'Marienplatz', platform: TargetPlatform.android);

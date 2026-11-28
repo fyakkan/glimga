@@ -84,10 +84,16 @@ ResolvedWalk? resolveWalk(GlimmerWalk walk, Map<String, Place> placesById) {
   return ResolvedWalk(walk: walk, stops: List.unmodifiable(out));
 }
 
-List<ResolvedWalk> resolveWalks(ContentBundle content) {
+List<ResolvedWalk> resolveWalks(ContentBundle content, {bool routes = false}) {
   final byId = {for (final p in content.places) p.id: p};
-  return content.walks.map((w) => resolveWalk(w, byId)).whereType<ResolvedWalk>().toList(growable: false);
+  final source = routes ? content.routes : content.walks;
+  return source.map((w) => resolveWalk(w, byId)).whereType<ResolvedWalk>().toList(growable: false);
 }
+
+/// Walk mode A: destinations with a resolvable route, in file order.
+final routesProvider = Provider<AsyncValue<List<ResolvedWalk>>>(
+  (ref) => ref.watch(contentProvider).whenData((c) => resolveWalks(c, routes: true)),
+);
 
 /// Walk of the day: the same for everyone on a date. On rain or snow the
 /// shortest walk, so nobody gets soaked.

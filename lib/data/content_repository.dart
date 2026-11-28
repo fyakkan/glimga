@@ -15,6 +15,7 @@ class ContentBundle {
     this.bingoItems = const [],
     this.phrases = const [],
     this.walks = const [],
+    this.routes = const [],
     this.goodNews = const [],
   });
 
@@ -24,6 +25,9 @@ class ContentBundle {
   final List<BingoItem> bingoItems;
   final List<Phrase> phrases;
   final List<GlimmerWalk> walks;
+
+  /// Walk mode A: one route per destination (last stop = destination).
+  final List<GlimmerWalk> routes;
   final List<GoodNewsItem> goodNews;
 
   /// Finds a place or event title by suggestion id (for the saved list).
@@ -49,6 +53,7 @@ abstract final class AssetPaths {
   static const bingo = 'assets/data/bingo_items.json';
   static const phrases = 'assets/data/phrases.json';
   static const walks = 'assets/data/walks.json';
+  static const routes = 'assets/data/routes.json';
   static const goodNews = 'assets/data/good_news.json';
   static const demoWeather = 'assets/data/demo_weather.json';
 }
@@ -61,19 +66,21 @@ class ContentRepository {
   final AssetBundle _bundle;
 
   Future<ContentBundle> loadAll() async {
-    final (places, events, missions, bingo, phrases, walks, news) = await (
+    final (places, events, missions, bingo, phrases, walks, routes, news) = await (
       _load(AssetPaths.places, Place.fromJson),
       _load(AssetPaths.events, CityEvent.fromJson),
       _load(AssetPaths.missions, Mission.fromJson),
       _load(AssetPaths.bingo, BingoItem.fromJson),
       _load(AssetPaths.phrases, Phrase.fromJson),
       _load(AssetPaths.walks, GlimmerWalk.fromJson),
+      _load(AssetPaths.routes, GlimmerWalk.fromJson),
       _load(AssetPaths.goodNews, GoodNewsItem.fromJson),
     ).wait;
     logInfo(
       'content: ${places.length} places, ${events.length} events, '
       '${missions.length} missions, ${bingo.length} bingo, '
-      '${phrases.length} phrases, ${walks.length} walks, ${news.length} news',
+      '${phrases.length} phrases, ${walks.length} walks, ${routes.length} routes, '
+      '${news.length} news',
     );
     return ContentBundle(
       places: places,
@@ -82,6 +89,7 @@ class ContentRepository {
       bingoItems: bingo,
       phrases: phrases,
       walks: walks,
+      routes: routes,
       goodNews: news,
     );
   }

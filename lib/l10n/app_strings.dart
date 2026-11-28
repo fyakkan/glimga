@@ -281,10 +281,6 @@ class AppStrings {
       _t('Ein schöner Weg zu deinem Ziel', 'A nicer way to where you are going');
   String get walkSurpriseMe => _t('Überrasch mich', 'Surprise me');
   String get walkSurpriseMeSub => _t('Drei Stationen ganz in der Nähe', 'Three stops close by');
-  String get walkComing => _t(
-        'Wege zu einem Ziel kommen mit dem nächsten Update.',
-        'Walks to a destination arrive with the next update.',
-      );
 
   // ---------- Me tab ----------
   String get meTitle => _t('Ich', 'Me');
@@ -421,4 +417,15 @@ class AppStrings {
   String get bingoEmpty => _t('Heute gibt es kein Bingo.', 'No bingo today.');
   String get bingoEmptyBody =>
       _t('Morgen wartet eine neue Karte auf dich.', 'A new card is waiting for you tomorrow.');
+
+  // ---------- Walk mode A ----------
+  String get routeQuestion => _t('Wohin möchtest du?', 'Where would you like to go?');
+  String get routeIntro => _t(
+        'Tippe ein Ziel an. Wir zeigen dir einen schöneren Weg dorthin – durch Parks, am Wasser entlang und an Aussichten vorbei.',
+        'Tap a destination. We show you a nicer way there – through parks, along the water and past lovely views.',
+      );
+  String routeTo(String destination) => _t('Zum Ziel: $destination', 'To $destination');
+  String routeMeta(int minutes, int stops) =>
+      _t('Etwa $minutes Min. · $stops Stationen', 'About $minutes min · $stops stops');
+  String get routesNone => _t('Gerade gibt es keine Wege.', 'No routes right now.');
 }

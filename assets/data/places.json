@@ -245,7 +245,7 @@
     {
       "id": "olympiaberg",
       "name": { "de": "Aussicht vom Olympiaberg", "en": "View from the Olympiaberg" },
-      "lat": 48.1693, "lon": 11.5497,
+      "lat": 48.1699, "lon": 11.5516,
       "category": "view", "area": "Olympiapark",
       "indoor": false, "free": true, "duration_minutes": 60,
       "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],

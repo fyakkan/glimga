@@ -23,19 +23,27 @@ import 'walk_state.dart';
 Future<void> openGlimmerWalk(BuildContext context) =>
     Navigator.of(context).push<void>(CupertinoPageRoute(builder: (_) => const GlimmerWalkPage()));
 
-/// "Surprise me": the walk of the day – 3 numbered stops on an OSM map,
-/// straight lines between them and a stop list with "Open in Maps".
-/// The stop list works even when the map tiles cannot load.
+/// Opens one hand-curated route of walk mode A.
+Future<void> openRoute(BuildContext context, ResolvedWalk route) =>
+    Navigator.of(context).push<void>(CupertinoPageRoute(builder: (_) => GlimmerWalkPage(route: route)));
+
+/// "Surprise me" (no [route]): the walk of the day. With a [route]: walk
+/// mode A, a nicer way to the chosen destination. Either way: numbered
+/// stops on an OSM map, straight lines between them and a stop list with
+/// "Open in Maps". The stop list works even when the map tiles cannot load.
 class GlimmerWalkPage extends ConsumerWidget {
-  const GlimmerWalkPage({super.key});
+  const GlimmerWalkPage({super.key, this.route});
+
+  final ResolvedWalk? route;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
-    final walk = ref.watch(walkOfTheDayProvider);
+    final fixed = route;
+    final AsyncValue<ResolvedWalk?> walk = fixed != null ? AsyncData(fixed) : ref.watch(walkOfTheDayProvider);
 
     final Widget body = switch (walk) {
-      AsyncData(value: final ResolvedWalk w) => _WalkContent(walk: w),
+      AsyncData(value: final ResolvedWalk w) => _WalkContent(walk: w, isRoute: fixed != null),
       AsyncData() => MessageView(icon: GlimgaIcons.walk, title: s.walkNone, body: s.walkNoneBody),
       AsyncError() => MessageView(
           icon: GlimgaIcons.error,
@@ -62,7 +70,9 @@ class GlimmerWalkPage extends ConsumerWidget {
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
                   const SizedBox(width: GlimgaSpace.xs),
-                  Expanded(child: Text(s.walkSurpriseMe, style: GlimgaText.navTitle)),
+                  Expanded(
+                    child: Text(fixed != null ? s.walkGoSomewhere : s.walkSurpriseMe, style: GlimgaText.navTitle),
+                  ),
                 ],
               ),
             ),
@@ -75,22 +85,32 @@ class GlimmerWalkPage extends ConsumerWidget {
 }
 
 class _WalkContent extends ConsumerWidget {
-  const _WalkContent({required this.walk});
+  const _WalkContent({required this.walk, this.isRoute = false});
 
   final ResolvedWalk walk;
+
+  /// Mode A: the user picked the destination, so no "shortest because it
+  /// rains" tip, and the title reads "To Marienplatz".
+  final bool isRoute;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
     final language = ref.watch(settingsProvider.select((st) => st.language));
-    final wet = !(ref.watch(effectiveWeatherProvider)?.condition.isDry ?? true);
+    final wet = !isRoute && !(ref.watch(effectiveWeatherProvider)?.condition.isDry ?? true);
     final w = walk.walk;
     final intro = w.intro.resolve(language);
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(header: true, child: Text(w.title.resolve(language), style: GlimgaText.headline)),
+        Semantics(
+          header: true,
+          child: Text(
+            isRoute ? s.routeTo(w.title.resolve(language)) : w.title.resolve(language),
+            style: GlimgaText.headline,
+          ),
+        ),
         const SizedBox(height: GlimgaSpace.sm),
         MetaRow(icon: GlimgaIcons.duration, text: s.walkDuration(w.durationMinutes, w.area)),
         if (intro.isNotEmpty) ...[
