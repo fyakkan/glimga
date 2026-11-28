@@ -75,6 +75,8 @@ class SettingsController extends Notifier<UserSettings> {
     required Company? company,
   }) async {
     await setIsLocal(isLocal: isLocal);
+    // The onboarding answer becomes the filter's starting value again.
+    await _prefs.remove(PrefKeys.filterCompany);
     await setDefaultCompany(company);
     await _prefs.setString(PrefKeys.language, state.language.name);
     state = state.copyWith(onboardingDone: true);

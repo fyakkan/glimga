@@ -59,27 +59,6 @@ class MeScreen extends ConsumerWidget {
                 onChanged: (v) => unawaited(controller.setIsLocal(isLocal: v)),
               ),
               const Separator(),
-              SectionTitle(s.usualCompany, style: sectionTitle),
-              Wrap(
-                spacing: GlimgaSpace.sm,
-                runSpacing: GlimgaSpace.sm,
-                children: [
-                  GlimgaChip(
-                    label: s.anyone,
-                    icon: GlimgaIcons.anyone,
-                    selected: settings.defaultCompany == null,
-                    onTap: () => unawaited(controller.setDefaultCompany(null)),
-                  ),
-                  for (final c in Company.values)
-                    GlimgaChip(
-                      label: s.company(c),
-                      icon: GlimgaIcons.company(c),
-                      selected: settings.defaultCompany == c,
-                      onTap: () => unawaited(controller.setDefaultCompany(c)),
-                    ),
-                ],
-              ),
-              const Separator(),
               SectionTitle(s.savedPlans, style: sectionTitle),
               const _SavedList(),
               const SizedBox(height: GlimgaSpace.xl),

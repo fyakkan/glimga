@@ -117,11 +117,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          FadeSlideIn(delay: Duration(milliseconds: 60), child: WeatherHeader()),
+                          FadeSlideIn(
+                            delay: Duration(milliseconds: 60),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: WeatherHeader()),
+                                SizedBox(width: GlimgaSpace.md),
+                                FiltersButton(),
+                              ],
+                            ),
+                          ),
                           SizedBox(height: GlimgaSpace.xl),
                           FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
-                          Separator(),
-                          FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
                           Separator(),
                           FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
                         ],
@@ -141,7 +149,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                       },
                       child: SizeChangedLayoutNotifier(
                         child: FadeSlideIn(
-                          child: KeyedSubtree(key: _headerKey, child: const WeatherHeader()),
+                          child: KeyedSubtree(
+                            key: _headerKey,
+                            // Filters sit top right, next to the greeting.
+                            child: const Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: WeatherHeader()),
+                                SizedBox(width: GlimgaSpace.md),
+                                FiltersButton(),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -149,8 +168,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     FadeSlideIn(delay: const Duration(milliseconds: 60), child: stack),
                     SizedBox(height: gap),
                     const FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
-                    const Separator(),
-                    const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
                     const Separator(),
                     const FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
                   ],

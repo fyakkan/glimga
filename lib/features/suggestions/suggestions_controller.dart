@@ -14,24 +14,49 @@ import 'engine/suggestion_models.dart';
 // Filters
 // ---------------------------------------------------------------------------
 
+/// Time, company and "Free today". Persisted until the user changes them
+/// in the filter sheet; the company starts as the onboarding answer.
 class FiltersController extends Notifier<SuggestionFilters> {
+  AppPrefs get _prefs => ref.read(appPrefsProvider);
+
   @override
   SuggestionFilters build() {
-    final company = ref.watch(settingsProvider.select((s) => s.defaultCompany));
-    return SuggestionFilters(company: company);
+    final prefs = ref.watch(appPrefsProvider);
+    final savedCompany = prefs.getString(PrefKeys.filterCompany);
+    return SuggestionFilters(
+      time: TimeBudget.values.asNameMap()[prefs.getString(PrefKeys.filterTime)] ?? TimeBudget.medium,
+      // 'none' = the user cleared it; missing = never touched (onboarding).
+      company: savedCompany == null
+          ? ref.watch(settingsProvider.select((s) => s.defaultCompany))
+          : Company.tryParse(savedCompany),
+      freeOnly: prefs.getBool(PrefKeys.filterFreeOnly) ?? false,
+    );
   }
 
-  void setTime(TimeBudget time) => state = state.copyWith(time: time);
+  Future<void> _persist() async {
+    final f = state;
+    await _prefs.setString(PrefKeys.filterTime, f.time.name);
+    await _prefs.setString(PrefKeys.filterCompany, f.company?.name ?? 'none');
+    await _prefs.setBool(PrefKeys.filterFreeOnly, value: f.freeOnly);
+  }
+
+  void _set(SuggestionFilters next) {
+    state = next;
+    _persist().ignore();
+  }
+
+  void setTime(TimeBudget time) => _set(state.copyWith(time: time));
 
   /// Tapping the selected company again clears it.
-  void toggleCompany(Company company) => state = state.copyWith(
-        company: () => state.company == company ? null : company,
-      );
+  void toggleCompany(Company company) => _set(state.copyWith(company: () => state.company == company ? null : company));
 
-  void setFreeOnly({required bool freeOnly}) => state = state.copyWith(freeOnly: freeOnly);
+  void setFreeOnly({required bool freeOnly}) => _set(state.copyWith(freeOnly: freeOnly));
 
-  void reset() => state = const SuggestionFilters();
+  void reset() => _set(const SuggestionFilters());
 }
+
+/// Whether any filter differs from the defaults (badge on the filter button).
+bool filtersActive(SuggestionFilters f) => f != const SuggestionFilters();
 
 final filtersProvider =
     NotifierProvider<FiltersController, SuggestionFilters>(FiltersController.new);

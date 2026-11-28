@@ -115,6 +115,10 @@ class AppStrings {
         TimeBudget.day => _t('Ganzer Tag', 'Whole day'),
       };
   String get companyLabel => _t('Mit wem?', 'With whom?');
+  String get filtersButton => _t('Filter', 'Filters');
+  String get filtersOn => _t('Filter aktiv', 'filters on');
+  String get reset => _t('Zurücksetzen', 'Reset');
+  String get apply => _t('Anwenden', 'Apply');
   String get freeToday => _t('Heute kostenlos', 'Free today');
   String get freeTodayHint => _t('Nur Sachen ohne Eintritt', 'Only things that cost nothing');
 

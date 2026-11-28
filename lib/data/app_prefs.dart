@@ -90,6 +90,11 @@ abstract final class PrefKeys {
   static const language = 'language';
   static const isLocal = 'is_local';
   static const defaultCompany = 'default_company';
+  static const filterTime = 'filter_time_v1';
+
+  /// Company name, or 'none' when the user cleared it in the filter sheet.
+  static const filterCompany = 'filter_company_v1';
+  static const filterFreeOnly = 'filter_free_only_v1';
   static const savedSuggestions = 'saved_suggestions_v1';
   static const weatherCache = 'weather_cache_v1';
   static const weatherCacheTime = 'weather_cache_time_v1';

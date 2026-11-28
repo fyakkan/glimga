@@ -63,6 +63,7 @@ abstract final class GlimgaIcons {
   static const event = Symbols.event_rounded;
   static const grid = Symbols.grid_view_rounded;
   static const photo = Symbols.photo_library_rounded;
+  static const filters = Symbols.tune_rounded;
 
   static IconData weather(WeatherCondition c, {bool isDay = true}) => switch (c) {
         WeatherCondition.clear => isDay ? Symbols.sunny_rounded : Symbols.bedtime_rounded,
