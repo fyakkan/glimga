@@ -129,26 +129,19 @@ class FiltersPanel extends ConsumerWidget {
           onChanged: (v) => controller.setFreeOnly(freeOnly: v),
         ),
         const SizedBox(height: GlimgaSpace.xl),
-        Row(
-          children: [
-            Expanded(
-              child: GlimgaButton(
-                key: const Key('filters-reset'),
-                label: s.reset,
-                kind: GlimgaButtonKind.secondary,
-                onPressed: controller.reset,
-              ),
-            ),
-            const SizedBox(width: GlimgaSpace.md),
-            Expanded(
-              child: GlimgaButton(
-                key: const Key('filters-apply'),
-                label: s.apply,
-                pill: false,
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
-            ),
-          ],
+        // Stacked, full width: "Zurücksetzen" never breaks mid-word.
+        GlimgaButton(
+          key: const Key('filters-apply'),
+          label: s.apply,
+          pill: false,
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+        const SizedBox(height: GlimgaSpace.md),
+        GlimgaButton(
+          key: const Key('filters-reset'),
+          label: s.reset,
+          kind: GlimgaButtonKind.secondary,
+          onPressed: controller.reset,
         ),
       ],
     );

@@ -76,7 +76,7 @@ class BingoCardView extends ConsumerWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final tileWidth = (constraints.maxWidth - 2 * GlimgaSpace.sm) / 3;
-            final textWidth = tileWidth - 2 * (GlimgaSpace.sm + GlimgaSize.controlBorder);
+            final textWidth = tileWidth - 2 * (GlimgaSpace.xs + GlimgaSize.controlBorder);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -150,7 +150,8 @@ class _BingoTile extends StatelessWidget {
         child: AnimatedContainer(
           duration: GlimgaMotion.standard,
           constraints: const BoxConstraints(minHeight: 104),
-          padding: const EdgeInsets.all(GlimgaSpace.sm),
+          // Narrow side padding: long German words get the room.
+          padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.xs, vertical: GlimgaSpace.sm),
           decoration: BoxDecoration(
             color: checked ? GlimgaColors.ink : GlimgaColors.surface,
             borderRadius: BorderRadius.circular(GlimgaRadius.md),
