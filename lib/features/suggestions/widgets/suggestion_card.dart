@@ -64,8 +64,8 @@ class SuggestionCard extends StatelessWidget {
   /// Shown only for non-locals (in the details sheet); resolved by the stack.
   final PhraseHint? phraseHint;
 
-  /// -100 (left) .. 100 (right) while dragging, for the feedback stamp.
-  final int swipeProgress;
+  /// -1 (left) .. 1 (right) while dragging; ±1 where letting go swipes.
+  final double swipeProgress;
 
   @override
   Widget build(BuildContext buildContext) {
@@ -78,7 +78,7 @@ class SuggestionCard extends StatelessWidget {
       showSuggestionDetails(buildContext, suggestion: sug, context: context, language: language, phraseHint: hint),
     );
 
-    final progress = swipeProgress.clamp(-100, 100) / 100;
+    final progress = swipeProgress.clamp(-1.0, 1.0);
     return Semantics(
       container: true,
       label: title,
@@ -138,12 +138,10 @@ class SuggestionCard extends StatelessWidget {
                   ),
                   if (progress.abs() > 0.05)
                     Center(
-                      child: Opacity(
-                        opacity: progress.abs().clamp(0.0, 1.0),
-                        child: _SwipeStamp(
-                          label: progress > 0 ? s.illDoIt : s.nextCard,
-                          icon: progress > 0 ? GlimgaIcons.favorite : GlimgaIcons.skipCard,
-                          color: progress > 0 ? GlimgaColors.success : GlimgaColors.ink,
+                      child: IgnorePointer(
+                        child: Opacity(
+                          opacity: progress.abs(),
+                          child: _SwipeLabel(label: progress > 0 ? s.illDoIt : s.skipCard),
                         ),
                       ),
                     ),
@@ -507,25 +505,29 @@ class _MuenchenDeButton extends StatelessWidget {
   }
 }
 
-class _SwipeStamp extends StatelessWidget {
-  const _SwipeStamp({required this.label, required this.icon, required this.color});
+/// Plain white words in the middle of the photo while dragging, fading in
+/// with the drag distance. No box, border or shadow box: it must not look
+/// like a button. A soft text shadow keeps it readable on bright photos.
+class _SwipeLabel extends StatelessWidget {
+  const _SwipeLabel({required this.label});
 
   final String label;
-  final IconData icon;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.md, vertical: GlimgaSpace.sm),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(GlimgaRadius.sm)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 20, color: GlimgaColors.onInk),
-          const SizedBox(width: GlimgaSpace.xs + 2),
-          Text(label, style: GlimgaText.label.copyWith(color: GlimgaColors.onInk)),
-        ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
+      child: Text(
+        label,
+        key: const Key('card-swipe-label'),
+        textAlign: TextAlign.center,
+        style: GlimgaText.photoTitle.copyWith(
+          fontSize: 30,
+          shadows: [
+            Shadow(color: GlimgaColors.photoScrim.withValues(alpha: 0.55), blurRadius: 16),
+            Shadow(color: GlimgaColors.photoScrim.withValues(alpha: 0.35), blurRadius: 3, offset: const Offset(0, 1)),
+          ],
+        ),
       ),
     );
   }

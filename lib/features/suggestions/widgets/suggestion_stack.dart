@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/glimga_widgets.dart';
@@ -20,8 +18,9 @@ import '../glimmer_log.dart';
 import '../suggestions_controller.dart';
 import '../swipe_hints.dart';
 import 'suggestion_card.dart';
+import 'swipe_deck.dart';
 
-/// The swipe stack plus big "Next" / "I'll do it" buttons for people who
+/// The swipe stack plus big "Skip" / "I'll do it" buttons for people who
 /// prefer tapping. Handles loading, empty and end-of-stack states.
 ///
 /// [height] is the whole deck: hint and buttons keep their natural size and
@@ -36,7 +35,7 @@ class SuggestionStack extends ConsumerStatefulWidget {
 }
 
 class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTickerProviderStateMixin {
-  final CardSwiperController _controller = CardSwiperController();
+  final SwipeDeckController _controller = SwipeDeckController();
   bool _finished = false;
   int _round = 0;
   String _signature = '';
@@ -87,7 +86,6 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
   @override
   void dispose() {
     _peek.dispose();
-    unawaited(_controller.dispose());
     super.dispose();
   }
 
@@ -207,54 +205,50 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
       child: Column(
         children: [
           Expanded(
-            child: CardSwiper(
+            child: SwipeDeck(
               key: ValueKey('$signature#$_round'),
               controller: _controller,
-              cardsCount: count,
-              numberOfCardsDisplayed: math.min(3, count),
-              isLoop: false,
-              allowedSwipeDirection: const AllowedSwipeDirection.only(left: true, right: true),
+              count: count,
               // Visible deck: the next cards peek out below, slightly smaller.
-              backCardOffset: const Offset(0, 18),
-              scale: 0.94,
+              visibleCards: 3,
+              backCardOffset: 18,
+              backCardScale: 0.94,
               // Gentle tilt while dragging.
-              maxAngle: 12,
+              maxAngleDegrees: 12,
               // Room for the cards peeking out below; less on tight screens.
               padding: EdgeInsets.only(bottom: widget.height < 400 ? 22 : 40),
-              onSwipe: (previousIndex, currentIndex, direction) {
-                _topIndex = currentIndex ?? 0;
+              onSwipe: (index, direction) {
+                _topIndex = index + 1;
                 _precacheNext(suggestions);
                 unawaited(ref.read(swipeHintsProvider.notifier).markHintDone());
-                if (previousIndex >= 0 && previousIndex < count && direction == CardSwiperDirection.right) {
-                  unawaited(ref.read(savedProvider.notifier).save(suggestions[previousIndex].id));
+                if (index >= 0 && index < count && direction == SwipeDirection.right) {
+                  unawaited(ref.read(savedProvider.notifier).save(suggestions[index].id));
                   unawaited(ref.read(glimmerLogProvider.notifier).record());
                   showGlimgaToast(context, s.savedSnack, icon: GlimgaIcons.favorite);
                 }
-                return true;
               },
               onEnd: () {
                 if (mounted) setState(() => _finished = true);
               },
-              cardBuilder: (context, index, horizontalPercent, verticalPercent) {
-                if (index < 0 || index >= count) return null;
+              builder: (context, index, progress) {
                 final sug = suggestions[index];
-                Widget card(int progress) => SuggestionCard(
+                Widget card(double progress) => SuggestionCard(
                   suggestion: sug,
                   context: result.context,
                   language: language,
                   phraseHint: hintFor(sug),
                   swipeProgress: progress,
                 );
-                if (index != _topIndex || horizontalPercent != 0) return card(horizontalPercent);
+                if (index != _topIndex || progress != 0) return card(progress);
                 // Top card at rest: apply the one-time peek (and preview the
-                // "Next" / "I'll do it" labels while it moves).
+                // "Skip" / "I'll do it" labels while it moves).
                 return AnimatedBuilder(
                   animation: _peekOffset,
                   builder: (context, _) {
                     final dx = _peekOffset.value;
                     return Transform.translate(
                       offset: Offset(dx, 0),
-                      child: Transform.rotate(angle: dx / 40 * 0.035, child: card((dx / 40 * 70).round())),
+                      child: Transform.rotate(angle: dx / 40 * 0.035, child: card(dx / 40 * 0.7)),
                     );
                   },
                 );
@@ -275,10 +269,10 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
             children: [
               Expanded(
                 child: GlimgaButton(
-                  label: s.nextCard,
-                  icon: GlimgaIcons.skipCard,
+                  key: const Key('deck-skip'),
+                  label: s.skipCard,
                   kind: GlimgaButtonKind.secondary,
-                  onPressed: () => _controller.swipe(CardSwiperDirection.left),
+                  onPressed: () => _controller.swipe(SwipeDirection.left),
                 ),
               ),
               const SizedBox(width: GlimgaSpace.md),
@@ -287,7 +281,7 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
                   label: s.illDoIt,
                   icon: GlimgaIcons.favorite,
                   pill: false,
-                  onPressed: () => _controller.swipe(CardSwiperDirection.right),
+                  onPressed: () => _controller.swipe(SwipeDirection.right),
                 ),
               ),
             ],

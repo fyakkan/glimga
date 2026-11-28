@@ -196,7 +196,7 @@ void main() {
     expect(find.byKey(const Key('photo-fallback')), findsNothing);
     // Buttons stay visible without scrolling.
     expect(find.text("I'll do it!").hitTestable(), findsOneWidget);
-    expect(find.text('Next').hitTestable(), findsOneWidget);
+    expect(find.text('Skip').hitTestable(), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('card-title')).hitTestable().first);
     await tester.pumpAndSettle();
