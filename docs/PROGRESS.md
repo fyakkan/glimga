@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 16:30 (Phase 3 verified on Android emulators).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:00 (device-test fixes: bundled photos, walk route + step guide).
 
 ## Checklist
 
@@ -21,6 +21,8 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 16:30 (Pha
 - [x] Place photos (Wikimedia Commons script + app)
 - [x] Skeletons + loading/empty/error states everywhere
 - [x] Walk mode A "I want to go somewhere" (3 destinations)
+- [x] Fix: place photos bundled as assets (no network needed)
+- [x] Walk: "Start walk in Google Maps" (all stops) + in-app step guide
 - [x] Phase 3 on Android emulators (phone API 36 + tablet API 34): tiles, photos, offline, Open in Maps, haptics
 - [ ] Phase 3 + smile unlock on a real Android phone (real face, front camera, real network)
 - [ ] News pipeline (tools/news_pipeline, Python, offline)
@@ -116,7 +118,8 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 16:30 (Pha
   route each in `assets/data/routes.json` (3-4 waypoints, last = destination), same map view.
   Waypoints are places.json places; the only extra point (Olympiaturm) carries Wikipedia-checked
   coordinates.
-- **Place photos:** `dart run tools/place_photos/fetch_place_photos.dart [ids]` (Dart, dart:io only;
+- **Place photos** (since the device-test fix: bundled as assets, see above):
+  `dart run tools/place_photos/fetch_place_photos.dart [ids]` (Dart;
   python on this Mac has no CA certs). Article lead image (or Commons search for a few places),
   licence must be CC0/PD/CC BY/CC BY-SA, people-category filter, JPEG only, thumbnail must return
   200. Stored as `"photo": {image_url, author, licence, source_url}`. 31/35 places have a photo;
@@ -143,6 +146,51 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 16:30 (Pha
 - NOT verified: real OSM tiles rendering (flutter_map's tile cache needs path_provider, absent in
   tests), photos actually displaying (URLs return 200 with the app's User-Agent, checked with curl),
   offline map on a device, "Open in Maps" intents, haptics, iOS anything.
+
+## Device-test fixes (Sat 28 Nov, 16:25–17:00)
+
+**Fix 1 – place photos did not show on the real phone.**
+- Diagnosis (15 min box): NOT reproducible here – no physical phone was connected, only emulators.
+  On the emulator photos load in debug AND release builds; all 33 Wikimedia URLs answer 200 from
+  this Mac with the app's User-Agent and with dart:io's default one; INTERNET is in the main
+  manifest; the JSON field parses (photos render in tests and on the emulator). The widget's
+  `errorBuilder` swallowed load errors silently, so the phone log would not have shown the cause.
+  Most likely cause (unconfirmed): Wikimedia refusing/throttling requests from the phone's network
+  (403/429 – its UA policy wants contact info, ours had none) or a slow/blocked network at the venue.
+- Fix regardless of cause: photos ship in the app. `dart run tools/place_photos/fetch_place_photos.dart
+  --bundle` re-downloads the already-chosen files (no new picks; via the Commons file page in
+  `source_url`), max 800 px wide (tall photos max 800 px high), JPEG q80, into
+  `assets/images/places/<id>.jpg`. UA: `GlimgaPlacePhotos/0.2 (https://github.com/fyakkan/glimga; ...)`,
+  override with `GLIMGA_CONTACT`. places.json: `image_url` -> `image_asset` (+ author, licence,
+  source_url). App: `AssetImage` with a 200 ms fade (none with reduce-motion), drawn fallback for
+  no photo / missing asset. `cached_network_image` removed; `image` is a dev dependency (tool only).
+- Size: 33 photos, 5,062,448 bytes = 4.83 MiB. (tierpark-hellabrunn is only 300 px wide – the
+  original Commons file is that small; looks soft on the card.)
+- Verified on the phone emulator, release APK, fresh install IN AIRPLANE MODE: Asamkirche,
+  Frauenkirche and Glockenspiel cards show their photo; More info shows photo + "Photo: Steffen Flor,
+  CC BY-SA 4.0, Wikimedia Commons".
+
+**Fix 2 – walk: whole route in Google Maps + stop-by-stop guide** (both walk modes).
+- "Start walk in Google Maps": `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=<last>&waypoints=<1>%7C<2>`
+  (no origin). Same URL on iOS (opens the Google Maps app if installed, else the browser).
+- Step guide under the map ("Schritt für Schritt"): "Stop 1 of 3" + name + the stop's line,
+  "Directions to this stop" (single walking link), "I'm here – next stop" / "I'm here – finish".
+  Current stop = big navy marker with amber ring, map centres on it (zoom 16); visited stops white.
+  Finish: star confetti + haptic + "Walk complete!" card; counts as one glimmer on Me per walk and
+  day (`walk_done_v1`). Progress per date in `walk_progress_v1_<date>` ("walk-<id>" / "route-<id>").
+  "Restart walk" (link while walking, button when done; the glimmer stays).
+- Verified on the phone emulator (release APK, GPS set to Karlsplatz): Start walk -> Google Maps app,
+  walking mode, "Your location -> 2 stops -> destination", A Asamkirche, B Viktualienmarkt,
+  C Marienplatz, 25 min / 1.9 km. Directions to this stop -> walking route to Viktualienmarkt.
+  I'm here -> marker 2 highlighted + centred; finish -> confetti + "Walk complete!"; Me says
+  "You did 1 glimmer this week"; state survives leaving the page and killing the app; Restart -> stop
+  1. German at system font 1.3x: start button wraps to 2 lines, guide fits, no overflow.
+- Seen once on the emulator: the very first "Start walk" while Maps showed its location-permission
+  prompt (Maps had been opened before with a geo: link) ended in Maps with only stop 1 as destination
+  in driving mode. After granting the permission, the same button gave the full walking route every
+  time (cold and warm Maps). Likely a Maps first-run quirk – re-check on the real phone.
+- Tests: 186 (URL builder, progress per date, glimmer once per walk/day, restart, page flows incl.
+  German 1.3x and tablet landscape, photo assets exist/size/fallback).
 
 ## Verification (Phase 3 on emulators, Sat 28 Nov 16:20)
 
@@ -171,8 +219,8 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 
 ## Next
 
-- Real Android phone: smile unlock with a real face (front camera orientation), release APK, quick
-  re-run of the emulator checks above.
+- Real Android phone: photos (also airplane mode), "Start walk in Google Maps" with all stops on the
+  real Maps app, step guide; smile unlock with a real face; release APK.
 - Real data verification (events, place hours, muenchen.de URLs), news pipeline (Phase 4 replaces
   the sample news).
 
