@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 1.5 UI reskin).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: navigation, swipe hints, Surprise tab).
 
 ## Checklist
 
@@ -9,9 +9,12 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 1.5
 - [x] Today screen + weather (Open-Meteo, 5 s timeout, cache, demo fallback)
 - [x] Suggestion engine + swipe + filters + demo switch
 - [x] UI reskin (Phase 1.5): Glimga theme tokens, iOS-style interactions, no emoji
-- [ ] Smile unlock (camera + ML Kit + Skip path)
-- [ ] Bingo of the day
-- [ ] Event of the day
+- [x] Sheets close on drag-down (iOS-style)
+- [x] Tab shell: Today / Surprise / Walk / Me (bottom bar on phones, rail on tablets)
+- [x] Swipe made obvious (deck, one-time peek, first-use hint)
+- [x] Smile unlock (camera + ML Kit + Skip path) – needs a real device test
+- [x] Bingo of the day
+- [x] Event of the day
 - [ ] Tiny mission
 - [ ] Glimmer Walk map
 - [ ] Good news card
@@ -61,6 +64,23 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 1.5
 - Verified on phone + tablet emulators: bounce at the bottom (springs back), press dims without
   ripple, card swipe still works, buttons visible without scrolling on phone and tablet landscape.
 
+## Done (Phase 2)
+
+- Sheets: `showGlimgaSheet` (DraggableScrollableSheet, clamping physics) – drag down on content closes.
+- Shell: IndexedStack keeps tab state; hidden tabs pause tickers; `ShellTabScope` tells a tab if it is
+  visible. Phone bottom bar (labels shrink-to-fit, >= 14 sp), tablet NavigationRail-style rail.
+  DE tab labels: Heute / Lächeln / Bummel / Ich (short on purpose for 1.3x text).
+- Me tab: settings + saved ideas + real weekly glimmer counter (counts "I'll do it" on this device).
+- Walk tab: finished intro, two disabled options marked "Soon".
+- Swipe: visible deck (offset + scale), gentle tilt, one-time peek (prefs flag), first-use hint;
+  demo switch resets both.
+- Surprise: `SmileService` interface (ML Kit implementation + test fakes), `SmileGate` (>= 0.7 for
+  0.5 s, 10 s no-face), live meter, Skip always visible, camera released on tab switch/background.
+  Unlock lasts for the day. Confetti = drawn stars, scaled by smile; skipped when reduce-motion is on.
+  Bingo 3x3 by date + season, stored per date, line/full-card celebrations. Event of the day via the
+  engine with a place fallback; unverified events say "usually in Advent", never exact dates/times.
+- 110 tests.
+
 ## In progress
 
 - Nothing.
@@ -69,11 +89,26 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 1.5
 
 Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summary / below).
 
+## Backlog / future phases (not built)
+
+- **Walk mode A – "I want to go somewhere":** destination picked from big buttons (no typing); route
+  via parks, water or nice views. Hackathon version: 3–4 hand-curated routes in JSON. Future: real
+  green-preferring routing (e.g. openrouteservice) through our own small proxy so no key ships in the
+  app.
+- **Walk mode B – "Surprise me":** 3-stop Glimmer Walk on an OSM map (Phase 3 as planned).
+- **Place photos from Wikimedia Commons** (no key): image URL, author and licence stored per place in
+  JSON; attribution shown in the More info sheet; `cached_network_image` with a skeleton placeholder
+  and a drawn fallback on error.
+- **Skeleton loaders** (shimmer) for weather, cards and news; full loading/empty/error states on every
+  screen.
+- **Community likes:** pitch "what's next" only (needs a backend). Never fake counts in the app.
+- **App icon and splash screen** (Phase 4).
+
 ## Known issues / notes
 
 - Event dates/hours are **estimates** from previous years → verify (set `verified: true`).
 - Place opening hours are conservative approximations → verify for demo-relevant places.
-- "More for today" tiles (smile, mission, walk, news) show "Coming soon" until Phase 2/3.
+- Tiny mission and "3 good things" are not on Today yet (Phase 3).
 - Newer package majors (ML Kit 1.x, camera 0.12.2, google_fonts 9, permission_handler 13) need a
   newer Flutter/Dart SDK or AGP 9 – deliberately not upgraded mid-hackathon.
 - Sunset is computed for Munich assuming the device runs on Berlin time.
@@ -82,7 +117,7 @@ Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summ
 - Reskin deviations from the kit (intentional): no bottom nav / tabs (features don't exist yet), no
   avatar illustration on Settings, both Today action buttons use radius 12 (kit mixes pill and 12),
   body text min 16 instead of the kit's 12–14 px labels, display title 40 instead of 56 (1.3x text).
-- Global always-scrollable bouncing physics means short bottom sheets bounce instead of
-  drag-dismissing from the content area (handle, barrier and Close button still dismiss).
+- Smile detection itself (ML Kit on real camera frames) can only be verified on a real phone; the
+  emulator has no real face. Skip, failure paths and the unlock logic are covered by tests.
 - `adb input swipe` in quick succession produces "inconsistent event" drops on the emulator – a test
   harness artefact, not an app bug; use single gestures when scripting device checks.
