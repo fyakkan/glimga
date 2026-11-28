@@ -117,6 +117,7 @@ class AppStrings {
   String get companyLabel => _t('Mit wem?', 'With whom?');
   String get filtersButton => _t('Filter', 'Filters');
   String get filtersOn => _t('Filter aktiv', 'filters on');
+  String get filtersOnShort => _t('Aktiv', 'On');
   String get reset => _t('Zurücksetzen', 'Reset');
   String get apply => _t('Anwenden', 'Apply');
   String get freeToday => _t('Heute kostenlos', 'Free today');
@@ -258,17 +259,48 @@ class AppStrings {
   String get remove => _t('Entfernen', 'Remove');
   String get showIntroAgain => _t('Begrüßung nochmal zeigen', 'Show the welcome again');
   String get aboutTitle => _t('Über Glimga', 'About Glimga');
+  String get aboutPrivacy => _t('Über Glimga & Datenschutz', 'About & privacy');
+  String get aboutWhat => _t(
+        'Glimga schlägt dir eine schöne Sache vor, die du jetzt in München machen kannst – '
+            'passend zu Wetter, Jahreszeit, Tageszeit und Begleitung. Dazu ein Geheimnis des Tages, '
+            'ein Bingo und kleine Spaziergänge.',
+        'Glimga suggests one nice thing to do in Munich right now – matching the weather, '
+            'the season, the time of day and who you are with. Plus a secret of the day, '
+            'a bingo and short walks.',
+      );
+  String get privacyTitle => _t('Datenschutz', 'Privacy');
+  String get privacyCamera => _t(
+        'Die Kamera wird nur auf deinem Handy ausgewertet, um ein Lächeln zu erkennen. '
+            'Kein Bild wird gespeichert oder gesendet.',
+        'The camera is processed on your phone only, to detect a smile. '
+            'No image is ever saved or sent.',
+      );
+  String get privacyNothingSent => _t(
+        'Kein Konto, keine Werbung, keine Analyse. Deine Einstellungen, gemerkten Ideen und '
+            'Fortschritte bleiben auf diesem Gerät.',
+        'No account, no ads, no tracking. Your settings, saved ideas and progress stay on '
+            'this device.',
+      );
+  String get dataSourcesTitle => _t('Datenquellen', 'Data sources');
+  String get dataSourcesBody => _t(
+        'Orte und Termine: von Hand geprüft, vor allem auf muenchen.de. '
+            'Gute Nachrichten: Rathaus Umschau der Stadt München. '
+            'Geheimnisse: geprüft mit Wikipedia. '
+            'Karte: © OpenStreetMap-Mitwirkende. Fotos: Wikimedia Commons (siehe Fotonachweise).',
+        'Places and dates: checked by hand, mostly on muenchen.de. '
+            "Good news: the city's Rathaus Umschau. "
+            'Secrets: checked with Wikipedia. '
+            'Map: © OpenStreetMap contributors. Photos: Wikimedia Commons (see Photo credits).',
+      );
+  String get openSourceLicences => _t('Open-Source-Lizenzen', 'Open-source licences');
+  String get onPhoneOnly => _t('Nur auf deinem Handy', 'On your phone only');
   String get aboutBody => _t(
-        'Ein Projekt für den hackaTUM 2026 – Challenge „Happy vibes Munich“ der '
-            'Landeshauptstadt München. Kein Login, keine Werbung. Die Kamera wird '
-            'nur auf deinem Gerät genutzt, kein Bild wird gespeichert oder gesendet.',
-        'A hackaTUM 2026 project for the City of Munich challenge "Happy vibes '
-            'Munich". No login, no ads. The camera is only used on your device – no '
-            'image is ever saved or sent.',
+        'Ein Projekt für den hackaTUM 2026 – Challenge „Happy vibes Munich“ der Landeshauptstadt München.',
+        'A hackaTUM 2026 project for the City of Munich challenge "Happy vibes Munich".',
       );
   String get weatherAttribution =>
       _t('Wetterdaten: Open-Meteo.com (CC BY 4.0)', 'Weather data: Open-Meteo.com (CC BY 4.0)');
-  String get licenses => _t('Lizenzen', 'Licences');
+
 
   // ---------- Navigation ----------
   String get tabToday => _t('Heute', 'Today');

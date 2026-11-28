@@ -102,7 +102,10 @@ void main() {
     await pumpGlimga(tester, size: const Size(390, 844), prefs: prefs, loadContent: () => never.future, settle: false);
     await tester.tap(find.text('Me'));
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.scrollUntilVisible(key('saved-loading'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.tap(key('me-saved'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
     expect(key('saved-loading'), findsOneWidget);
     await tester.pump(const Duration(seconds: 16));
   });
