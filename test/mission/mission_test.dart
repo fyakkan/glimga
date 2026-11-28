@@ -97,10 +97,8 @@ void main() {
       final container = await pumpGlimga(tester, size: const Size(390, 844), prefs: prefs);
 
       final button = find.byKey(const Key('mission-done-button'));
-      await tester.scrollUntilVisible(button, 200, scrollable: find.byType(Scrollable).first);
-      // Clear the bottom bar.
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
-      await tester.pumpAndSettle();
+      // Scroll until the button is really tappable (not under the bottom bar).
+      await tester.scrollUntilVisible(button.hitTestable(), 100, scrollable: find.byType(Scrollable).first);
       expect(find.text('2-day streak'), findsOneWidget);
       expect(container.read(glimmersThisWeekProvider), 2);
 

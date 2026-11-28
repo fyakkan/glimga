@@ -207,7 +207,7 @@ class AppStrings {
   String get missionSub => _t('Eine kleine gute Tat', 'One small good deed');
   String get walkTitle => _t('Glimmer-Spaziergang', 'Glimmer Walk');
   String get walkSub => _t('3 Stationen, ganz nah', '3 stops, close by');
-  String get newsTitle => _t('3 gute Dinge heute', '3 good things today');
+  String get newsTitle => _t('3 gute Dinge in München heute', '3 good things in Munich today');
   String get newsSub => _t('Gute Nachrichten aus München', 'Good news from Munich');
 
   // ---------- Demo switch ----------
@@ -367,4 +367,18 @@ class AppStrings {
   String missionStreak(int days) => days == 1
       ? _t('1 Tag geschafft', '1 day so far')
       : _t('$days Tage am Stück', '$days-day streak');
+
+  // ---------- Good news ----------
+  String get newsEmpty => _t('Noch keine guten Nachrichten gespeichert.', 'No good news cached yet.');
+  String get newsError => _t(
+        'Die guten Nachrichten lassen sich gerade nicht laden.',
+        "The good news can't be loaded right now.",
+      );
+  String get newsSample => _t('Beispiel', 'Sample');
+  String get newsSampleNote => _t(
+        'Beispiele, keine echten Nachrichten. Echte Meldungen folgen bald.',
+        'Samples, not real news. Real items are coming soon.',
+      );
+  String newsSource(String source) => _t('Quelle: $source', 'Source: $source');
+  String get newsRead => _t('Lesen', 'Read');
 }

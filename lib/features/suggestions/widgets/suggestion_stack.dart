@@ -40,10 +40,9 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
   int _topIndex = 0;
 
   /// One-time "peek": short pause, then ~40 px left and back, right and back.
-  late final AnimationController _peek = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2200),
-  );
+  // Created eagerly: a lazy controller would first be built in dispose()
+  // when no card was ever shown (empty content), which is unsafe.
+  late final AnimationController _peek;
   late final Animation<double> _peekOffset = TweenSequence<double>([
     TweenSequenceItem(tween: ConstantTween(0), weight: 20),
     TweenSequenceItem(tween: Tween<double>(begin: 0, end: -40).chain(CurveTween(curve: Curves.easeOut)), weight: 20),
@@ -52,6 +51,12 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
     TweenSequenceItem(tween: Tween<double>(begin: 40, end: 0).chain(CurveTween(curve: Curves.easeInOut)), weight: 20),
   ]).animate(_peek);
   bool _peekScheduled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _peek = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200));
+  }
 
   @override
   void dispose() {

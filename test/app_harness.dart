@@ -45,6 +45,7 @@ Future<ProviderContainer> pumpGlimga(
   bool onboarded = true,
   AppLanguage language = AppLanguage.en,
   AppPrefs? prefs,
+  ContentBundle? content,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -55,7 +56,7 @@ Future<ProviderContainer> pumpGlimga(
 
   final store = prefs ?? AppPrefs.inMemory();
   if (onboarded) await store.setBool(PrefKeys.onboardingDone, value: true);
-  final content = realContent();
+  final bundle = content ?? realContent();
 
   await tester.pumpWidget(
     ProviderScope(
@@ -63,7 +64,7 @@ Future<ProviderContainer> pumpGlimga(
         appPrefsProvider.overrideWithValue(store),
         deviceLanguageProvider.overrideWithValue(language),
         clockProvider.overrideWithValue(() => harnessNow),
-        contentProvider.overrideWith((ref) async => content),
+        contentProvider.overrideWith((ref) async => bundle),
         weatherRepositoryProvider.overrideWithValue(
           WeatherRepository(
             client: MockClient((_) async => http.Response(_weatherBody, 200)),

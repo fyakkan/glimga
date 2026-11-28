@@ -8,6 +8,7 @@ import '../../core/widgets/glimga_pressable.dart';
 import '../../core/widgets/glimga_widgets.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_theme.dart';
+import '../good_news/good_news_card.dart';
 import '../mission/mission_card.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
@@ -84,6 +85,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                           FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                           Separator(),
                           FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
+                          Separator(),
+                          FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
                         ],
                       ),
                     ),
@@ -99,6 +102,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     const FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                     const Separator(),
                     const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
+                    const Separator(),
+                    const FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
                   ],
                 );
 
