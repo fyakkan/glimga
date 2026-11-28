@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/content_repository.dart';
-import 'package:glimga/features/smile_unlock/surprise_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -57,7 +56,7 @@ void main() {
       return prefs;
     }
 
-    testWidgets('loading: bingo and event skeletons', (tester) async {
+    testWidgets('loading: secret skeleton', (tester) async {
       final never = Completer<ContentBundle>();
       await pumpGlimga(
         tester,
@@ -68,13 +67,11 @@ void main() {
       );
       await tester.tap(find.text('Surprise'));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(key('bingo-loading'), findsOneWidget);
-      await tester.scrollUntilVisible(key('event-loading'), 300, scrollable: find.descendant(of: find.byType(SurpriseScreen), matching: find.byType(Scrollable)).first);
-      expect(key('event-loading'), findsOneWidget);
+      expect(key('secret-loading'), findsOneWidget);
       await tester.pump(const Duration(seconds: 16));
     });
 
-    testWidgets('error: calm message with Try again for bingo and event', (tester) async {
+    testWidgets('error: calm message with Try again for the secret', (tester) async {
       await pumpGlimga(
         tester,
         size: const Size(390, 844),
@@ -87,11 +84,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('empty content: friendly empty bingo', (tester) async {
+    testWidgets('empty content: friendly empty secret, and empty bingo on Today', (tester) async {
       await pumpGlimga(tester, size: const Size(390, 844), prefs: await unlocked(), content: const ContentBundle());
+      await tester.scrollUntilVisible(find.text('No bingo today.'), 300, scrollable: find.byType(Scrollable).first);
+      expect(find.text('No bingo today.'), findsOneWidget);
       await tester.tap(find.text('Surprise'));
       await tester.pumpAndSettle();
-      expect(find.text('No bingo today.'), findsOneWidget);
+      expect(find.text('No secret today'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

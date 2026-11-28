@@ -61,3 +61,27 @@ Winter hours and free/paid status. `muenchen_de_url` is only set where a real mu
 ## Photos
 
 Every photo comes from Wikimedia Commons with a free licence; author, licence and file page are stored next to the image (`photo` in the JSON, `lib/data/fallback_photos.dart` for the general Munich photos) and shown in "More info". Picked by `tools/place_photos/fetch_place_photos.dart`, reviewed by a human; rejected files are listed in the tool.
+
+## Munich secrets (assets/data/secrets.json)
+
+Checked on 28 Nov 2026: each fact was read in the source text (German Wikipedia) and the URL returned
+HTTP 200. Stories are in our own words. Left out because no source backed them: Juliet's statue at
+the Old Town Hall, the Wolpertinger museum, "Englischer Garten is larger than Central Park".
+
+- **The Devil's footprint** (Frauenkirche): https://de.wikipedia.org/wiki/Frauenkirche_(M%C3%BCnchen)
+- **The shirkers' alley** (Viscardigasse): https://de.wikipedia.org/wiki/Dr%C3%BCckebergergasse
+- **Rub the lion's nose** (Residenz): https://de.wikipedia.org/wiki/M%C3%BCnchner_Residenz
+- **When the Glockenspiel dances** (Marienplatz): https://de.wikipedia.org/wiki/Neues_Rathaus_(M%C3%BCnchen)
+- **Washing the empty purse** (Fish Fountain): https://de.wikipedia.org/wiki/Fischbrunnen_(M%C3%BCnchen)
+- **How the Eisbach wave began** (Eisbach by the Haus der Kunst): https://de.wikipedia.org/wiki/Eisbach_(Isar)
+- **Kilometre zero** (Mary Column): https://de.wikipedia.org/wiki/Mariens%C3%A4ule_(M%C3%BCnchen)
+- **A hill made of rubble** (Olympiaberg): https://de.wikipedia.org/wiki/Olympiaberg
+- **Who was Stachus?** (Stachus): https://de.wikipedia.org/wiki/Stachus
+- **306 steps to the Föhn view** (Alter Peter): https://de.wikipedia.org/wiki/St._Peter_(M%C3%BCnchen)
+- **A temple on a hill built by hand** (Monopteros): https://de.wikipedia.org/wiki/Englischer_Garten_(M%C3%BCnchen)
+- **Inside the Bavaria's head** (Bavaria statue): https://de.wikipedia.org/wiki/Bavaria_(Statue)
+- **A window onto the altar** (Asamkirche): https://de.wikipedia.org/wiki/Asamkirche_(M%C3%BCnchen)
+- **Fountains for comedians** (Viktualienmarkt): https://de.wikipedia.org/wiki/Viktualienmarkt
+- **A "Musäum" in a city gate** (Isartor): https://de.wikipedia.org/wiki/Valentin-Karlstadt-Mus%C3%A4um
+- **A piece of Florence** (Feldherrnhalle): https://de.wikipedia.org/wiki/Feldherrnhalle
+- **Only the brass band goes up** (Chinese Tower): https://de.wikipedia.org/wiki/Chinesischer_Turm_(M%C3%BCnchen)

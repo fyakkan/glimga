@@ -31,6 +31,7 @@ ContentBundle realContent() {
     walks: decodeItems(read('walks.json'), GlimmerWalk.fromJson),
     routes: decodeItems(read('routes.json'), GlimmerWalk.fromJson),
     goodNews: decodeItems(read('good_news.json'), GoodNewsItem.fromJson),
+    secrets: decodeItems(read('secrets.json'), MunichSecret.fromJson),
   );
 }
 

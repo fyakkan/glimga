@@ -4,10 +4,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/responsive.dart';
+import '../../core/widgets/glimga_confetti.dart';
 import '../../core/widgets/glimga_widgets.dart';
 import '../../theme/glimga_theme.dart';
+import '../bingo/bingo_card.dart';
 import '../good_news/good_news_card.dart';
 import '../mission/mission_card.dart';
+import '../../l10n/app_strings.dart';
+import '../../theme/glimga_icons.dart';
+import '../smile_unlock/surprise_state.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
 import '../suggestions/widgets/suggestion_stack.dart';
@@ -132,6 +137,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                           FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                           Separator(),
                           FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
+                          Separator(),
+                          _TodayBingo(),
                         ],
                       ),
                     ),
@@ -170,6 +177,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     const FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                     const Separator(),
                     const FadeSlideIn(delay: Duration(milliseconds: 150), child: GoodNewsCard()),
+                    const Separator(),
+                    const _TodayBingo(),
                   ],
                 );
 
@@ -196,6 +205,43 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           );
         },
       ),
+    );
+  }
+}
+
+/// Bingo of the day (moved here from the Surprise tab), with its own
+/// confetti for a full line or card.
+class _TodayBingo extends StatefulWidget {
+  const _TodayBingo();
+
+  @override
+  State<_TodayBingo> createState() => _TodayBingoState();
+}
+
+class _TodayBingoState extends State<_TodayBingo> {
+  final _confetti = GlimgaConfettiController();
+
+  @override
+  void dispose() {
+    _confetti.dispose();
+    super.dispose();
+  }
+
+  void _celebrate(BingoCelebration c) {
+    final s = AppStrings.of(context);
+    final full = c == BingoCelebration.fullCard;
+    _confetti.burst(full ? 1 : 0.5);
+    showGlimgaToast(context, full ? s.bingoFull : s.bingoLine, icon: GlimgaIcons.sparkle);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        FadeSlideIn(delay: const Duration(milliseconds: 180), child: BingoCardView(onCelebrate: _celebrate)),
+        Positioned(left: 0, right: 0, top: 0, child: GlimgaConfetti(controller: _confetti)),
+      ],
     );
   }
 }

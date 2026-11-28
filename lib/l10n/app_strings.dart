@@ -306,8 +306,8 @@ class AppStrings {
   // ---------- Surprise tab ----------
   String get surpriseTitle => _t('Überraschung des Tages', "Today's surprise");
   String get surpriseIntro => _t(
-        'Lächle in die Kamera und schalte das Bingo und das Event des Tages frei.',
-        "Smile at the camera to unlock today's Bingo and Event.",
+        'Lächle in die Kamera und schalte das Münchner Geheimnis des Tages frei.',
+        "Smile at the camera to unlock today's Munich secret.",
       );
   String get privacyNote => _t(
         'Nichts wird gespeichert oder gesendet. Dein Lächeln bleibt auf diesem Handy.',
@@ -332,7 +332,15 @@ class AppStrings {
       _t('Die Kamera macht gerade Probleme. Überspring einfach.', 'The camera is having trouble. Just skip.');
   String get smileMeter => _t('Lächel-Meter', 'Smile meter');
   String get unlockedTitle => _t('Freigeschaltet!', 'Unlocked!');
-  String get unlockedBody => _t('Viel Spaß mit deiner Überraschung heute.', 'Enjoy your surprise today.');
+  String get unlockedBody => _t('Morgen wartet ein neues Geheimnis.', 'A new secret is waiting tomorrow.');
+  String get secretTitle => _t('Münchner Geheimnis des Tages', 'Munich secret of the day');
+  String get showOnMap => _t('Auf der Karte zeigen', 'Show on map');
+  String get secretSource => _t('Quelle', 'Source');
+  String get secretNone => _t('Heute kein Geheimnis', 'No secret today');
+  String get secretNoneBody =>
+      _t('Schau morgen wieder vorbei.', 'Come back tomorrow.');
+  String get mapFailed =>
+      _t('Karte konnte nicht geöffnet werden.', 'Could not open the map.');
   String get bingoTitle => _t('Bingo des Tages', 'Bingo of the day');
   String get bingoHint =>
       _t('Tippe an, was du heute in München entdeckst.', 'Tap what you spot in Munich today.');

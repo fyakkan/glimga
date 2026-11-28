@@ -3,15 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/app_prefs.dart';
-import '../../data/content_repository.dart';
 import '../../data/models/common.dart';
 import '../../data/models/content_items.dart';
-import '../../data/models/event.dart';
-import '../../data/models/place.dart';
-import '../../data/models/weather.dart';
 import '../../data/providers.dart';
-import '../suggestions/engine/suggestion_engine.dart';
-import '../suggestions/engine/suggestion_models.dart';
 import '../suggestions/suggestions_controller.dart';
 
 // ---------------------------------------------------------------------------
@@ -127,47 +121,19 @@ class BingoController extends Notifier<Set<String>> {
 final bingoCheckedProvider = NotifierProvider<BingoController, Set<String>>(BingoController.new);
 
 // ---------------------------------------------------------------------------
-// Event of the day
+// Munich secret of the day
 // ---------------------------------------------------------------------------
 
-class DayPick {
-  const DayPick({required this.suggestion, required this.context, required this.isEvent});
-
-  final Suggestion suggestion;
-  final SuggestionContext context;
-
-  /// False when no event runs today and a place is shown instead.
-  final bool isEvent;
+/// One secret per calendar day, the same all day and on every device; walks
+/// through all secrets (sorted by id) before repeating.
+MunichSecret? pickSecretOfTheDay(List<MunichSecret> secrets, DateTime now) {
+  if (secrets.isEmpty) return null;
+  final sorted = [...secrets]..sort((a, b) => a.id.compareTo(b.id));
+  final day = DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+  return sorted[day % sorted.length];
 }
 
-/// Best event running today (via the suggestion engine); otherwise the best
-/// place as a fallback; null only if there is no content at all.
-DayPick? pickEventOfTheDay({
-  required SuggestionEngine engine,
-  required List<CityEvent> events,
-  required List<Place> places,
-  required DateTime now,
-  required Weather weather,
-}) {
-  final ctx = SuggestionContext(
-    now: now,
-    weather: weather,
-    filters: const SuggestionFilters(time: TimeBudget.day),
-  );
-  final eventPicks = engine.suggest(places: const [], events: events, context: ctx);
-  if (eventPicks.isNotEmpty) return DayPick(suggestion: eventPicks.first, context: ctx, isEvent: true);
-  final placePicks = engine.suggest(places: places, events: const [], context: ctx);
-  if (placePicks.isNotEmpty) return DayPick(suggestion: placePicks.first, context: ctx, isEvent: false);
-  return null;
-}
-
-final eventOfTheDayProvider = Provider<DayPick?>((ref) {
-  final content = ref.watch(contentProvider).value ?? const ContentBundle();
-  return pickEventOfTheDay(
-    engine: ref.watch(suggestionEngineProvider),
-    events: content.events,
-    places: content.places,
-    now: ref.watch(effectiveNowProvider),
-    weather: ref.watch(effectiveWeatherProvider) ?? Weather.fallback,
-  );
+final secretOfTheDayProvider = Provider<MunichSecret?>((ref) {
+  final secrets = ref.watch(contentProvider).value?.secrets ?? const <MunichSecret>[];
+  return pickSecretOfTheDay(secrets, ref.watch(effectiveNowProvider));
 });

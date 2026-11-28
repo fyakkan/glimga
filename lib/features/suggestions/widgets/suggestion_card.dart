@@ -371,30 +371,6 @@ class _SuggestionDetailsSheet extends StatelessWidget {
   }
 }
 
-class SuggestionCategoryRow extends StatelessWidget {
-  const SuggestionCategoryRow({super.key, required this.suggestion, required this.strings});
-
-  final Suggestion suggestion;
-  final AppStrings strings;
-
-  @override
-  Widget build(BuildContext context) {
-    final sug = suggestion;
-    return Row(
-      children: [
-        IconTile(icon: GlimgaIcons.category(sug.category)),
-        const SizedBox(width: GlimgaSpace.md),
-        Expanded(
-          child: Text(
-            [strings.categoryLabel(sug.category), if (sug.area.isNotEmpty) sug.area].join(' · '),
-            style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// Free/paid, duration, indoor/outdoor and timing. Exact times are shown for
 /// places and verified events only; unverified events get vague wording.
 class SuggestionMeta extends StatelessWidget {

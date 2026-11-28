@@ -17,6 +17,7 @@ class ContentBundle {
     this.walks = const [],
     this.routes = const [],
     this.goodNews = const [],
+    this.secrets = const [],
   });
 
   final List<Place> places;
@@ -29,6 +30,7 @@ class ContentBundle {
   /// Walk mode A: one route per destination (last stop = destination).
   final List<GlimmerWalk> routes;
   final List<GoodNewsItem> goodNews;
+  final List<MunichSecret> secrets;
 
   /// Finds a place or event title by suggestion id (for the saved list).
   Place? placeById(String id) {
@@ -55,6 +57,7 @@ abstract final class AssetPaths {
   static const walks = 'assets/data/walks.json';
   static const routes = 'assets/data/routes.json';
   static const goodNews = 'assets/data/good_news.json';
+  static const secrets = 'assets/data/secrets.json';
   static const demoWeather = 'assets/data/demo_weather.json';
 }
 
@@ -66,7 +69,7 @@ class ContentRepository {
   final AssetBundle _bundle;
 
   Future<ContentBundle> loadAll() async {
-    final (places, events, missions, bingo, phrases, walks, routes, news) = await (
+    final (places, events, missions, bingo, phrases, walks, routes, news, secrets) = await (
       _load(AssetPaths.places, Place.fromJson),
       _load(AssetPaths.events, CityEvent.fromJson),
       _load(AssetPaths.missions, Mission.fromJson),
@@ -75,12 +78,13 @@ class ContentRepository {
       _load(AssetPaths.walks, GlimmerWalk.fromJson),
       _load(AssetPaths.routes, GlimmerWalk.fromJson),
       _load(AssetPaths.goodNews, GoodNewsItem.fromJson),
+      _load(AssetPaths.secrets, MunichSecret.fromJson),
     ).wait;
     logInfo(
       'content: ${places.length} places, ${events.length} events, '
       '${missions.length} missions, ${bingo.length} bingo, '
       '${phrases.length} phrases, ${walks.length} walks, ${routes.length} routes, '
-      '${news.length} news',
+      '${news.length} news, ${secrets.length} secrets',
     );
     return ContentBundle(
       places: places,
@@ -91,6 +95,7 @@ class ContentRepository {
       walks: walks,
       routes: routes,
       goodNews: news,
+      secrets: secrets,
     );
   }
 

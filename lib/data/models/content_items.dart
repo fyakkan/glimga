@@ -203,3 +203,49 @@ class GoodNewsItem {
   /// True for placeholder items shipped before the pipeline ran.
   final bool sample;
 }
+
+/// "Munich secret of the day": a little-known fact or hidden spot, checked
+/// against [sourceUrl] and written in our own words.
+class MunichSecret {
+  const MunichSecret({
+    required this.id,
+    required this.title,
+    required this.story,
+    required this.place,
+    required this.mapsName,
+    required this.sourceUrl,
+  });
+
+  /// Skipped (null) without id, title, story, a place or an https source:
+  /// an unverifiable secret is never shown.
+  static MunichSecret? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final title = LocalizedText.fromJson(json['title']);
+    final story = LocalizedText.fromJson(json['story']);
+    final place = LocalizedText.fromJson(json['place']);
+    final source = readString(json, 'source_url');
+    final uri = Uri.tryParse(source);
+    if (id.isEmpty || title.isEmpty || story.isEmpty || place.isEmpty) return null;
+    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return null;
+    final mapsName = readString(json, 'maps_name').trim();
+    return MunichSecret(
+      id: id,
+      title: title,
+      story: story,
+      place: place,
+      mapsName: mapsName.isEmpty ? place.de : mapsName,
+      sourceUrl: source,
+    );
+  }
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText story;
+
+  /// Shown under the story ("Frauenkirche").
+  final LocalizedText place;
+
+  /// Searched in Google Maps as "[mapsName], München".
+  final String mapsName;
+  final String sourceUrl;
+}

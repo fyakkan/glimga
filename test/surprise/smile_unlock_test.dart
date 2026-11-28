@@ -68,8 +68,11 @@ void main() {
     expect(skip(), findsOneWidget);
     await tester.tap(skip());
     await tester.pumpAndSettle();
-    expect(find.text('Bingo of the day'), findsOneWidget);
-    expect(find.text('Event of the day'), findsOneWidget);
+    expect(find.text('Munich secret of the day'), findsOneWidget);
+    expect(find.byKey(const Key('secret-map')), findsOneWidget);
+    // Event and Bingo are no longer on this tab.
+    expect(find.text('Event of the day'), findsNothing);
+    expect(find.text('Bingo of the day'), findsNothing);
     expect(prefs.getString(PrefKeys.smileUnlockedDate), '2026-11-28');
   });
 
@@ -85,7 +88,7 @@ void main() {
     expect(created, hasLength(2));
     await tester.tap(skip());
     await tester.pumpAndSettle();
-    expect(find.text('Bingo of the day'), findsOneWidget);
+    expect(find.text('Munich secret of the day'), findsOneWidget);
   });
 
   testWidgets('camera that throws: error message, Skip path, no crash', (tester) async {
@@ -117,7 +120,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     cam.emit?.call(const SmileReading(faceFound: true, smile: 0.3));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Bingo of the day'), findsNothing);
+    expect(find.text('Munich secret of the day'), findsNothing);
 
     // Held continuously for >= 0.5 s: unlocks and releases the camera.
     cam.emit?.call(const SmileReading(faceFound: true, smile: 0.85));
@@ -126,7 +129,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     cam.emit?.call(const SmileReading(faceFound: true, smile: 0.95));
     await tester.pumpAndSettle();
-    expect(find.text('Bingo of the day'), findsOneWidget);
+    expect(find.text('Munich secret of the day'), findsOneWidget);
     expect(cam.stopped, isTrue);
   });
 
@@ -162,13 +165,14 @@ void main() {
     expect(created.last.stopped, isTrue);
   });
 
-  testWidgets('bingo taps are stored per date', (tester) async {
-    final prefs = await openSurprise(tester, FakeSmileService.new);
-    await tester.tap(skip());
-    await tester.pumpAndSettle();
-    final container = ProviderScopeHelper.of(tester);
+  testWidgets('bingo is on Today (no unlock needed); taps are stored per date', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final prefs = AppPrefs.inMemory();
+    final container = await pumpGlimga(tester, size: size, prefs: prefs);
     final first = container.read(bingoCardProvider).first;
-    await tester.ensureVisible(find.text(first.text.en));
+    await tester.scrollUntilVisible(find.text(first.text.en), 200, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text(first.text.en));
     await tester.pumpAndSettle();
     expect(prefs.getStringList('${PrefKeys.bingoCheckedPrefix}2026-11-28'), contains(first.id));
@@ -201,7 +205,7 @@ void main() {
     expect(find.text('Start camera'), findsOneWidget);
   });
 
-  testWidgets('German bingo on a 360 dp phone at 1.3x text: no layout errors', (tester) async {
+  testWidgets('German secret on a 360 dp phone at 1.3x text: no layout errors', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await pumpGlimga(
@@ -215,13 +219,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Überspringen').hitTestable());
     await tester.pumpAndSettle();
-    await tester.dragUntilVisible(
-      find.text('Bingo des Tages'),
-      find.byType(SingleChildScrollView).hitTestable().first,
-      const Offset(0, -300),
-    );
+    expect(find.text('Münchner Geheimnis des Tages'), findsOneWidget);
     await tester.drag(find.byType(SingleChildScrollView).hitTestable().first, const Offset(0, -2000));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 }
+
