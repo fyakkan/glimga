@@ -1,20 +1,71 @@
-# Glimga ✨
+# Glimga
 
-**Glimga = glimmer + Minga.** The small bright moments that make Munich shine.
+**Glimga = glimmer + Minga** (Bavarian for Munich). The small bright moments that make Munich shine.
 
-A hackaTUM 2026 project for the City of Munich challenge "Happy vibes Munich". One friendly
-suggestion for right now – based on live weather, season, time of day and who you're with – plus a
-bit of fun: smile to unlock today's surprise, Munich Bingo, tiny missions and Glimmer Walks.
+A hackaTUM 2026 project for the City of Munich challenge "Happy vibes Munich". Glimga suggests one
+nice thing to do in Munich right now – based on the live weather, the season, the time of day and
+who you are with – and adds a bit of everyday joy around it:
 
-- Android + iOS, phones and tablets. No login, no typing, no API keys in the app.
-- Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
-- Font: Nunito (SIL Open Font License), bundled.
+- **Today:** a swipeable deck of full-photo cards ("I'll do it" / "Next"), each with a short
+  "why now" ("Dry, -1 °C → perfect weather for mulled wine & lights"), a tiny mission of the day
+  with a streak, filters, and "3 good things in Munich today".
+- **Surprise:** smile at the front camera to unlock today's Munich Bingo and the event of the day.
+  A Skip button is always there.
+- **Walk:** a 3-stop Glimmer Walk on a map ("Surprise me"), or a nicer way to a destination. Start
+  the whole route in Google Maps, or follow the in-app step-by-step guide.
+- **Me:** glimmers this week, saved ideas, language and company settings.
+
+For all ages: big text, high contrast, large tap targets, no login, no typing, German and English.
+Android + iOS, phones and tablets. The AI is invisible – there is no chatbot.
+
+![Today card](docs/screenshots/phone-2-today-card.jpg)
+
+## How to run
+
+Flutter stable 3.41 / Dart 3.11.
 
 ```bash
 flutter pub get
-flutter analyze
+flutter analyze          # No issues found!
 flutter test
-flutter run
+flutter run              # pick a connected phone
+flutter build apk --release
 ```
 
-Developer notes: see [CLAUDE.md](CLAUDE.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
+iOS: open `ios/Runner.xcworkspace`, choose your own team under Signing & Capabilities (and a
+unique bundle id for a free account), then `flutter run --release`. Deployment target 15.5.
+
+App icon and launch screen: put `assets/branding/icon.png` in place and run the two commands in
+[assets/branding/README.md](assets/branding/README.md).
+
+## Data sources
+
+- **Places and events:** hand-curated JSON in `assets/data/`. 2026 event dates and winter opening
+  hours were checked on official pages (mostly muenchen.de) on 28 Nov 2026 – one line per item in
+  [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Cards link to the official muenchen.de page where
+  one exists: Glimga complements the city's tips, it does not copy them.
+- **Weather:** [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), no key. Cached; a demo file is
+  the offline fallback. Sunset is computed on the device.
+- **Maps:** © OpenStreetMap contributors (tiles); walks open in Google Maps via public URLs (no key).
+- **Photos:** Wikimedia Commons, free licences only, bundled in the app; author, licence and source
+  page are shown under "More info" for every photo.
+- **Good news:** picked by hand from the city's press service (Rathaus Umschau), headlines and
+  summaries in our own words with a link to the source. Next step: an offline pipeline in
+  `tools/news_pipeline/`.
+- **Font:** Figtree (SIL Open Font License), bundled.
+
+## Privacy
+
+- **The camera is used only on the device** to detect a smile (Google ML Kit, on-device). No image
+  is saved, uploaded or sent anywhere.
+- No account, no login, no analytics, no ads. Nothing you do is sent to a server.
+- Your settings, saved ideas, streak and walk progress stay on your phone (local app storage).
+- The only network requests are the weather (Open-Meteo), map tiles (OpenStreetMap) and links you
+  open yourself. There are no API keys in the app.
+
+## Screenshots
+
+Phone: onboarding, Today card, Surprise unlocked, Bingo, walk map, Me; tablet: Today – in
+[docs/screenshots/](docs/screenshots/).
+
+Developer notes: [CLAUDE.md](CLAUDE.md) and [docs/PROGRESS.md](docs/PROGRESS.md).

@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:05 (fixes verified on the real phone, Samsung SM-A276B).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 19:45 (Phase 4 final build: photo cards, real data, real news, Maps names; QA on emulators).
 
 ## Checklist
 
@@ -27,11 +27,17 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 17:05 (fix
 - [x] Phase 3 fixes on the real Android phone (photos offline, walk route, step guide)
 - [ ] Smile unlock on the real phone (real face, front camera) + haptics with sound on
 - [ ] **What's next:** news pipeline (tools/news_pipeline, Python, offline) – today good_news.json is picked by hand
-- [ ] Real data verification (event dates 2026, place hours, muenchen.de URLs, open data exports)
-- [ ] Responsive check on devices (small phone / large phone / tablet portrait + landscape)
-- [ ] Polish pass (animations, empty/error states, big-text check, app icon)
-- [ ] Release APK on demo phone
-- [ ] iOS build on real iPhone (needs Mac + Xcode + signing)
+- [x] Phase 4 step 1: full-bleed photo cards, every card with a photo (events + Munich fallbacks)
+- [x] Phase 4 step 2: real data – 10 events verified on muenchen.de, place winter hours, sources (docs/DATA_SOURCES.md)
+- [x] Phase 4 step 3: real "3 good things" (no samples)
+- [x] Phase 4 step 4: Google Maps walk links use stop names (checked in the Maps app, all 7 walks)
+- [x] Phase 4 step 5: icon + splash configured (waiting for assets/branding/icon.png)
+- [x] Phase 4 step 6: QA on emulators, release APK, screenshots, README
+- [ ] Real data: open data exports (not used)
+- [x] Responsive check (phone emulator EN/DE 1.3x, tablet portrait + landscape, widget tests 320–1280 dp)
+- [ ] App icon + splash generated (needs assets/branding/icon.png, then 2 commands)
+- [ ] Release APK installed on the real demo phone (built; phone not connected during Phase 4)
+- [ ] iOS on the real iPhone: release build compiles + signs (Personal Team) and installs; launch blocked until the developer profile is trusted on the phone; full iOS QA not done
 - [ ] Backup demo video
 
 ## Done (Phase 1)
@@ -236,16 +242,66 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 - Seen, not fixed (polish pass): the photo credit in More info is a centred, bold link and wraps to
   two centred lines on phones; the sample news source reads "Glimga sample" in the German UI.
 
+## Phase 4 – final build (Sat 28 Nov, 18:30–19:45)
+
+**What changed**
+- Today card = one rounded photo (radius 22): "why now" chip top-left, round save button (bookmark,
+  filled when saved, same saved list) top-right, white title + area + timing on a dark scrim, "More
+  info" link; tap anywhere opens details. Timing: exact only for places / verified events, else
+  "Usually in Advent" / "Anytime". The deck fills the space under the header: the card shrinks, the
+  buttons never do (tiny cards drop the chip and the link row; the card stays tappable).
+- Every card has a photo: events got their own Commons photo (6 kept after human review; rejected
+  files are listed in the tool), all others fall back to 5 general Munich photos picked by category.
+  Added assets 2.8 MB (events + fallbacks, max 1000 px, JPEG 80). Next 2 photos are precached.
+- Contrast: the scrim under any text is >= 62 % black, which gives white text >= 6.2:1 even on a
+  pure white pixel; a test checks every bundled photo (lowest 5.74:1, luitpoldpark.jpg).
+- Real data: events.json = 10 verified 2026 events (incl. Krampuslauf, Himmelswerkstatt), the 4
+  summer events removed (over). Hours support weekday and date overrides (Sundays, 24 Dec, closed
+  days). places.json: winter hours + free/paid checked, source_url/muenchen_de_url where real.
+  All 44 URLs answered 200 on 28 Nov. Unsupported description claims were reworded.
+- Good news: 4 real items from the Rathaus Umschau of 27 Nov (own words, links 200), no samples.
+- Google Maps: waypoints/destination are "<name>, München" (`maps_name` per stop); checked in the
+  Google Maps app on the emulator: all stops resolve correctly, except "Olympiaberg" (found the
+  whole Olympiapark) -> that stop keeps coordinates, which Maps labels "Olympiaberg".
+- Icon/splash: flutter_launcher_icons + flutter_native_splash configured (cream #FBF6EE, icon centred,
+  Android 12 splash, adaptive icon with inset, iOS without alpha). Adding them moved two dev-only
+  tools back (cli_util 0.6.1 -> 0.4.2, coverage 1.16.2 -> 1.15.1); no app package changed.
+
+**Verified (release APK on emulators; the real phones were not connected)**
+- Phone emulator (API 36, 1080x2400), EN: onboarding (3 steps) -> Today photo card -> save button
+  ("Saved") -> swipe right / left -> Surprise: camera permission prompt, live camera, Skip ->
+  "Unlocked!", event of the day (verified hours, muenchen.de button) -> Bingo (3 of 9) -> Walk
+  "Surprise me": map with tiles, "Start walk in Google Maps" (app-built URL -> Asamkirche,
+  Viktualienmarkt, Fischbrunnen), step guide "Stop 2 of 3" -> "I want to go somewhere" ->
+  English Garden route -> Me: 1 glimmer, saved idea listed.
+- DE + 1.3x + airplane mode: German card, "Offline – letztes bekanntes Wetter", photos offline,
+  walk map from cached tiles, walk progress kept.
+- Tablet emulator (API 34): Today landscape (card max 520 dp, header right) and portrait.
+- Bugs found and fixed: card timing ellipsized in German ("Geöffnet bis 21:…"); buttons pushed
+  under the nav bar when the offline line appears after the header was measured (regression test).
+- Release APK: `build/app/outputs/flutter-apk/app-release.apk`, 91.0 MB (90,969,699 bytes).
+- Screenshots: `docs/screenshots/` (phone x6, tablet x1, JPEG).
+
+**Not verified**
+- Real Android phone (not connected): the whole Phase 4 flow, smile with a real face, haptics.
+- iPhone (iPhone 13 Pro, iOS 26.6.2): build + signing + install work; launch was blocked until the
+  developer profile is trusted (Settings > General > VPN & Device Management); afterwards the phone
+  was disconnected. No iOS QA (safe areas, camera prompt, Maps) done yet.
+- App icon + splash not generated (no `assets/branding/icon.png` yet).
+- Pink Christmas / Haidhausen / Adventsspektakel "free" status: not stated on the pages (public
+  markets, kept free). Viktualienmarkt hours are the city's minimum selling hours.
+
 ## In progress
 
-- Nothing. Phase 3 stopped for review.
+- Nothing. Phase 4 stopped for review.
 
 ## Next
 
-- Real phone still open: smile unlock with a real face (front camera), haptics with sound mode on,
-  German at 1.3x on the phone itself (checked on the emulator only), Maps stop labels (place IDs?).
-- Real data verification (events, place hours, muenchen.de URLs), news pipeline (Phase 4 replaces
-  the sample news).
+- Plug in the Android phone: install the release APK, run the flow once (smile with a real face,
+  haptics with sound on), tap "Restart walk" before the demo.
+- iPhone: trust the developer profile, `flutter run --release`, then the iOS checklist.
+- Put the icon in `assets/branding/icon.png`, run the two commands, rebuild.
+- **What's next (pitch):** offline news pipeline (`tools/news_pipeline`), community likes (backend).
 
 ## Backlog / future phases (not built)
 
@@ -264,8 +320,8 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 
 ## Known issues / notes
 
-- Event dates/hours are **estimates** from previous years → verify (set `verified: true`).
-- Place opening hours are conservative approximations → verify for demo-relevant places.
+- Events and place hours verified on 28 Nov 2026 (docs/DATA_SOURCES.md); holiday exceptions not on the
+  sources are modelled as closed. Summer hours are not in the data (winter only).
 - Map tiles come from tile.openstreetmap.org (fine for a demo; heavy use needs another tile
   provider per the OSM tile policy).
 - The "photo" fields of eisbach-wave and botanischer-garten are deliberately empty (see above).
@@ -273,7 +329,7 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
   newer Flutter/Dart SDK or AGP 9 – deliberately not upgraded mid-hackathon.
 - Sunset is computed for Munich assuming the device runs on Berlin time.
 - Not yet tested on a real Android phone (none connected during Phase 1) or on an iOS simulator/device.
-- Default Flutter launcher icon + splash screen still in place (polish pass).
+- Default Flutter launcher icon + splash until `assets/branding/icon.png` exists (config is ready).
 - Reskin deviations from the kit (intentional): no
   avatar illustration on Settings, both Today action buttons use radius 12 (kit mixes pill and 12),
   body text min 16 instead of the kit's 12–14 px labels, display title 40 instead of 56 (1.3x text).
@@ -282,7 +338,7 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
   opens (Camera2 + ML Kit face detector load), live preview, "no face" hint after 10 s, camera
   released on tab switch and on Home (camera service log), Skip, demo "force smile success".
   Needs a real phone: actual smile -> meter -> unlock, front-camera orientation, iOS camera.
-- At 1.3x text on a phone the Today card shows less (why-now line cut, rest under "More info") so
-  the buttons stay visible.
+- At 1.3x text on a small phone the Today card is compact (why-now chip and the link row hidden on
+  very short cards; tap the card for More info) so the buttons stay visible.
 - `adb input swipe` in quick succession produces "inconsistent event" drops on the emulator – a test
   harness artefact, not an app bug; use single gestures when scripting device checks.
