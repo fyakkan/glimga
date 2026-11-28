@@ -83,7 +83,7 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: 
   cancels the start; "Try again" after a camera failure; nav rail full height; shell keeps one stable
   structure so a 0x0 first frame on cold start no longer leaves the pages under the rail; bingo uses
   two columns only >= 840 dp and shrinks long words (max 20 %) instead of breaking them mid-word.
-- 118 tests.
+- 116 tests.
 
 ## In progress
 
