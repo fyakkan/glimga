@@ -141,8 +141,6 @@ class AppStrings {
       _t('Link konnte nicht geöffnet werden.', 'Could not open the link.');
   String get bavarianHint => _t('Bairisch für Anfänger', 'Bavarian for beginners');
   String get notVerified => _t('Termine noch ohne Gewähr', 'Dates not yet verified');
-  String get swipeHint =>
-      _t('Wische nach rechts zum Merken, links für den nächsten.', 'Swipe right to save, left for the next one.');
   String get nextCard => _t('Nächster', 'Next');
   String get illDoIt => _t('Mach ich!', "I'll do it!");
   String get savedSnack => _t('Gemerkt! Viel Spaß.', 'Saved! Have fun.');

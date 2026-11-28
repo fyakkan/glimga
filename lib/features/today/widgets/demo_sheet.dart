@@ -8,6 +8,7 @@ import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../../../data/models/weather.dart';
 import '../../suggestions/suggestions_controller.dart';
+import '../../suggestions/swipe_hints.dart';
 
 /// Hidden demo switch: long-press the Glimga wordmark to open.
 Future<void> showDemoSheet(BuildContext context) {
@@ -90,6 +91,13 @@ class DemoSheet extends ConsumerWidget {
             chip(s.demoEvening, GlimgaIcons.evening, TimePreset.evening, demo.time, demoCtl.setTime),
           ]),
           const SizedBox(height: GlimgaSpace.xxl),
+          GlimgaButton(
+            label: s.demoResetHints,
+            icon: GlimgaIcons.replay,
+            kind: GlimgaButtonKind.secondary,
+            onPressed: () => ref.read(swipeHintsProvider.notifier).reset(),
+          ),
+          const SizedBox(height: GlimgaSpace.md),
           GlimgaButton(
             label: s.demoReset,
             icon: GlimgaIcons.reset,
