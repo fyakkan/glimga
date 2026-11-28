@@ -10,6 +10,7 @@ import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../../../data/models/weather.dart';
 import '../../suggestions/suggestions_controller.dart';
+import '../../mission/mission_state.dart';
 import '../../smile_unlock/surprise_state.dart';
 import '../../suggestions/swipe_hints.dart';
 
@@ -105,6 +106,20 @@ class DemoSheet extends ConsumerWidget {
               icon: GlimgaIcons.lock,
               selected: false,
               onTap: () => unawaited(ref.read(surpriseUnlockProvider.notifier).lock()),
+            ),
+          ]),
+          group(s.demoMission, [
+            GlimgaChip(
+              label: s.demoResetMission,
+              icon: GlimgaIcons.reset,
+              selected: false,
+              onTap: () => unawaited(ref.read(missionLogProvider.notifier).resetToday()),
+            ),
+            GlimgaChip(
+              label: s.demoStreakFive,
+              icon: GlimgaIcons.streak,
+              selected: false,
+              onTap: () => unawaited(ref.read(missionLogProvider.notifier).setDemoStreak()),
             ),
           ]),
           const SizedBox(height: GlimgaSpace.xxl),

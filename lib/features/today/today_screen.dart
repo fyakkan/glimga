@@ -8,6 +8,7 @@ import '../../core/widgets/glimga_pressable.dart';
 import '../../core/widgets/glimga_widgets.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_theme.dart';
+import '../mission/mission_card.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
 import '../suggestions/widgets/suggestion_stack.dart';
@@ -79,6 +80,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           FadeSlideIn(delay: Duration(milliseconds: 60), child: WeatherHeader()),
+                          SizedBox(height: GlimgaSpace.xl),
+                          FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                           Separator(),
                           FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
                         ],
@@ -92,6 +95,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
                     const FadeSlideIn(child: WeatherHeader()),
                     SizedBox(height: gap),
                     FadeSlideIn(delay: const Duration(milliseconds: 60), child: stack),
+                    SizedBox(height: gap),
+                    const FadeSlideIn(delay: Duration(milliseconds: 90), child: MissionCard()),
                     const Separator(),
                     const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
                   ],

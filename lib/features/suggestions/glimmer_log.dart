@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/app_prefs.dart';
 import '../../data/providers.dart';
+import '../mission/mission_state.dart';
 import 'suggestions_controller.dart';
 
 /// Every "I'll do it" (swipe right or button) on this device, with its time.
@@ -35,6 +36,9 @@ int countThisWeek(List<DateTime> log, DateTime now) {
   return log.where((t) => !t.isBefore(monday) && t.isBefore(end)).length;
 }
 
+/// "I'll do it" taps plus done tiny missions this week.
 final glimmersThisWeekProvider = Provider<int>(
-  (ref) => countThisWeek(ref.watch(glimmerLogProvider), ref.watch(nowProvider)),
+  (ref) =>
+      countThisWeek(ref.watch(glimmerLogProvider), ref.watch(nowProvider)) +
+      countMissionsThisWeek(ref.watch(missionLogProvider).dates, ref.watch(effectiveNowProvider)),
 );

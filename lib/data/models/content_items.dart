@@ -3,17 +3,28 @@ import 'common.dart';
 
 /// A tiny daily mission, e.g. "Say Servus to your bus driver".
 class Mission {
-  const Mission({required this.id, required this.text});
+  const Mission({required this.id, required this.text, this.outdoor = false, this.seasons = const {}});
 
   static Mission? fromJson(JsonMap json) {
     final id = readString(json, 'id');
     final text = LocalizedText.fromJson(json['text']);
     if (id.isEmpty || text.isEmpty) return null;
-    return Mission(id: id, text: text);
+    return Mission(
+      id: id,
+      text: text,
+      outdoor: readBool(json, 'outdoor'),
+      seasons: readSeasons(json, 'seasons'),
+    );
   }
 
   final String id;
   final LocalizedText text;
+
+  /// Needs dry weather (skipped on rain/snow days when possible).
+  final bool outdoor;
+
+  /// Empty means all year.
+  final Set<Season> seasons;
 }
 
 /// One square on the Munich Bingo card.

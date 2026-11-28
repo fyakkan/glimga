@@ -29,6 +29,7 @@ abstract final class GlimgaIcons {
   static const openLink = Symbols.open_in_new_rounded;
   static const smile = Symbols.sentiment_very_satisfied_rounded;
   static const mission = Symbols.flag_rounded;
+  static const streak = Symbols.local_fire_department_rounded;
   static const walk = Symbols.directions_walk_rounded;
   static const news = Symbols.newspaper_rounded;
   static const demo = Symbols.science_rounded;

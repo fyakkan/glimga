@@ -292,8 +292,8 @@ class AppStrings {
       ? 'Du hast diese Woche $n Glimmer erlebt'
       : 'You did $n ${n == 1 ? 'glimmer' : 'glimmers'} this week';
   String get glimmersHint => _t(
-        'Zählt jedes „Mach ich!“ auf diesem Gerät.',
-        'Counts every "I\'ll do it" on this device.',
+        'Zählt jedes „Mach ich!“ und jede erledigte Mini-Mission auf diesem Gerät.',
+        'Counts every "I\'ll do it" and every tiny mission done on this device.',
       );
 
   // ---------- Surprise tab ----------
@@ -354,4 +354,17 @@ class AppStrings {
   String get demoForceSmile => _t('Lächeln erzwingen', 'Force smile success');
   String get demoLockSurprise => _t('Wieder sperren', 'Lock again');
   String get demoResetHints => _t('Wisch-Tipp zurücksetzen', 'Reset swipe hint');
+  String get demoMission => _t('Mini-Mission', 'Tiny mission');
+  String get demoResetMission => _t('Mission zurücksetzen', 'Reset mission');
+  String get demoStreakFive => _t('Serie auf 5 setzen', 'Set streak to 5');
+
+  // ---------- Tiny mission ----------
+  String get missionDone => _t('Erledigt', 'Done');
+  String get missionDoneState => _t('Erledigt – schön gemacht!', 'Done – nicely done!');
+  String get missionDoneToast => _t('Mission erledigt. Danke!', 'Mission done. Thank you!');
+  String get missionHintFresh =>
+      _t('Jeder Tag ist ein guter Tag zum Anfangen.', 'Any day is a good day to start.');
+  String missionStreak(int days) => days == 1
+      ? _t('1 Tag geschafft', '1 day so far')
+      : _t('$days Tage am Stück', '$days-day streak');
 }

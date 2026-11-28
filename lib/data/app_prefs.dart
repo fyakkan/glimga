@@ -99,6 +99,9 @@ abstract final class PrefKeys {
   static const smileUnlockedDate = 'smile_unlocked_date_v1';
   static const smileStrength = 'smile_strength_v1';
 
+  /// Entries "2026-11-28=mission-id" for every day a mission was done.
+  static const missionDone = 'mission_done_v1';
+
   /// Followed by the date key, e.g. bingo_checked_v1_2026-11-28.
   static const bingoCheckedPrefix = 'bingo_checked_v1_';
 }
