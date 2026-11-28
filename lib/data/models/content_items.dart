@@ -3,18 +3,17 @@ import 'common.dart';
 
 /// A tiny daily mission, e.g. "Say Servus to your bus driver".
 class Mission {
-  const Mission({required this.id, required this.text, this.emoji = '✨'});
+  const Mission({required this.id, required this.text});
 
   static Mission? fromJson(JsonMap json) {
     final id = readString(json, 'id');
     final text = LocalizedText.fromJson(json['text']);
     if (id.isEmpty || text.isEmpty) return null;
-    return Mission(id: id, text: text, emoji: readString(json, 'emoji', fallback: '✨'));
+    return Mission(id: id, text: text);
   }
 
   final String id;
   final LocalizedText text;
-  final String emoji;
 }
 
 /// One square on the Munich Bingo card.
@@ -22,7 +21,6 @@ class BingoItem {
   const BingoItem({
     required this.id,
     required this.text,
-    this.emoji = '👀',
     this.seasons = const {},
   });
 
@@ -33,14 +31,12 @@ class BingoItem {
     return BingoItem(
       id: id,
       text: text,
-      emoji: readString(json, 'emoji', fallback: '👀'),
       seasons: readSeasons(json, 'seasons'),
     );
   }
 
   final String id;
   final LocalizedText text;
-  final String emoji;
 
   /// Empty means all year.
   final Set<Season> seasons;
@@ -154,7 +150,6 @@ class GoodNewsItem {
     this.source = '',
     this.url = '',
     this.date,
-    this.emoji = '🌟',
     this.sample = false,
   });
 
@@ -171,7 +166,6 @@ class GoodNewsItem {
       source: readString(json, 'source'),
       url: (uri != null && uri.scheme == 'https') ? rawUrl : '',
       date: DateTime.tryParse(readString(json, 'date')),
-      emoji: readString(json, 'emoji', fallback: '🌟'),
       sample: readBool(json, 'sample'),
     );
   }
@@ -182,7 +176,6 @@ class GoodNewsItem {
   final String source;
   final String url;
   final DateTime? date;
-  final String emoji;
 
   /// True for placeholder items shipped before the pipeline ran.
   final bool sample;

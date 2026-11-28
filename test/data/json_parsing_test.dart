@@ -177,7 +177,7 @@ void main() {
 
     test('missions, bingo, phrases and news skip incomplete items', () {
       expect(Mission.fromJson({'id': 'm'}), isNull);
-      expect(Mission.fromJson({'id': 'm', 'text': 'Smile'})?.emoji, '✨');
+      expect(Mission.fromJson({'id': 'm', 'text': 'Smile'})?.text.en, 'Smile');
       expect(BingoItem.fromJson({'text': 'x'}), isNull);
       expect(Phrase.fromJson({'id': 'p', 'phrase': 'Servus'}), isNull);
       final news = GoodNewsItem.fromJson({

@@ -4,40 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../../../core/links.dart';
 import '../../../core/sun.dart';
-import '../../../core/theme.dart';
-import '../../../core/widgets/common_widgets.dart';
+import '../../../core/widgets/glimga_widgets.dart';
 import '../../../data/models/common.dart';
 import '../../../l10n/app_strings.dart';
+import '../../../theme/glimga_icons.dart';
+import '../../../theme/glimga_theme.dart';
 import '../engine/suggestion_models.dart';
-
-String categoryEmoji(String category) => switch (category) {
-      'park' => '🌳',
-      'view' => '🏔️',
-      'museum' => '🖼️',
-      'market' => '🥨',
-      'church' => '⛪',
-      'water' => '🌊',
-      'beergarden' => '🍺',
-      'food' => '🥨',
-      'christmas_market' => '🎄',
-      'kids' => '🧸',
-      'animals' => '🦒',
-      'square' => '⛲',
-      'festival' => '🎉',
-      'ice_skating' => '⛸️',
-      'swimming' => '🏊',
-      'garden' => '🌷',
-      _ => '✨',
-    };
-
-Color categoryTint(String category) => switch (category) {
-      'park' || 'garden' => AppColors.mint,
-      'water' || 'swimming' || 'view' => AppColors.sky,
-      'museum' || 'church' => AppColors.lilac,
-      'christmas_market' || 'ice_skating' => AppColors.rose,
-      'festival' || 'beergarden' => AppColors.butter,
-      _ => AppColors.peach,
-    };
 
 /// "Dry, 4 °C, getting dark → perfect weather for mulled wine & lights".
 String whyNowLine(AppStrings s, SuggestionContext ctx, Suggestion suggestion) {
@@ -52,9 +24,10 @@ String whyNowLine(AppStrings s, SuggestionContext ctx, Suggestion suggestion) {
   return '$weatherBit$darkBit → ${s.reason(suggestion.mainReason)}';
 }
 
-/// One suggestion as a glanceable card. It never scrolls (no nested
-/// scrolling inside the page); long content is clipped with a soft fade and
-/// everything is available in the details sheet ("More info").
+/// One suggestion as a glanceable card (kit "horizontal card" structure:
+/// flat white, 1.5 px border, 12 px radius). It never scrolls inside the
+/// page; long content is clipped with a fade and everything is available in
+/// the details sheet.
 class SuggestionCard extends StatelessWidget {
   const SuggestionCard({
     super.key,
@@ -72,15 +45,13 @@ class SuggestionCard extends StatelessWidget {
   /// Shown only for non-locals; resolved by the stack.
   final PhraseHint? phraseHint;
 
-  /// -100 (left) .. 100 (right) while dragging, for the feedback overlay.
+  /// -100 (left) .. 100 (right) while dragging, for the feedback stamp.
   final int swipeProgress;
 
   @override
   Widget build(BuildContext buildContext) {
     final s = AppStrings(language);
-    final theme = Theme.of(buildContext);
     final sug = suggestion;
-    final tint = categoryTint(sug.category);
     final hint = phraseHint;
     final description = sug.description.resolve(language);
 
@@ -98,24 +69,19 @@ class SuggestionCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _CategoryRow(suggestion: sug, strings: s),
-        const SizedBox(height: 14),
-        Text(sug.title.resolve(language), style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 12),
-        _WhyNowBox(text: whyNowLine(s, context, sug)),
-        const SizedBox(height: 12),
-        _InfoPills(suggestion: sug, strings: s),
+        const SizedBox(height: GlimgaSpace.lg),
+        Text(sug.title.resolve(language), style: GlimgaText.cardTitle),
+        const SizedBox(height: GlimgaSpace.md),
+        InfoTip(text: whyNowLine(s, context, sug)),
+        const SizedBox(height: GlimgaSpace.md),
+        _MetaWrap(suggestion: sug, strings: s),
         if (hint != null) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: GlimgaSpace.md),
           _PhraseBox(hint: hint, language: language),
         ],
         if (description.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(
-            description,
-            style: theme.textTheme.bodyMedium,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-          ),
+          const SizedBox(height: GlimgaSpace.md),
+          Text(description, style: GlimgaText.body, maxLines: 3, overflow: TextOverflow.ellipsis),
         ],
       ],
     );
@@ -125,16 +91,16 @@ class SuggestionCard extends StatelessWidget {
         Expanded(
           child: Stack(
             children: [
-              // Never-scrolling viewport: clips instead of overflowing on
-              // small phones / large text, without stealing vertical drags.
+              // Deliberately non-scrolling viewport: clips instead of
+              // overflowing and never steals vertical drags from the page.
               Positioned.fill(
                 child: SingleChildScrollView(
                   physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+                  padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.lg, GlimgaSpace.sm),
                   child: summary,
                 ),
               ),
-              Positioned(
+              const Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
@@ -145,7 +111,7 @@ class SuggestionCard extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [tint.withValues(alpha: 0), tint],
+                        colors: [Color(0x00FFFFFF), GlimgaColors.surface],
                       ),
                     ),
                   ),
@@ -154,14 +120,17 @@ class SuggestionCard extends StatelessWidget {
             ],
           ),
         ),
+        const ColoredBox(color: GlimgaColors.border, child: SizedBox(height: 1.5, width: double.infinity)),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.lg),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
+            child: GlimgaButton(
+              label: s.moreInfo,
+              icon: GlimgaIcons.info,
+              kind: GlimgaButtonKind.link,
+              expand: false,
               onPressed: openDetails,
-              icon: const Icon(Icons.info_outline_rounded),
-              label: Text(s.moreInfo),
             ),
           ),
         ),
@@ -174,37 +143,30 @@ class SuggestionCard extends StatelessWidget {
       label: sug.title.resolve(language),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: tint,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          boxShadow: const [
-            BoxShadow(color: Color(0x1F000000), blurRadius: 24, offset: Offset(0, 10)),
-          ],
+          color: GlimgaColors.surface,
+          borderRadius: BorderRadius.circular(GlimgaRadius.md),
+          border: Border.all(color: GlimgaColors.border, width: GlimgaSize.cardBorder),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: openDetails,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: body),
-                  if (progress.abs() > 0.05)
-                    Positioned(
-                      top: 16,
-                      left: progress > 0 ? 16 : null,
-                      right: progress < 0 ? 16 : null,
-                      child: Opacity(
-                        opacity: progress.abs().clamp(0.0, 1.0),
-                        child: _SwipeStamp(
-                          label: progress > 0 ? '✓ ${s.illDoIt}' : '${s.nextCard} →',
-                          color: progress > 0 ? AppColors.success : AppColors.blue,
-                        ),
-                      ),
+          borderRadius: BorderRadius.circular(GlimgaRadius.md),
+          child: Stack(
+            children: [
+              Positioned.fill(child: body),
+              if (progress.abs() > 0.05)
+                Positioned(
+                  top: GlimgaSpace.lg,
+                  left: progress > 0 ? GlimgaSpace.lg : null,
+                  right: progress < 0 ? GlimgaSpace.lg : null,
+                  child: Opacity(
+                    opacity: progress.abs().clamp(0.0, 1.0),
+                    child: _SwipeStamp(
+                      label: progress > 0 ? s.illDoIt : s.nextCard,
+                      icon: progress > 0 ? GlimgaIcons.favorite : GlimgaIcons.skipCard,
+                      color: progress > 0 ? GlimgaColors.success : GlimgaColors.ink,
                     ),
-                ],
-              ),
-            ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -248,7 +210,6 @@ class _SuggestionDetailsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings(language);
-    final theme = Theme.of(context);
     final sug = suggestion;
     final hint = phraseHint;
     final description = sug.description.resolve(language);
@@ -258,7 +219,7 @@ class _SuggestionDetailsSheet extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          padding: const EdgeInsets.fromLTRB(GlimgaSpace.xl, 0, GlimgaSpace.xl, GlimgaSpace.xl),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 600),
@@ -267,33 +228,34 @@ class _SuggestionDetailsSheet extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _CategoryRow(suggestion: sug, strings: s),
-                  const SizedBox(height: 14),
-                  Text(sug.title.resolve(language), style: theme.textTheme.headlineSmall),
-                  const SizedBox(height: 12),
-                  _WhyNowBox(text: whyNowLine(s, suggestionContext, sug)),
-                  const SizedBox(height: 12),
-                  _InfoPills(suggestion: sug, strings: s),
+                  const SizedBox(height: GlimgaSpace.lg),
+                  Text(sug.title.resolve(language), style: GlimgaText.title),
+                  const SizedBox(height: GlimgaSpace.lg),
+                  InfoTip(text: whyNowLine(s, suggestionContext, sug)),
+                  const SizedBox(height: GlimgaSpace.lg),
+                  _MetaWrap(suggestion: sug, strings: s),
                   if (description.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Text(description, style: theme.textTheme.bodyLarge),
+                    const SizedBox(height: GlimgaSpace.lg),
+                    Text(description, style: GlimgaText.bodyLarge),
                   ],
                   if (hint != null) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: GlimgaSpace.lg),
                     _PhraseBox(hint: hint, language: language),
                   ],
                   if (!sug.verified) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      'ⓘ ${s.notVerified}',
-                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
-                    ),
+                    const SizedBox(height: GlimgaSpace.md),
+                    MetaRow(icon: GlimgaIcons.info, text: s.notVerified),
                   ],
                   if (sug.muenchenDeUrl.isNotEmpty) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: GlimgaSpace.lg),
                     _MuenchenDeButton(url: sug.muenchenDeUrl, label: s.moreOnMuenchenDe, failed: s.linkFailed),
                   ],
-                  const SizedBox(height: 20),
-                  BigButton(label: s.close, onPressed: () => Navigator.of(context).maybePop()),
+                  const SizedBox(height: GlimgaSpace.xl),
+                  GlimgaButton(
+                    label: s.close,
+                    kind: GlimgaButtonKind.secondary,
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
                 ],
               ),
             ),
@@ -315,20 +277,12 @@ class _CategoryRow extends StatelessWidget {
     final sug = suggestion;
     return Row(
       children: [
-        Container(
-          width: 56,
-          height: 56,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
-          child: ExcludeSemantics(
-            child: Text(categoryEmoji(sug.category), style: const TextStyle(fontSize: 30)),
-          ),
-        ),
-        const SizedBox(width: 14),
+        IconTile(icon: GlimgaIcons.category(sug.category)),
+        const SizedBox(width: GlimgaSpace.md),
         Expanded(
           child: Text(
             [strings.categoryLabel(sug.category), if (sug.area.isNotEmpty) sug.area].join(' · '),
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+            style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft),
           ),
         ),
       ],
@@ -336,27 +290,8 @@ class _CategoryRow extends StatelessWidget {
   }
 }
 
-class _WhyNowBox extends StatelessWidget {
-  const _WhyNowBox({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(AppRadius.chip),
-      ),
-      child: Text('💡 $text', style: Theme.of(context).textTheme.titleSmall),
-    );
-  }
-}
-
-class _InfoPills extends StatelessWidget {
-  const _InfoPills({required this.suggestion, required this.strings});
+class _MetaWrap extends StatelessWidget {
+  const _MetaWrap({required this.suggestion, required this.strings});
 
   final Suggestion suggestion;
   final AppStrings strings;
@@ -368,19 +303,17 @@ class _InfoPills extends StatelessWidget {
     final opens = sug.opensAt;
     final closes = sug.closesAt;
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: GlimgaSpace.lg,
+      runSpacing: GlimgaSpace.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        InfoPill(label: '⏱ ${s.durationLabel(sug.durationMinutes)}'),
-        InfoPill(
-          label: sug.free ? '🎉 ${s.free}' : s.paid,
-          color: sug.free ? AppColors.glimmer : AppColors.surface,
-        ),
-        InfoPill(label: sug.indoor ? '🏠 ${s.indoor}' : '🌤️ ${s.outdoor}'),
+        if (sug.free) GlimmerTag(text: s.free, icon: GlimgaIcons.free) else MetaRow(icon: GlimgaIcons.paid, text: s.paidLabel),
+        MetaRow(icon: GlimgaIcons.duration, text: s.durationLabel(sug.durationMinutes)),
+        MetaRow(icon: sug.indoor ? GlimgaIcons.indoor : GlimgaIcons.outdoor, text: sug.indoor ? s.indoor : s.outdoor),
         if (opens != null)
-          InfoPill(label: '🕙 ${s.opensAt(opens.format())}')
+          MetaRow(icon: GlimgaIcons.clock, text: s.opensAt(opens.format()))
         else if (closes != null && sug.kind == SuggestionKind.event)
-          InfoPill(label: '🕙 ${s.openUntil(closes.format())}'),
+          MetaRow(icon: GlimgaIcons.clock, text: s.openUntil(closes.format())),
       ],
     );
   }
@@ -394,29 +327,36 @@ class _PhraseBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final s = AppStrings(language);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(GlimgaSpace.md),
       decoration: BoxDecoration(
-        color: AppColors.butter,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
-        border: Border.all(color: AppColors.glimmer, width: 2),
+        color: GlimgaColors.glimmerSoft,
+        borderRadius: BorderRadius.circular(GlimgaRadius.sm),
       ),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('🗣️ ${s.bavarianHint}', style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft)),
-          const SizedBox(height: 4),
-          Text.rich(
-            TextSpan(
+          const Icon(GlimgaIcons.speech, size: 22, color: GlimgaColors.ink),
+          const SizedBox(width: GlimgaSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextSpan(text: '„${hint.phrase}“', style: const TextStyle(fontWeight: FontWeight.w800)),
-                TextSpan(text: ' = ${hint.meaning.resolve(language)}'),
+                Text(s.bavarianHint, style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft)),
+                const SizedBox(height: 2),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: '„${hint.phrase}“', style: const TextStyle(fontWeight: FontWeight.w800)),
+                      TextSpan(text: ' = ${hint.meaning.resolve(language)}'),
+                    ],
+                  ),
+                  style: GlimgaText.label,
+                ),
               ],
             ),
-            style: theme.textTheme.titleSmall,
           ),
         ],
       ),
@@ -433,35 +373,37 @@ class _MuenchenDeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton.icon(
+    return GlimgaButton(
+      label: label,
+      icon: GlimgaIcons.openLink,
+      kind: GlimgaButtonKind.secondary,
       onPressed: () async {
-        final messenger = ScaffoldMessenger.maybeOf(context);
         final ok = await openExternalUrl(url);
-        if (!ok) messenger?.showSnackBar(SnackBar(content: Text(failed)));
+        if (!ok && context.mounted) showGlimgaToast(context, failed, icon: GlimgaIcons.info);
       },
-      icon: const Icon(Icons.open_in_new_rounded),
-      label: Text(label),
     );
   }
 }
 
 class _SwipeStamp extends StatelessWidget {
-  const _SwipeStamp({required this.label, required this.color});
+  const _SwipeStamp({required this.label, required this.icon, required this.color});
 
   final String label;
+  final IconData icon;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white),
+      padding: const EdgeInsets.symmetric(horizontal: GlimgaSpace.md, vertical: GlimgaSpace.sm),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(GlimgaRadius.sm)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20, color: GlimgaColors.onInk),
+          const SizedBox(width: GlimgaSpace.xs + 2),
+          Text(label, style: GlimgaText.label.copyWith(color: GlimgaColors.onInk)),
+        ],
       ),
     );
   }

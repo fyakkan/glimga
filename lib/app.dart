@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'core/theme.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/settings/settings_controller.dart';
 import 'features/today/today_screen.dart';
+import 'theme/glimga_theme.dart';
 
 /// Upper bound for system text scaling. Generous (grandparents use large
 /// text), but stops layouts from breaking at extreme values.
@@ -20,7 +20,9 @@ class GlimgaApp extends ConsumerWidget {
     return MaterialApp(
       title: 'Glimga',
       debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(),
+      theme: buildGlimgaTheme(),
+      // Bouncing scroll, no Android stretch/glow, on both platforms.
+      scrollBehavior: const GlimgaScrollBehavior(),
       locale: Locale(settings.language.name),
       supportedLocales: const [Locale('de'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -34,7 +36,7 @@ class GlimgaApp extends ConsumerWidget {
         );
       },
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 350),
+        duration: GlimgaMotion.standard,
         child: settings.onboardingDone
             ? const TodayScreen(key: ValueKey('today'))
             : const OnboardingScreen(key: ValueKey('onboarding')),

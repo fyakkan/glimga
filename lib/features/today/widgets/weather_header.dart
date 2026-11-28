@@ -3,21 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/sun.dart';
-import '../../../core/theme.dart';
-import '../../../core/widgets/common_widgets.dart';
+import '../../../core/widgets/glimga_widgets.dart';
 import '../../../data/weather_repository.dart';
 import '../../../l10n/app_strings.dart';
+import '../../../theme/glimga_icons.dart';
+import '../../../theme/glimga_theme.dart';
 import '../../suggestions/suggestions_controller.dart';
 import '../weather_controller.dart';
 
-/// "Servus! ☀️ 4 °C, dry" plus date and sunset.
+/// Greeting + weather (kit "Good Morning, Friend" structure: big bold
+/// greeting on the page background, no card), then date and sunset.
 class WeatherHeader extends ConsumerWidget {
   const WeatherHeader({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final now = ref.watch(effectiveNowProvider);
     final weather = ref.watch(effectiveWeatherProvider);
     final weatherState = ref.watch(weatherProvider);
@@ -26,14 +27,6 @@ class WeatherHeader extends ConsumerWidget {
 
     final date = _safeFormat(DateFormat.MMMMEEEEd(s.localeName), now);
     final sunsetText = _safeFormat(DateFormat.Hm(s.localeName), sunset);
-
-    final String weatherLine;
-    if (weather == null) {
-      weatherLine = s.weatherLoading;
-    } else {
-      weatherLine = '${s.weatherEmoji(weather.condition, isDay: weather.isDay)} '
-          '${weather.roundedTemp} °C, ${s.weatherWord(weather.condition)}';
-    }
 
     final source = weatherState.result?.source;
     final String? sourceNote = demo.weather != null
@@ -44,35 +37,55 @@ class WeatherHeader extends ConsumerWidget {
             _ => null,
           };
 
-    return AppCard(
-      color: AppColors.butter,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(s.greeting(now), style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 6),
-          Semantics(
-            liveRegion: true,
-            child: Text(weatherLine, style: theme.textTheme.titleLarge),
-          ),
-          const SizedBox(height: 8),
-          InfoPill(label: '📅 $date\n🌇 ${s.sunsetAt(sunsetText)}'),
-          if (sourceNote != null) ...[
-            const SizedBox(height: 8),
-            Text('ⓘ $sourceNote', style: theme.textTheme.bodySmall?.copyWith(color: AppColors.inkSoft)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.greeting(now), style: GlimgaText.headline),
+        const SizedBox(height: GlimgaSpace.md),
+        Semantics(
+          liveRegion: true,
+          child: weather == null
+              ? Text(s.weatherLoading, style: GlimgaText.bodyLarge)
+              : Row(
+                  children: [
+                    IconTile(
+                      icon: GlimgaIcons.weather(weather.condition, isDay: weather.isDay),
+                      size: 44,
+                      background: GlimgaColors.glimmer,
+                    ),
+                    const SizedBox(width: GlimgaSpace.md),
+                    Expanded(
+                      child: Text(
+                        '${weather.roundedTemp} °C, ${s.weatherWord(weather.condition)}',
+                        style: GlimgaText.navTitle,
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+        const SizedBox(height: GlimgaSpace.md),
+        Wrap(
+          spacing: GlimgaSpace.lg,
+          runSpacing: GlimgaSpace.xs,
+          children: [
+            MetaRow(icon: GlimgaIcons.calendar, text: date),
+            MetaRow(icon: GlimgaIcons.sunset, text: s.sunsetAt(sunsetText)),
           ],
-          if (demo.isActive) ...[
-            const SizedBox(height: 12),
-            // A button (not a chip) so the label wraps at large text sizes.
-            BigButton(
-              label: s.demoActive,
-              icon: Icons.science_rounded,
-              outlined: true,
-              onPressed: () => ref.read(demoProvider.notifier).reset(),
-            ),
-          ],
+        ),
+        if (sourceNote != null) ...[
+          const SizedBox(height: GlimgaSpace.sm),
+          MetaRow(icon: GlimgaIcons.info, text: sourceNote),
         ],
-      ),
+        if (demo.isActive) ...[
+          const SizedBox(height: GlimgaSpace.md),
+          GlimgaButton(
+            label: s.demoActive,
+            icon: GlimgaIcons.demo,
+            kind: GlimgaButtonKind.secondary,
+            onPressed: () => ref.read(demoProvider.notifier).reset(),
+          ),
+        ],
+      ],
     );
   }
 

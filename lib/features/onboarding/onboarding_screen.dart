@@ -4,15 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/responsive.dart';
-import '../../core/theme.dart';
-import '../../core/widgets/animations.dart';
-import '../../core/widgets/common_widgets.dart';
+import '../../core/widgets/glimga_widgets.dart';
 import '../../data/models/common.dart';
 import '../../l10n/app_strings.dart';
+import '../../theme/glimga_icons.dart';
+import '../../theme/glimga_theme.dart';
 import '../settings/settings_controller.dart';
 
 /// First launch only: language, "Are you from Munich?", usual company.
-/// One question per step, big tiles, no typing.
+/// Kit walkthrough structure: wordmark top-left, big display question,
+/// body text, step dots and one full-width call to action.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -31,10 +32,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       setState(() => _step++);
     } else {
       unawaited(
-        ref.read(settingsProvider.notifier).completeOnboarding(
-              isLocal: _isLocal ?? false,
-              company: _company,
-            ),
+        ref.read(settingsProvider.notifier).completeOnboarding(isLocal: _isLocal ?? false, company: _company),
       );
     }
   }
@@ -67,28 +65,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            const ResponsiveCenter(
+              maxWidth: 560,
+              child: SizedBox(
+                height: 64,
+                child: Align(alignment: Alignment.centerLeft, child: GlimgaWordmark()),
+              ),
+            ),
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(vertical: context.sectionGap),
+                padding: EdgeInsets.only(top: GlimgaSpace.lg, bottom: context.sectionGap),
                 child: ResponsiveCenter(
                   maxWidth: 560,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _StepDots(step: _step, total: _steps),
-                      SizedBox(height: context.sectionGap),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 260),
-                        transitionBuilder: (child, animation) => FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(animation),
-                            child: child,
-                          ),
-                        ),
-                        child: KeyedSubtree(key: ValueKey(_step), child: page),
+                  child: AnimatedSwitcher(
+                    duration: GlimgaMotion.standard,
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: Tween(begin: const Offset(0.04, 0), end: Offset.zero).animate(animation),
+                        child: child,
                       ),
-                    ],
+                    ),
+                    child: KeyedSubtree(key: ValueKey(_step), child: page),
                   ),
                 ),
               ),
@@ -96,20 +94,30 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ResponsiveCenter(
               maxWidth: 560,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 16, top: 8),
-                child: Row(
+                padding: const EdgeInsets.only(top: GlimgaSpace.md, bottom: GlimgaSpace.lg),
+                child: Column(
                   children: [
-                    if (_step > 0) ...[
-                      Expanded(child: BigButton(label: s.back, outlined: true, onPressed: _back)),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      flex: 2,
-                      child: BigButton(
-                        label: isLast ? s.letsGo : s.next,
-                        icon: isLast ? Icons.auto_awesome_rounded : Icons.arrow_forward_rounded,
-                        onPressed: canContinue ? _next : null,
-                      ),
+                    StepDots(step: _step, total: _steps),
+                    const SizedBox(height: GlimgaSpace.xl),
+                    Row(
+                      children: [
+                        if (_step > 0) ...[
+                          GlimgaButton(
+                            label: s.back,
+                            kind: GlimgaButtonKind.link,
+                            expand: false,
+                            onPressed: _back,
+                          ),
+                          const SizedBox(width: GlimgaSpace.lg),
+                        ],
+                        Expanded(
+                          child: GlimgaButton(
+                            label: isLast ? s.letsGo : s.next,
+                            icon: isLast ? GlimgaIcons.sparkle : GlimgaIcons.next,
+                            onPressed: canContinue ? _next : null,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -122,32 +130,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 }
 
-class _StepDots extends StatelessWidget {
-  const _StepDots({required this.step, required this.total});
+class _StepHeader extends StatelessWidget {
+  const _StepHeader({required this.title, this.body});
 
-  final int step;
-  final int total;
+  final String title;
+  final String? body;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: '${step + 1} / $total',
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (var i = 0; i < total; i++)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.symmetric(horizontal: 5),
-              width: i == step ? 32 : 12,
-              height: 12,
-              decoration: BoxDecoration(
-                color: i <= step ? AppColors.primary : AppColors.outline,
-                borderRadius: BorderRadius.circular(6),
-              ),
-            ),
+    final b = body;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(title, style: GlimgaText.display)),
+        if (b != null) ...[
+          const SizedBox(height: GlimgaSpace.lg),
+          Text(b, style: GlimgaText.bodyLarge),
         ],
-      ),
+        const SizedBox(height: GlimgaSpace.xxl),
+      ],
     );
   }
 }
@@ -161,35 +162,20 @@ class _LanguageStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FadeSlideIn(
-          child: Text(
-            'Glimga ✨',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.displaySmall?.copyWith(color: AppColors.primary),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(s.tagline, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-        const SizedBox(height: 28),
-        Text(s.welcomeTitle, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 6),
-        Text(s.welcomeBody, style: theme.textTheme.bodyLarge),
-        const SizedBox(height: 24),
-        Text(s.chooseLanguage, style: theme.textTheme.titleLarge),
-        const SizedBox(height: 12),
-        ChoiceTile(
-          emoji: '🥨',
+        _StepHeader(title: s.welcomeTitle, body: '${s.tagline} ${s.welcomeBody}'),
+        SectionTitle(s.chooseLanguage, style: GlimgaText.navTitle),
+        GlimgaChoiceTile(
+          icon: GlimgaIcons.language,
           label: 'Deutsch',
           selected: selected == AppLanguage.de,
           onTap: () => onSelect(AppLanguage.de),
         ),
-        const SizedBox(height: 12),
-        ChoiceTile(
-          emoji: '🌍',
+        const SizedBox(height: GlimgaSpace.md),
+        GlimgaChoiceTile(
+          icon: GlimgaIcons.language,
           label: 'English',
           selected: selected == AppLanguage.en,
           onTap: () => onSelect(AppLanguage.en),
@@ -208,23 +194,19 @@ class _LocalStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('🏔️', textAlign: TextAlign.center, style: TextStyle(fontSize: 64)),
-        const SizedBox(height: 12),
-        Text(s.fromMunichQuestion, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 20),
-        ChoiceTile(
-          emoji: '🥨',
+        _StepHeader(title: s.fromMunichQuestion),
+        GlimgaChoiceTile(
+          icon: GlimgaIcons.local,
           label: s.fromMunichYes,
           selected: selected == true,
           onTap: () => onSelect(true),
         ),
-        const SizedBox(height: 12),
-        ChoiceTile(
-          emoji: '🗺️',
+        const SizedBox(height: GlimgaSpace.md),
+        GlimgaChoiceTile(
+          icon: GlimgaIcons.visitor,
           label: s.fromMunichNo,
           subtitle: s.fromMunichHint,
           selected: selected == false,
@@ -244,22 +226,18 @@ class _CompanyStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(s.companyQuestion, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 6),
-        Text(s.companyHint, style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.inkSoft)),
-        const SizedBox(height: 20),
+        _StepHeader(title: s.companyQuestion, body: s.companyHint),
         for (final c in Company.values) ...[
-          ChoiceTile(
-            emoji: s.companyEmoji(c),
+          GlimgaChoiceTile(
+            icon: GlimgaIcons.company(c),
             label: s.company(c),
             selected: selected == c,
             onTap: () => onSelect(c),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: GlimgaSpace.md),
         ],
       ],
     );

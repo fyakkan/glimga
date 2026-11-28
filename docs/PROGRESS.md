@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (end of Phase 1).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 1.5 UI reskin).
 
 ## Checklist
 
@@ -8,6 +8,7 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (end of Ph
 - [x] Theme + responsive layout + onboarding + prefs
 - [x] Today screen + weather (Open-Meteo, 5 s timeout, cache, demo fallback)
 - [x] Suggestion engine + swipe + filters + demo switch
+- [x] UI reskin (Phase 1.5): Glimga theme tokens, iOS-style interactions, no emoji
 - [ ] Smile unlock (camera + ML Kit + Skip path)
 - [ ] Bingo of the day
 - [ ] Event of the day
@@ -45,6 +46,21 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (end of Ph
   sheet), Next / "I'll do it" visible without scrolling on phones, header moves to the right column on
   tablets, demo-mode banner wraps instead of truncating.
 
+## Done (Phase 1.5 – UI reskin)
+
+- Tokens in `lib/theme/glimga_theme.dart` (cream / navy / amber glimmer / teal, all pairs AA-checked),
+  Figtree bundled (OFL) instead of Nunito, Material Symbols Rounded icons (`glimga_icons.dart`).
+- Structure from the community UI kit (walkthrough, home, profile frames): big left-aligned display
+  titles, flat 1.5 px bordered cards (radius 12), dark info box for "why now", underlined tabs,
+  hairline separators, pill primary CTA.
+- iOS-style on both platforms: `GlimgaScrollBehavior` (bounce, no stretch/glow), no ripple anywhere,
+  `GlimgaPressable` dim/scale feedback, Cupertino page transitions, CupertinoSwitch, iOS-style
+  pull-to-refresh and activity indicator. Haptic selection click on main buttons.
+- All emoji removed from lib/ and assets/ (incl. `emoji` fields in missions/bingo/news JSON and
+  models); `test/no_emoji_test.dart` guards it. 80 tests.
+- Verified on phone + tablet emulators: bounce at the bottom (springs back), press dims without
+  ripple, card swipe still works, buttons visible without scrolling on phone and tablet landscape.
+
 ## In progress
 
 - Nothing.
@@ -63,6 +79,10 @@ Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summ
 - Sunset is computed for Munich assuming the device runs on Berlin time.
 - Not yet tested on a real Android phone (none connected during Phase 1) or on an iOS simulator/device.
 - Default Flutter launcher icon + splash screen still in place (polish pass).
-- "Outdoors" pill always uses the 🌤️ emoji regardless of weather (cosmetic).
+- Reskin deviations from the kit (intentional): no bottom nav / tabs (features don't exist yet), no
+  avatar illustration on Settings, both Today action buttons use radius 12 (kit mixes pill and 12),
+  body text min 16 instead of the kit's 12–14 px labels, display title 40 instead of 56 (1.3x text).
+- Global always-scrollable bouncing physics means short bottom sheets bounce instead of
+  drag-dismissing from the content area (handle, barrier and Close button still dismiss).
 - `adb input swipe` in quick succession produces "inconsistent event" drops on the emulator – a test
   harness artefact, not an app bug; use single gestures when scripting device checks.

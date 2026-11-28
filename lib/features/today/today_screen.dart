@@ -1,12 +1,15 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/responsive.dart';
-import '../../core/theme.dart';
-import '../../core/widgets/animations.dart';
+import '../../core/widgets/glimga_pressable.dart';
+import '../../core/widgets/glimga_widgets.dart';
 import '../../l10n/app_strings.dart';
+import '../../theme/glimga_icons.dart';
+import '../../theme/glimga_theme.dart';
 import '../settings/settings_screen.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
@@ -17,7 +20,8 @@ import 'widgets/more_today.dart';
 import 'widgets/weather_header.dart';
 
 /// Home screen: greeting + weather, one-at-a-time suggestions, filters and
-/// entry points for the daily extras.
+/// entry points for the daily extras. No bottom navigation (no other tabs
+/// exist yet).
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
@@ -52,76 +56,79 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
   Widget build(BuildContext context) {
     final size = context.windowSize;
     final gap = context.sectionGap;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
 
     return Scaffold(
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: _refresh,
-          color: AppColors.primary,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = size != WindowSize.compact;
-              final viewHeight = constraints.maxHeight;
-              // The card should feel big but leave room for the buttons.
-              // Wide: the left column holds only the card + buttons, so the
-              // card can use almost the full height (buttons stay visible).
-              final cardHeight = wide
-                  ? (viewHeight - 240).clamp(360.0, 640.0)
-                  : (viewHeight * 0.5).clamp(340.0, 520.0);
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = size != WindowSize.compact;
+            final viewHeight = constraints.maxHeight;
+            // Keep Next / "I'll do it" visible without scrolling: on phones
+            // the header sits above the card, on tablets it moves to the
+            // right column so the card can use almost the full height.
+            final cardHeight = wide
+                ? (viewHeight - 240).clamp(360.0, 640.0)
+                : (viewHeight - 400 * textScale.clamp(1.0, 1.3)).clamp(320.0, 520.0);
 
-              final header = _TopBar(onSettings: () => _openSettings(context));
-              final stack = SuggestionStack(height: cardHeight);
+            final stack = SuggestionStack(height: cardHeight);
 
-              final Widget body = wide
-                  ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 6,
-                          child: FadeSlideIn(child: stack),
+            final Widget body = wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 6, child: FadeSlideIn(child: stack)),
+                      SizedBox(width: context.gutter * 1.5),
+                      const Expanded(
+                        flex: 5,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            FadeSlideIn(delay: Duration(milliseconds: 60), child: WeatherHeader()),
+                            Separator(),
+                            FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
+                            Separator(),
+                            MoreToday(),
+                          ],
                         ),
-                        SizedBox(width: gap),
-                        Expanded(
-                          flex: 5,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              const FadeSlideIn(delay: Duration(milliseconds: 80), child: WeatherHeader()),
-                              SizedBox(height: gap),
-                              const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
-                              SizedBox(height: gap),
-                              const MoreToday(),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const FadeSlideIn(child: WeatherHeader()),
-                        SizedBox(height: gap),
-                        FadeSlideIn(delay: const Duration(milliseconds: 80), child: stack),
-                        SizedBox(height: gap),
-                        const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
-                        SizedBox(height: gap),
-                        const MoreToday(),
-                      ],
-                    );
-
-              return SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.only(bottom: gap * 2),
-                child: ResponsiveCenter(
-                  maxWidth: wide ? 1200 : 640,
-                  child: Column(
+                      ),
+                    ],
+                  )
+                : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [header, SizedBox(height: gap / 2), body],
+                    children: [
+                      const FadeSlideIn(child: WeatherHeader()),
+                      SizedBox(height: gap),
+                      FadeSlideIn(delay: const Duration(milliseconds: 60), child: stack),
+                      const Separator(),
+                      const FadeSlideIn(delay: Duration(milliseconds: 120), child: FiltersPanel()),
+                      const Separator(),
+                      const MoreToday(),
+                    ],
+                  );
+
+            return CustomScrollView(
+              slivers: [
+                CupertinoSliverRefreshControl(onRefresh: _refresh),
+                SliverToBoxAdapter(
+                  child: ResponsiveCenter(
+                    maxWidth: wide ? 1200 : 640,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: gap * 2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _TopBar(onSettings: () => _openSettings(context)),
+                          const SizedBox(height: GlimgaSpace.sm),
+                          body,
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              );
-            },
-          ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -144,37 +151,19 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
+    return SizedBox(
+      height: 64,
       child: Row(
         children: [
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              // Long-press the logo for the hidden demo switch.
-              child: GestureDetector(
-                onLongPress: () => unawaited(showDemoSheet(context)),
-                child: Semantics(
-                  label: s.appName,
-                  header: true,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      'Glimga ✨',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.primary),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+          // Long-press the wordmark for the hidden demo switch.
+          GlimgaPressable(
+            onLongPress: () => unawaited(showDemoSheet(context)),
+            semanticLabel: s.appName,
+            scale: false,
+            child: const Align(alignment: Alignment.centerLeft, child: GlimgaWordmark()),
           ),
-          IconButton(
-            tooltip: s.settings,
-            iconSize: 30,
-            style: IconButton.styleFrom(minimumSize: const Size(56, 56)),
-            onPressed: onSettings,
-            icon: const Icon(Icons.settings_rounded),
-          ),
+          const Spacer(),
+          GlimgaIconButton(icon: GlimgaIcons.settings, label: s.settings, onPressed: onSettings),
         ],
       ),
     );

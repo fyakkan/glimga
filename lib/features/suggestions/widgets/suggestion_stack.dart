@@ -5,12 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme.dart';
-import '../../../core/widgets/common_widgets.dart';
+import '../../../core/widgets/glimga_widgets.dart';
 import '../../../data/models/common.dart';
 import '../../../data/models/content_items.dart';
 import '../../../data/providers.dart';
 import '../../../l10n/app_strings.dart';
+import '../../../theme/glimga_icons.dart';
+import '../../../theme/glimga_theme.dart';
 import '../../settings/settings_controller.dart';
 import '../engine/suggestion_models.dart';
 import '../suggestions_controller.dart';
@@ -51,21 +52,29 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> {
 
     final Widget content = switch (async) {
       AsyncData(:final value) => _buildStack(context, s, value),
-      AsyncError() => MessageView(
-          emoji: '🙈',
-          title: s.errorTitle,
-          body: s.errorBody,
-          actionLabel: s.retry,
-          onAction: () => ref.invalidate(contentProvider),
+      AsyncError() => SizedBox(
+          height: widget.height,
+          child: MessageView(
+            icon: GlimgaIcons.error,
+            title: s.errorTitle,
+            body: s.errorBody,
+            actionLabel: s.retry,
+            onAction: () => ref.invalidate(contentProvider),
+          ),
         ),
       _ => SizedBox(height: widget.height, child: const LoadingView()),
     };
 
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
+      duration: GlimgaMotion.standard,
       child: KeyedSubtree(key: ValueKey(async.runtimeType), child: content),
     );
   }
+
+  Widget _stateCard(Widget child) => SizedBox(
+        height: widget.height,
+        child: GlimgaCard(child: child),
+      );
 
   Widget _buildStack(BuildContext context, AppStrings s, SuggestionResult result) {
     final suggestions = result.suggestions;
@@ -77,48 +86,40 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> {
     }
 
     if (suggestions.isEmpty) {
-      return SizedBox(
-        height: widget.height,
-        child: AppCard(
-          color: AppColors.peach,
-          child: MessageView(
-            emoji: '🌙',
-            title: s.emptyTitle,
-            body: s.emptyBody,
-            actionLabel: s.resetFilters,
-            onAction: () => ref.read(filtersProvider.notifier).reset(),
-          ),
+      return _stateCard(
+        MessageView(
+          icon: GlimgaIcons.empty,
+          title: s.emptyTitle,
+          body: s.emptyBody,
+          actionLabel: s.resetFilters,
+          onAction: () => ref.read(filtersProvider.notifier).reset(),
         ),
       );
     }
 
     if (_finished) {
-      return SizedBox(
-        height: widget.height,
-        child: AppCard(
-          color: AppColors.butter,
-          child: MessageView(
-            emoji: '🎉',
-            title: s.stackEndTitle,
-            body: s.stackEndBody,
-            actionLabel: s.startOver,
-            onAction: _restart,
-          ),
+      return _stateCard(
+        MessageView(
+          icon: GlimgaIcons.done,
+          title: s.stackEndTitle,
+          body: s.stackEndBody,
+          actionLabel: s.startOver,
+          onAction: _restart,
         ),
       );
     }
 
     final settings = ref.watch(settingsProvider);
-    final phrases = ref.watch(contentProvider).value?.phrases ?? const <Phrase>[];
+    final phraseList = ref.watch(contentProvider).value?.phrases ?? const <Phrase>[];
     final language = settings.language;
 
     PhraseHint? hintFor(Suggestion sug) {
       if (!settings.showPhraseHints) return null;
       final own = sug.phraseHint;
       if (own != null) return own;
-      if (phrases.isEmpty) return null;
-      final index = sug.id.codeUnits.fold<int>(0, (a, b) => a + b) % phrases.length;
-      return phrases[index].asHint;
+      if (phraseList.isEmpty) return null;
+      final index = sug.id.codeUnits.fold<int>(0, (a, b) => a + b) % phraseList.length;
+      return phraseList[index].asHint;
     }
 
     final count = suggestions.length;
@@ -134,15 +135,13 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> {
             numberOfCardsDisplayed: math.min(3, count),
             isLoop: false,
             allowedSwipeDirection: const AllowedSwipeDirection.only(left: true, right: true),
-            backCardOffset: const Offset(0, 22),
-            scale: 0.94,
-            padding: const EdgeInsets.only(bottom: 28),
+            backCardOffset: const Offset(0, 14),
+            scale: 0.95,
+            padding: const EdgeInsets.only(bottom: 20),
             onSwipe: (previousIndex, currentIndex, direction) {
               if (previousIndex >= 0 && previousIndex < count && direction == CardSwiperDirection.right) {
                 unawaited(ref.read(savedProvider.notifier).save(suggestions[previousIndex].id));
-                ScaffoldMessenger.maybeOf(context)
-                  ?..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(content: Text(s.savedSnack), duration: const Duration(seconds: 2)));
+                showGlimgaToast(context, s.savedSnack, icon: GlimgaIcons.favorite);
               }
               return true;
             },
@@ -162,28 +161,28 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> {
             },
           ),
         ),
-        const SizedBox(height: 4),
         Text(
           s.swipeHint,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft),
+          style: GlimgaText.body.copyWith(color: GlimgaColors.inkSoft),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: GlimgaSpace.md),
         Row(
           children: [
             Expanded(
-              child: BigButton(
+              child: GlimgaButton(
                 label: s.nextCard,
-                icon: Icons.arrow_back_rounded,
-                outlined: true,
+                icon: GlimgaIcons.skipCard,
+                kind: GlimgaButtonKind.secondary,
                 onPressed: () => _controller.swipe(CardSwiperDirection.left),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: GlimgaSpace.md),
             Expanded(
-              child: BigButton(
+              child: GlimgaButton(
                 label: s.illDoIt,
-                icon: Icons.favorite_rounded,
+                icon: GlimgaIcons.favorite,
+                pill: false,
                 onPressed: () => _controller.swipe(CardSwiperDirection.right),
               ),
             ),

@@ -31,7 +31,7 @@ class AppStrings {
       );
   String get retry => _t('Nochmal versuchen', 'Try again');
   String get loading => _t('Einen Moment …', 'Just a moment …');
-  String get comingSoon => _t('Kommt bald ✨', 'Coming soon ✨');
+  String get comingSoon => _t('Kommt bald', 'Coming soon');
   String get soonBadge => _t('Bald', 'Soon');
   String get close => _t('Schließen', 'Close');
   String get back => _t('Zurück', 'Back');
@@ -45,7 +45,7 @@ class AppStrings {
       );
 
   // ---------- Onboarding ----------
-  String get welcomeTitle => _t('Servus! 👋', 'Servus! 👋');
+  String get welcomeTitle => _t('Servus!', 'Servus!');
   String get welcomeBody => _t(
         'Glimga sagt dir jeden Tag, was du in München Schönes machen kannst.',
         'Every day, Glimga tells you one nice thing to do in Munich.',
@@ -73,13 +73,6 @@ class AppStrings {
         Company.friends => _t('Mit Freunden', 'With friends'),
         Company.partner => _t('Zu zweit', 'With my partner'),
         Company.grandparents => _t('Mit Oma & Opa', 'With grandparents'),
-      };
-  String companyEmoji(Company c) => switch (c) {
-        Company.alone => '🧍',
-        Company.kids => '🧒',
-        Company.friends => '👯',
-        Company.partner => '💑',
-        Company.grandparents => '👵',
       };
 
   // ---------- Today ----------
@@ -110,18 +103,6 @@ class AppStrings {
         WeatherCondition.unknown => _t('trocken', 'dry'),
       };
 
-  String weatherEmoji(WeatherCondition c, {bool isDay = true}) => switch (c) {
-        WeatherCondition.clear => isDay ? '☀️' : '🌙',
-        WeatherCondition.partlyCloudy => isDay ? '🌤️' : '☁️',
-        WeatherCondition.cloudy => '☁️',
-        WeatherCondition.fog => '🌫️',
-        WeatherCondition.drizzle => '🌦️',
-        WeatherCondition.rain => '🌧️',
-        WeatherCondition.snow => '❄️',
-        WeatherCondition.thunderstorm => '⛈️',
-        WeatherCondition.unknown => '🌤️',
-      };
-
   String get gettingDark => _t('bald dunkel', 'getting dark');
   String get alreadyDark => _t('schon dunkel', 'dark already');
 
@@ -140,6 +121,7 @@ class AppStrings {
   // ---------- Suggestion card ----------
   String get free => _t('Kostenlos', 'Free');
   String get paid => '€';
+  String get paidLabel => _t('Mit Eintritt', 'Paid entry');
   String get indoor => _t('Drinnen', 'Indoors');
   String get outdoor => _t('Draußen', 'Outdoors');
   String durationLabel(int minutes) {
@@ -163,14 +145,14 @@ class AppStrings {
       _t('Wische nach rechts zum Merken, links für den nächsten.', 'Swipe right to save, left for the next one.');
   String get nextCard => _t('Nächster', 'Next');
   String get illDoIt => _t('Mach ich!', "I'll do it!");
-  String get savedSnack => _t('Gemerkt! Viel Spaß ✨', 'Saved! Have fun ✨');
+  String get savedSnack => _t('Gemerkt! Viel Spaß.', 'Saved! Have fun.');
   String get stackEndTitle => _t("Das war's für jetzt!", "That's all for now!");
   String get stackEndBody => _t(
         'Du hast alle Vorschläge gesehen. Nochmal von vorn?',
         "You've seen every idea for right now. Start again?",
       );
   String get startOver => _t('Von vorn', 'Start over');
-  String get emptyTitle => _t('Gerade passt nichts 🤔', 'Nothing fits right now 🤔');
+  String get emptyTitle => _t('Gerade passt nichts', 'Nothing fits right now');
   String get emptyBody => _t(
         'Probier andere Filter – oder ruh dich aus für morgen.',
         'Try other filters – or rest up for tomorrow.',
@@ -221,7 +203,7 @@ class AppStrings {
   // ---------- More today ----------
   String get moreToday => _t('Noch mehr für heute', 'More for today');
   String get smileButton =>
-      _t('😊 Lächle für die Überraschung des Tages', "😊 Smile for today's surprise");
+      _t('Lächle für die Überraschung des Tages', "Smile for today's surprise");
   String get smileSub => _t('Bingo & Event des Tages', 'Bingo & event of the day');
   String get missionTitle => _t('Mini-Mission', 'Tiny mission');
   String get missionSub => _t('Eine kleine gute Tat', 'One small good deed');
@@ -239,13 +221,13 @@ class AppStrings {
   String get demoWeather => _t('Wetter', 'Weather');
   String get demoDate => _t('Datum', 'Date');
   String get demoLive => _t('Echt', 'Live');
-  String get demoSun => _t('☀️ Sonne', '☀️ Sun');
-  String get demoRain => _t('🌧️ Regen', '🌧️ Rain');
-  String get demoSnow => _t('❄️ Schnee', '❄️ Snow');
+  String get demoSun => _t('Sonne', 'Sun');
+  String get demoRain => _t('Regen', 'Rain');
+  String get demoSnow => _t('Schnee', 'Snow');
   String get demoToday => _t('Heute', 'Today');
-  String get demoSummer => _t('☀️ Sommer', '☀️ Summer');
-  String get demoChristmas => _t('🎄 Advent', '🎄 Christmas');
-  String get demoEvening => _t('🌆 Abend', '🌆 Evening');
+  String get demoSummer => _t('Sommer', 'Summer');
+  String get demoChristmas => _t('Advent', 'Christmas');
+  String get demoEvening => _t('Abend', 'Evening');
   String get demoTime => _t('Uhrzeit', 'Time');
   String get demoNow => _t('Jetzt', 'Now');
   String get demoReset => _t('Alles zurücksetzen', 'Reset everything');

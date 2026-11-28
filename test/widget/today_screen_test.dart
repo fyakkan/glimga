@@ -87,7 +87,7 @@ void main() {
       await _pumpApp(tester, size: entry.value);
 
       expect(find.byType(TodayScreen), findsOneWidget);
-      expect(find.text('Glimga ✨'), findsOneWidget);
+      expect(find.text('Glimga'), findsOneWidget);
       expect(find.byType(SuggestionCard), findsWidgets);
       expect(find.textContaining('3 °C'), findsWidgets);
       expect(find.text("I'll do it!"), findsOneWidget);

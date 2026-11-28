@@ -53,7 +53,18 @@ overflow. Primary demo device: a real Android phone.
    `Co-Authored-By: Claude` trailer or any "Generated with Claude Code" line to commits or PRs.
    `.claude/settings.json` sets `{"includeCoAuthoredBy": false}`. After committing, check with
    `git log -1 --format=%B`.
-7. Small commits with clear messages (`feat:` / `fix:` / `chore:` / `test:` / `docs:`).
+7. **No emoji anywhere in the app or data.** Meaning is carried by icons (Material Symbols
+   Rounded via `lib/theme/glimga_icons.dart`, one set only) or plain words.
+   `test/no_emoji_test.dart` scans `lib/` and `assets/` and fails on any emoji.
+8. **UI only through theme tokens** (`lib/theme/glimga_theme.dart`): colours, text styles, spacing,
+   radii. No hard-coded colours or sizes in screens. Keep AA contrast (4.5:1 text, 3:1 large
+   text/icons); amber `glimmer` is a fill only, never text/icons on cream.
+9. **iOS-style interaction on both platforms:** bouncing scroll and no stretch/glow
+   (`GlimgaScrollBehavior`; never override `physics` except the deliberately non-scrolling card
+   body), no ripple/splash/highlight anywhere, press feedback via `GlimgaPressable` (dim to 0.6,
+   scale 0.97, 100 ms), Cupertino page transitions. `ThemeData.platform` is never faked.
+   Tap targets >= 48 dp, body text >= 16 sp.
+10. Small commits with clear messages (`feat:` / `fix:` / `chore:` / `test:` / `docs:`).
    One person coding → `main`; two people → short-lived branches (`feat/smile-unlock`), merge often,
    pull before you start.
 
@@ -63,7 +74,9 @@ overflow. Primary demo device: a real Android phone.
 lib/
   main.dart                 # error handlers, prefs, fonts, ProviderScope
   app.dart                  # MaterialApp, theme, locale, onboarding vs. Today
-  core/                     # theme, responsive helper, json readers, sun times, widgets, links
+  theme/                    # glimga_theme.dart (tokens, ThemeData, scroll behaviour), glimga_icons.dart
+  core/                     # responsive helper, json readers, sun times, widgets (GlimgaPressable,
+                            # GlimgaButton/Card/Chip/...), links
   data/                     # models/, app_prefs, content + weather repositories, providers
   features/
     onboarding/             # first launch: language, local?, company
@@ -74,7 +87,7 @@ lib/
   l10n/app_strings.dart     # all UI strings, de + en (hand-written, no codegen)
 assets/data/*.json          # places, events, missions, bingo_items, phrases, walks,
                             # demo_weather, good_news
-assets/google_fonts/        # bundled Nunito TTFs (+ OFL) – no runtime font fetching
+assets/google_fonts/        # bundled Figtree TTFs (+ OFL) – no runtime font fetching
 tools/news_pipeline/        # Python, offline, NOT part of the app
 test/                       # unit + widget tests
 docs/PROGRESS.md            # handoff status
@@ -90,12 +103,15 @@ docs/PROGRESS.md            # handoff status
 - **Sunset** is computed offline (NOAA approximation, `core/sun.dart`) so demo dates work too.
 - **Weather:** cached result shown instantly, Open-Meteo refreshed in the background (5 s timeout),
   fallback cache → `demo_weather.json` → built-in constant. Never blocks the UI.
-- **Hidden demo switch:** long-press the "Glimga ✨" logo → simulate weather (sun/rain/snow), date
+- **Hidden demo switch:** long-press the "Glimga" wordmark → simulate weather (sun/rain/snow), date
   (summer/Christmas) and evening (45 min before sunset).
 - **Content rules:** `events.json` items stay `"verified": false` until a human checks real 2026
   dates. `muenchen_de_url` stays empty unless a human confirmed the URL (only https *.muenchen.de is
   accepted by the parser). Place opening hours are conservative approximations.
 - **Strings:** add new UI text to `lib/l10n/app_strings.dart` in both languages.
+- **Design:** structure (spacing scale, radii, type hierarchy, flat bordered cards, dark info box,
+  underlined tabs) follows a community UI kit; colours, wordmark and copy are Glimga's own. Font is
+  Figtree (OFL), an open stand-in for the kit's commercial Apercu. No kit logos or illustrations.
 
 ## How to run
 
