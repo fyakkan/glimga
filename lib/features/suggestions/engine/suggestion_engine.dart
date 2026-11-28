@@ -48,37 +48,69 @@ class SuggestionEngine {
     );
   }
 
-  Suggestion? _evaluate(_Candidate c, SuggestionContext ctx) {
+  /// The card for one saved place or event, also when it would not be
+  /// suggested right now (closed, weather, filters): same title, timing
+  /// and photo (own, else the deterministic Munich view for its id).
+  Suggestion? describe({Place? place, CityEvent? event, required SuggestionContext context}) {
+    final candidate = place != null
+        ? _Candidate.fromPlace(place)
+        : (event != null ? _Candidate.fromEvent(event) : null);
+    if (candidate == null) return null;
+    final s = _evaluate(candidate, context, hardFilters: false);
+    if (s == null) return null;
+    return assignFallbackPhotos(
+      [s],
+      photoOf: (x) => x.photo,
+      idOf: (x) => x.id,
+      withPhoto: (x, photo) => x.withPhoto(photo),
+    ).first;
+  }
+
+  Suggestion? _evaluate(_Candidate c, SuggestionContext ctx, {bool hardFilters = true}) {
+    // Today's hours (Sunday hours, Christmas Eve, a single closed day...).
+    final hours = c.hours.on(ctx.now);
+    if (hardFilters && _filteredOut(c, ctx, hours)) return null;
+
+    // ---------- Scoring ----------
+    return _score(c, ctx, hours);
+  }
+
+  /// Hard filters: true when [c] must not be suggested right now.
+  bool _filteredOut(_Candidate c, SuggestionContext ctx, OpeningHours hours) {
+    final condition = ctx.weather.condition;
+    final filters = ctx.filters;
+    final daylight = ctx.daylight;
+    if (c.seasons.isNotEmpty && !c.seasons.contains(ctx.season)) return true;
+    if (hours.isClosedOn(ctx.now)) return true;
+    final minutesLeft = hours.minutesUntilClose(ctx.now);
+    if (minutesLeft != null) {
+      final needed = c.durationMinutes < 45 ? c.durationMinutes : 45;
+      if (minutesLeft < needed) return true;
+    }
+    // Rain or snow: indoor only.
+    if (!c.indoor && (condition.isWet || condition.isSnow)) return true;
+    // After dark: outdoor only if it is nice in the dark (markets, squares).
+    if (!c.indoor && daylight == DaylightPhase.dark && !c.goodAfterDark) {
+      return true;
+    }
+    if (c.durationMinutes > filters.time.maxDurationMinutes) return true;
+    if (filters.freeOnly && !c.free) return true;
+    final company = filters.company;
+    if (company != null &&
+        c.suitableFor.isNotEmpty &&
+        !c.suitableFor.contains(company)) {
+      return true;
+    }
+    return false;
+  }
+
+  Suggestion _score(_Candidate c, SuggestionContext ctx, OpeningHours hours) {
     final weather = ctx.weather;
     final condition = weather.condition;
     final filters = ctx.filters;
     final daylight = ctx.daylight;
     final isMarket = c.category == christmasMarket;
-
-    // ---------- Hard filters ----------
-    if (c.seasons.isNotEmpty && !c.seasons.contains(ctx.season)) return null;
-    // Today's hours (Sunday hours, Christmas Eve, a single closed day...).
-    final hours = c.hours.on(ctx.now);
-    if (hours.isClosedOn(ctx.now)) return null;
-    final minutesLeft = hours.minutesUntilClose(ctx.now);
-    if (minutesLeft != null) {
-      final needed = c.durationMinutes < 45 ? c.durationMinutes : 45;
-      if (minutesLeft < needed) return null;
-    }
-    // Rain or snow: indoor only.
-    if (!c.indoor && (condition.isWet || condition.isSnow)) return null;
-    // After dark: outdoor only if it is nice in the dark (markets, squares).
-    if (!c.indoor && daylight == DaylightPhase.dark && !c.goodAfterDark) {
-      return null;
-    }
-    if (c.durationMinutes > filters.time.maxDurationMinutes) return null;
-    if (filters.freeOnly && !c.free) return null;
     final company = filters.company;
-    if (company != null &&
-        c.suitableFor.isNotEmpty &&
-        !c.suitableFor.contains(company)) {
-      return null;
-    }
 
     // ---------- Scoring ----------
     var score = 0.0;

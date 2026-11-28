@@ -19,6 +19,10 @@ import '../../theme/glimga_theme.dart';
 import '../suggestions/glimmer_log.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
+import '../../core/widgets/place_photo.dart';
+import '../../data/models/weather.dart';
+import '../suggestions/engine/suggestion_models.dart';
+import '../suggestions/widgets/suggestion_card.dart';
 import 'photo_credits_page.dart';
 import 'settings_controller.dart';
 
@@ -117,10 +121,10 @@ Future<void> _push(BuildContext context, Widget page) =>
 
 /// Deutsch / English as two big choices in a small sheet.
 Future<void> _showLanguageSheet(BuildContext context) => showGlimgaSheet<void>(
-      context,
-      size: 0.5,
-      builder: (_, scroll) => GlimgaSheetBody(controller: scroll, child: const _LanguageChoice()),
-    );
+  context,
+  size: 0.5,
+  builder: (_, scroll) => GlimgaSheetBody(controller: scroll, child: const _LanguageChoice()),
+);
 
 class _LanguageChoice extends ConsumerWidget {
   const _LanguageChoice();
@@ -130,18 +134,18 @@ class _LanguageChoice extends ConsumerWidget {
     final s = AppStrings.of(context);
     final language = ref.watch(settingsProvider.select((x) => x.language));
     Widget choice(AppLanguage l, String label) => Padding(
-          padding: const EdgeInsets.only(bottom: GlimgaSpace.md),
-          child: GlimgaChoiceTile(
-            key: Key('language-${l.name}'),
-            label: label,
-            icon: GlimgaIcons.language,
-            selected: language == l,
-            onTap: () {
-              unawaited(ref.read(settingsProvider.notifier).setLanguage(l));
-              unawaited(Navigator.of(context).maybePop());
-            },
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: GlimgaSpace.md),
+      child: GlimgaChoiceTile(
+        key: Key('language-${l.name}'),
+        label: label,
+        icon: GlimgaIcons.language,
+        selected: language == l,
+        onTap: () {
+          unawaited(ref.read(settingsProvider.notifier).setLanguage(l));
+          unawaited(Navigator.of(context).maybePop());
+        },
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -220,43 +224,115 @@ class _SavedList extends ConsumerWidget {
     final saved = ref.watch(savedProvider);
     final contentAsync = ref.watch(contentProvider);
     final content = contentAsync.value;
-    final language = ref.watch(settingsProvider.select((x) => x.language));
+    final settings = ref.watch(settingsProvider);
+    final language = settings.language;
 
-    // Saved ids need content for their titles.
+    // Saved ids need content for their cards.
     if (saved.isNotEmpty && content == null) {
       return contentAsync.hasError
           ? ContentErrorBox(onRetry: () => ref.invalidate(contentProvider))
           : const Skeleton(key: Key('saved-loading'), child: SkeletonLines(lines: 2, lineHeight: 24));
     }
 
-    final titles = <(String, String)>[];
-    for (final id in saved) {
-      final title = content?.placeById(id)?.name.resolve(language) ?? content?.eventById(id)?.name.resolve(language);
-      if (title != null && title.isNotEmpty) titles.add((id, title));
-    }
+    // Same data as the Today card (also when the idea is not suggested
+    // right now: closed, weather or filters).
+    final ctx = SuggestionContext(
+      now: ref.watch(effectiveNowProvider),
+      weather: ref.watch(effectiveWeatherProvider) ?? Weather.fallback,
+      filters: ref.watch(filtersProvider),
+    );
+    final engine = ref.watch(suggestionEngineProvider);
+    final cards = <Suggestion>[
+      for (final id in saved)
+        ?engine.describe(place: content?.placeById(id), event: content?.eventById(id), context: ctx),
+    ];
 
-    if (titles.isEmpty) {
+    if (cards.isEmpty) {
       return Text(s.noSavedPlans, style: GlimgaText.bodyLarge.copyWith(color: GlimgaColors.inkSoft));
     }
-    return GlimgaMenuGroup(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (id, title) in titles)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(GlimgaSpace.lg, GlimgaSpace.sm, GlimgaSpace.sm, GlimgaSpace.sm),
-            child: Row(
-              children: [
-                const IconTile(icon: GlimgaIcons.favorite, size: 40, background: GlimgaColors.glimmerSoft),
-                const SizedBox(width: GlimgaSpace.md),
-                Expanded(child: Text(title, style: GlimgaText.label)),
-                GlimgaIconButton(
-                  icon: GlimgaIcons.close,
-                  label: '${s.remove}: $title',
-                  onPressed: () => unawaited(ref.read(savedProvider.notifier).remove(id)),
-                ),
-              ],
+        for (final (index, sug) in cards.indexed) ...[
+          if (index > 0) const SizedBox(height: GlimgaSpace.sm),
+          _SavedRow(
+            suggestion: sug,
+            strings: s,
+            language: language,
+            // Removing happens in the sheet ("Saved" toggles it off).
+            onTap: () => unawaited(
+              showSuggestionDetails(
+                context,
+                suggestion: sug,
+                context: ctx,
+                language: language,
+                phraseHint: settings.showPhraseHints ? sug.phraseHint : null,
+              ),
             ),
           ),
+        ],
       ],
+    );
+  }
+}
+
+/// A saved idea as a compact card: photo left, title and timing right.
+class _SavedRow extends StatelessWidget {
+  const _SavedRow({required this.suggestion, required this.strings, required this.language, required this.onTap});
+
+  final Suggestion suggestion;
+  final AppStrings strings;
+  final AppLanguage language;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sug = suggestion;
+    final title = sug.title.resolve(language);
+    final meta = [if (sug.area.isNotEmpty) sug.area, cardTimeInfo(strings, sug)].join(' · ');
+    return GlimgaCard(
+      key: Key('saved-${sug.id}'),
+      padding: const EdgeInsets.all(GlimgaSpace.sm),
+      semanticLabel: '$title. $meta',
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 72),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(GlimgaRadius.md),
+              child: SizedBox.square(
+                dimension: 72,
+                child: PlacePhotoView(
+                  key: Key('saved-photo-${sug.id}'),
+                  photo: sug.photo,
+                  fallbackIcon: GlimgaIcons.category(sug.category),
+                  height: 72,
+                ),
+              ),
+            ),
+            const SizedBox(width: GlimgaSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title, style: GlimgaText.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: GlimgaSpace.xs),
+                  Text(
+                    meta,
+                    style: GlimgaText.meta.copyWith(color: GlimgaColors.inkSoft),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: GlimgaSpace.xs),
+            const Icon(GlimgaIcons.chevron, size: 22, color: GlimgaColors.inkSoft),
+          ],
+        ),
+      ),
     );
   }
 }

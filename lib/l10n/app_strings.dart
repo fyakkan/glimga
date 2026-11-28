@@ -45,10 +45,11 @@ class AppStrings {
       );
 
   // ---------- Onboarding ----------
-  String get welcomeTitle => _t('Servus!', 'Servus!');
+  String get welcomeTitle => _t('Willkommen bei Glimga', 'Welcome to Glimga');
+  // The app name appears only once on the welcome page (in the title).
   String get welcomeBody => _t(
-        'Glimga sagt dir jeden Tag, was du in München Schönes machen kannst.',
-        'Every day, Glimga tells you one nice thing to do in Munich.',
+        'Jeden Tag sagen wir dir, was du in München Schönes machen kannst.',
+        'Every day, we tell you one nice thing to do in Munich.',
       );
   String get chooseLanguage => _t('Welche Sprache?', 'Which language?');
   String get fromMunichQuestion => _t('Bist du aus München?', 'Are you from Munich?');
@@ -257,8 +258,8 @@ class AppStrings {
   String get anyone => _t('Egal', 'Anyone');
   String get savedPlans => _t('Gemerkte Ideen', 'Saved ideas');
   String get noSavedPlans => _t(
-        'Noch nichts gemerkt. Wische eine Karte nach rechts!',
-        'Nothing saved yet. Swipe a card to the right!',
+        'Noch keine gemerkten Ideen – tippe auf einer Karte, die dir gefällt, auf „Merken“.',
+        'No saved ideas yet – tap Save on a card you like.',
       );
   String get remove => _t('Entfernen', 'Remove');
   String get showIntroAgain => _t('Begrüßung nochmal zeigen', 'Show the welcome again');

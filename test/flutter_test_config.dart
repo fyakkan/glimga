@@ -3,10 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-/// Tests have no system font: without this, plain text renders in the test
-/// font where every glyph is 1 em wide (much wider than Roboto / SF Pro), so
-/// layout tests would measure nonsense. Loads Roboto from the Flutter SDK
-/// cache (what Android shows) and the bundled Fraunces titles.
+/// Loads Roboto from the Flutter SDK cache so text without an explicit
+/// family (Material defaults) measures realistically in tests.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final root = Platform.environment['FLUTTER_ROOT'] ?? '';
   final roboto = FontLoader('Roboto');
@@ -16,11 +14,5 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   }
   await roboto.load();
 
-  final fraunces = FontLoader('Fraunces');
-  for (final w in ['SemiBold', 'Bold']) {
-    final file = File('assets/fonts/Fraunces-$w.ttf');
-    fraunces.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
-  }
-  await fraunces.load();
   await testMain();
 }

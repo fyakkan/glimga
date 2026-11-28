@@ -65,13 +65,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const ResponsiveCenter(
-              maxWidth: 560,
-              child: SizedBox(
-                height: 64,
-                child: Align(alignment: Alignment.centerLeft, child: GlimgaWordmark()),
-              ),
-            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.only(top: GlimgaSpace.lg, bottom: context.sectionGap),

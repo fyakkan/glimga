@@ -45,6 +45,7 @@ dependencies:
   flutter_map: ^8.3.2
   latlong2: ^0.10.1
   confetti: ^0.8.0
+  google_fonts: ^8.2.1
   intl: ^0.20.2
   url_launcher: ^6.3.3
   clock: ^1.1.2
@@ -81,18 +82,8 @@ flutter:
     - assets/images/places/
     - assets/images/events/
     - assets/images/fallback/
-    # Licence of the bundled title font (shown in the open-source licences).
-    - assets/fonts/OFL.txt
-
-  # Large titles only: Fraunces (SIL OFL), static 72pt instances, the two
-  # weights we use. Everything else uses the platform font (Roboto / SF Pro).
-  fonts:
-    - family: Fraunces
-      fonts:
-        - asset: assets/fonts/Fraunces-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Fraunces-Bold.ttf
-          weight: 700
+    # Nunito TTFs, picked up by google_fonts so no font is fetched at runtime.
+    - assets/google_fonts/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
