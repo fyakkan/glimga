@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/settings/settings_controller.dart';
-import 'features/today/today_screen.dart';
+import 'features/shell/app_shell.dart';
 import 'theme/glimga_theme.dart';
 
 /// Upper bound for system text scaling. Generous (grandparents use large
@@ -38,7 +38,7 @@ class GlimgaApp extends ConsumerWidget {
       home: AnimatedSwitcher(
         duration: GlimgaMotion.standard,
         child: settings.onboardingDone
-            ? const TodayScreen(key: ValueKey('today'))
+            ? const AppShell(key: ValueKey('shell'))
             : const OnboardingScreen(key: ValueKey('onboarding')),
       ),
     );

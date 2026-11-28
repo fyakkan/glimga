@@ -14,6 +14,7 @@ import '../../../theme/glimga_icons.dart';
 import '../../../theme/glimga_theme.dart';
 import '../../settings/settings_controller.dart';
 import '../engine/suggestion_models.dart';
+import '../glimmer_log.dart';
 import '../suggestions_controller.dart';
 import 'suggestion_card.dart';
 
@@ -141,6 +142,7 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> {
             onSwipe: (previousIndex, currentIndex, direction) {
               if (previousIndex >= 0 && previousIndex < count && direction == CardSwiperDirection.right) {
                 unawaited(ref.read(savedProvider.notifier).save(suggestions[previousIndex].id));
+                unawaited(ref.read(glimmerLogProvider.notifier).record());
                 showGlimgaToast(context, s.savedSnack, icon: GlimgaIcons.favorite);
               }
               return true;

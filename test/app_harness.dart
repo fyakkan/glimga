@@ -1,0 +1,78 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:glimga/app.dart';
+import 'package:glimga/core/json.dart';
+import 'package:glimga/data/app_prefs.dart';
+import 'package:glimga/data/content_repository.dart';
+import 'package:glimga/data/models/common.dart';
+import 'package:glimga/data/models/content_items.dart';
+import 'package:glimga/data/models/event.dart';
+import 'package:glimga/data/models/place.dart';
+import 'package:glimga/data/providers.dart';
+import 'package:glimga/data/weather_repository.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+/// Real shipped content, read synchronously so tests are deterministic.
+ContentBundle realContent() {
+  String read(String f) => File('assets/data/$f').readAsStringSync();
+  return ContentBundle(
+    places: decodeItems(read('places.json'), Place.fromJson),
+    events: decodeItems(read('events.json'), CityEvent.fromJson),
+    phrases: decodeItems(read('phrases.json'), Phrase.fromJson),
+    bingoItems: decodeItems(read('bingo_items.json'), BingoItem.fromJson),
+  );
+}
+
+const _weatherBody = '{"current":{"temperature_2m":3.2,"weather_code":3,"is_day":1}}';
+
+/// Saturday 28 Nov 2026, 13:00: Christmas markets are open.
+final DateTime harnessNow = DateTime(2026, 11, 28, 13);
+
+/// Pumps the whole app with deterministic content, weather and time.
+Future<ProviderContainer> pumpGlimga(
+  WidgetTester tester, {
+  required Size size,
+  double textScale = 1.0,
+  bool onboarded = true,
+  AppLanguage language = AppLanguage.en,
+  AppPrefs? prefs,
+  List<Override> overrides = const [],
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+  final store = prefs ?? AppPrefs.inMemory();
+  if (onboarded) await store.setBool(PrefKeys.onboardingDone, value: true);
+  final content = realContent();
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appPrefsProvider.overrideWithValue(store),
+        deviceLanguageProvider.overrideWithValue(language),
+        clockProvider.overrideWithValue(() => harnessNow),
+        contentProvider.overrideWith((ref) async => content),
+        weatherRepositoryProvider.overrideWithValue(
+          WeatherRepository(
+            client: MockClient((_) async => http.Response(_weatherBody, 200)),
+            prefs: store,
+            bundle: rootBundle,
+          ),
+        ),
+        ...overrides,
+      ],
+      child: const GlimgaApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+}

@@ -260,4 +260,100 @@ class AppStrings {
   String get weatherAttribution =>
       _t('Wetterdaten: Open-Meteo.com (CC BY 4.0)', 'Weather data: Open-Meteo.com (CC BY 4.0)');
   String get licenses => _t('Lizenzen', 'Licences');
+
+  // ---------- Navigation ----------
+  String get tabToday => _t('Heute', 'Today');
+  // Short on purpose: must fit a phone tab at 1.3x text.
+  String get tabSurprise => _t('Lächeln', 'Surprise');
+  String get tabWalk => _t('Bummel', 'Walk');
+  String get tabMe => _t('Ich', 'Me');
+
+  // ---------- Swipe hint ----------
+  String get swipeHintFirst => _t('Wische – oder tippe auf die Knöpfe', 'Swipe or tap the buttons');
+
+  // ---------- Walk tab ----------
+  String get walkIntro => _t(
+        'Kleine Spaziergänge, die dich an schöne Ecken von München führen – '
+            'über Parks, am Wasser entlang und zu Aussichten, die man leicht übersieht.',
+        'Little walks that lead you to lovely corners of Munich – through parks, '
+            'along the water and to views that are easy to miss.',
+      );
+  String get walkGoSomewhere => _t('Ich will wohin', 'I want to go somewhere');
+  String get walkGoSomewhereSub =>
+      _t('Ein schöner Weg zu deinem Ziel', 'A nicer way to where you are going');
+  String get walkSurpriseMe => _t('Überrasch mich', 'Surprise me');
+  String get walkSurpriseMeSub => _t('Drei Stationen ganz in der Nähe', 'Three stops close by');
+  String get walkComing => _t(
+        'Die Spaziergänge kommen mit dem nächsten Update.',
+        'Walks arrive with the next update.',
+      );
+
+  // ---------- Me tab ----------
+  String get meTitle => _t('Ich', 'Me');
+  String glimmersThisWeek(int n) => _de
+      ? 'Du hast diese Woche $n Glimmer erlebt'
+      : 'You did $n ${n == 1 ? 'glimmer' : 'glimmers'} this week';
+  String get glimmersHint => _t(
+        'Zählt jedes „Mach ich!“ auf diesem Gerät.',
+        'Counts every "I\'ll do it" on this device.',
+      );
+
+  // ---------- Surprise tab ----------
+  String get surpriseTitle => _t('Überraschung des Tages', "Today's surprise");
+  String get surpriseIntro => _t(
+        'Lächle in die Kamera und schalte das Bingo und das Event des Tages frei.',
+        "Smile at the camera to unlock today's Bingo and Event.",
+      );
+  String get privacyNote => _t(
+        'Nichts wird gespeichert oder gesendet. Dein Lächeln bleibt auf diesem Handy.',
+        'Nothing is saved or sent. Your smile stays on this phone.',
+      );
+  String get startSmile => _t('Kamera starten', 'Start camera');
+  String get skipSmile => _t('Überspringen', 'Skip');
+  String get smileStarting => _t('Kamera startet …', 'Starting camera …');
+  String get smileLookHere => _t('Schau in die Kamera und lächle!', 'Look at the camera and smile!');
+  String get smileKeepGoing => _t('Schön! Noch kurz halten …', 'Lovely! Hold it a moment …');
+  String get smileNoFace => _t(
+        'Wir sehen gerade kein Gesicht. Mehr Licht hilft – oder überspring einfach.',
+        "We can't see a face right now. More light helps – or just skip.",
+      );
+  String get smilePermissionDenied => _t(
+        'Ohne Kamera-Erlaubnis geht es nicht – kein Problem, überspring einfach.',
+        'No camera permission – no problem, just skip.',
+      );
+  String get smileNoCamera =>
+      _t('Keine Frontkamera gefunden. Überspring einfach.', 'No front camera found. Just skip.');
+  String get smileError =>
+      _t('Die Kamera macht gerade Probleme. Überspring einfach.', 'The camera is having trouble. Just skip.');
+  String get smileMeter => _t('Lächel-Meter', 'Smile meter');
+  String get unlockedTitle => _t('Freigeschaltet!', 'Unlocked!');
+  String get unlockedBody => _t('Viel Spaß mit deiner Überraschung heute.', 'Enjoy your surprise today.');
+  String get bingoTitle => _t('Bingo des Tages', 'Bingo of the day');
+  String get bingoHint =>
+      _t('Tippe an, was du heute in München entdeckst.', 'Tap what you spot in Munich today.');
+  String get bingoLine => _t('Bingo! Eine Reihe ist voll.', 'Bingo! You got a line.');
+  String get bingoFull =>
+      _t('Volle Karte! Du bist ein echtes Münchner Kindl.', "Full card! You're a true Münchner Kindl.");
+  String bingoProgress(int done, int total) => _t('$done von $total entdeckt', '$done of $total spotted');
+  String get eventTitle => _t('Event des Tages', 'Event of the day');
+  String get tipTitle => _t('Tipp des Tages', 'Tip of the day');
+  String get noEventToday => _t(
+        'Heute läuft kein besonderes Event – aber hier ist ein schöner Tipp.',
+        'No special event today – but here is a lovely tip.',
+      );
+
+  /// Vague timing for unverified events ("usually in Advent").
+  String usualTime(int month) => switch (month) {
+        11 || 12 => _t('Meist im Advent', 'Usually in Advent'),
+        6 || 7 || 8 => _t('Meist im Sommer', 'Usually in summer'),
+        9 || 10 => _t('Meist im Herbst', 'Usually in autumn'),
+        3 || 4 || 5 => _t('Meist im Frühling', 'Usually in spring'),
+        _ => _t('Meist im Winter', 'Usually in winter'),
+      };
+
+  // ---------- Demo switch (extra) ----------
+  String get demoSurprise => _t('Überraschung', 'Surprise');
+  String get demoForceSmile => _t('Lächeln erzwingen', 'Force smile success');
+  String get demoLockSurprise => _t('Wieder sperren', 'Lock again');
+  String get demoResetHints => _t('Wisch-Tipp zurücksetzen', 'Reset swipe hint');
 }

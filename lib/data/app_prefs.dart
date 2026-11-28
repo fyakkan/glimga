@@ -93,4 +93,16 @@ abstract final class PrefKeys {
   static const savedSuggestions = 'saved_suggestions_v1';
   static const weatherCache = 'weather_cache_v1';
   static const weatherCacheTime = 'weather_cache_time_v1';
+  static const glimmerLog = 'glimmer_log_v1';
+  static const swipePeekDone = 'swipe_peek_done_v1';
+  static const swipeHintDone = 'swipe_hint_done_v1';
+  static const smileUnlockedDate = 'smile_unlocked_date_v1';
+  static const smileStrength = 'smile_strength_v1';
+
+  /// Followed by the date key, e.g. bingo_checked_v1_2026-11-28.
+  static const bingoCheckedPrefix = 'bingo_checked_v1_';
 }
+
+/// "2026-11-28" for per-day storage keys.
+String dateKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

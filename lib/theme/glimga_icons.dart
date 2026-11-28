@@ -45,6 +45,18 @@ abstract final class GlimgaIcons {
   static const evening = Symbols.wb_twilight_rounded;
   static const summer = Symbols.sunny_rounded;
   static const christmas = Symbols.featured_seasonal_and_gifts_rounded;
+  static const tabToday = Symbols.today_rounded;
+  static const tabSurprise = Symbols.sentiment_very_satisfied_rounded;
+  static const tabWalk = Symbols.directions_walk_rounded;
+  static const tabMe = Symbols.person_rounded;
+  static const lock = Symbols.lock_rounded;
+  static const camera = Symbols.photo_camera_front_rounded;
+  static const noCamera = Symbols.no_photography_rounded;
+  static const face = Symbols.face_rounded;
+  static const route = Symbols.route_rounded;
+  static const map = Symbols.map_rounded;
+  static const event = Symbols.event_rounded;
+  static const grid = Symbols.grid_view_rounded;
 
   static IconData weather(WeatherCondition c, {bool isDay = true}) => switch (c) {
         WeatherCondition.clear => isDay ? Symbols.sunny_rounded : Symbols.bedtime_rounded,
