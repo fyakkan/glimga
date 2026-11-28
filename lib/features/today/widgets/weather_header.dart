@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/sun.dart';
 import '../../../core/widgets/glimga_widgets.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../data/weather_repository.dart';
 import '../../../l10n/app_strings.dart';
 import '../../../theme/glimga_icons.dart';
@@ -45,7 +46,17 @@ class WeatherHeader extends ConsumerWidget {
         Semantics(
           liveRegion: true,
           child: weather == null
-              ? Text(s.weatherLoading, style: GlimgaText.bodyLarge)
+              ? Skeleton(
+                  key: const Key('weather-loading'),
+                  semanticLabel: s.weatherLoading,
+                  child: const Row(
+                    children: [
+                      SkeletonBox(width: 44, height: 44, radius: GlimgaRadius.md),
+                      SizedBox(width: GlimgaSpace.md),
+                      SkeletonBox(width: 160, height: 24),
+                    ],
+                  ),
+                )
               : Row(
                   children: [
                     IconTile(

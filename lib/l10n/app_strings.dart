@@ -418,4 +418,7 @@ class AppStrings {
   String photoAttribution(String author, String licence) =>
       _t('Foto: $author, $licence, Wikimedia Commons', 'Photo: $author, $licence, Wikimedia Commons');
   String photoOf(String name) => _t('Foto: $name', 'Photo: $name');
+  String get bingoEmpty => _t('Heute gibt es kein Bingo.', 'No bingo today.');
+  String get bingoEmptyBody =>
+      _t('Morgen wartet eine neue Karte auf dich.', 'A new card is waiting for you tomorrow.');
 }

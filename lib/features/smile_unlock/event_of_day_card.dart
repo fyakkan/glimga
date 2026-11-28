@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/links.dart';
+import '../../core/widgets/content_gate.dart';
 import '../../core/widgets/glimga_widgets.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
@@ -21,6 +23,19 @@ class EventOfDayCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
+    return ContentGate(
+      loading: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle(s.eventTitle),
+          const SkeletonCard(key: Key('event-loading'), lines: 4),
+        ],
+      ),
+      child: _buildPick(context, ref, s),
+    );
+  }
+
+  Widget _buildPick(BuildContext context, WidgetRef ref, AppStrings s) {
     final pick = ref.watch(eventOfTheDayProvider);
     final settings = ref.watch(settingsProvider);
     if (pick == null) {

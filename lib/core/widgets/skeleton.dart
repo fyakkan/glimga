@@ -110,3 +110,50 @@ class SkeletonLines extends StatelessWidget {
         ],
       );
 }
+
+/// Card-shaped placeholder: optional image band, then text lines.
+class SkeletonCard extends StatelessWidget {
+  const SkeletonCard({super.key, this.height, this.imageHeight = 0, this.lines = 3});
+
+  final double? height;
+  final double imageHeight;
+  final int lines;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: GlimgaColors.surface,
+          borderRadius: BorderRadius.circular(GlimgaRadius.md),
+          border: Border.all(color: GlimgaColors.border, width: GlimgaSize.cardBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Skeleton(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (imageHeight > 0) SkeletonBox(height: imageHeight, radius: 0),
+              Padding(
+                padding: const EdgeInsets.all(GlimgaSpace.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        SkeletonBox(width: 44, height: 44, radius: GlimgaRadius.md),
+                        SizedBox(width: GlimgaSpace.md),
+                        Expanded(child: SkeletonBox(height: 16)),
+                      ],
+                    ),
+                    const SizedBox(height: GlimgaSpace.lg),
+                    const SkeletonBox(height: 24),
+                    const SizedBox(height: GlimgaSpace.md),
+                    SkeletonLines(lines: lines),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}

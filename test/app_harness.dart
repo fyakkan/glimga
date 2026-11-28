@@ -47,6 +47,9 @@ Future<ProviderContainer> pumpGlimga(
   AppLanguage language = AppLanguage.en,
   AppPrefs? prefs,
   ContentBundle? content,
+  Future<ContentBundle> Function()? loadContent,
+  http.Client? weatherClient,
+  bool settle = true,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -65,10 +68,10 @@ Future<ProviderContainer> pumpGlimga(
         appPrefsProvider.overrideWithValue(store),
         deviceLanguageProvider.overrideWithValue(language),
         clockProvider.overrideWithValue(() => harnessNow),
-        contentProvider.overrideWith((ref) async => bundle),
+        contentProvider.overrideWith((ref) => loadContent?.call() ?? Future.value(bundle)),
         weatherRepositoryProvider.overrideWithValue(
           WeatherRepository(
-            client: MockClient((_) async => http.Response(_weatherBody, 200)),
+            client: weatherClient ?? MockClient((_) async => http.Response(_weatherBody, 200)),
             prefs: store,
             bundle: rootBundle,
           ),
@@ -80,7 +83,11 @@ Future<ProviderContainer> pumpGlimga(
       child: const GlimgaApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
   return ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
 }
 

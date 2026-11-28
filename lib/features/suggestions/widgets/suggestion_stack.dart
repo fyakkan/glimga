@@ -6,6 +6,7 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/glimga_widgets.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../data/models/common.dart';
 import '../../../data/models/content_items.dart';
 import '../../../data/providers.dart';
@@ -99,7 +100,11 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
             onAction: () => ref.invalidate(contentProvider),
           ),
         ),
-      _ => SizedBox(height: widget.height, child: const LoadingView()),
+      _ => SkeletonCard(
+          key: const Key('deck-loading'),
+          height: widget.height,
+          imageHeight: (widget.height * 0.28).clamp(72.0, 170.0),
+        ),
     };
 
     return AnimatedSwitcher(

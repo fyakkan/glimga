@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/responsive.dart';
+import '../../core/widgets/content_gate.dart';
 import '../../core/widgets/glimga_widgets.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../data/models/common.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_strings.dart';
@@ -163,8 +165,16 @@ class _SavedList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = AppStrings.of(context);
     final saved = ref.watch(savedProvider);
-    final content = ref.watch(contentProvider).value;
+    final contentAsync = ref.watch(contentProvider);
+    final content = contentAsync.value;
     final language = ref.watch(settingsProvider.select((x) => x.language));
+
+    // Saved ids need content for their titles.
+    if (saved.isNotEmpty && content == null) {
+      return contentAsync.hasError
+          ? ContentErrorBox(onRetry: () => ref.invalidate(contentProvider))
+          : const Skeleton(key: Key('saved-loading'), child: SkeletonLines(lines: 2, lineHeight: 24));
+    }
 
     final titles = <(String, String)>[];
     for (final id in saved) {

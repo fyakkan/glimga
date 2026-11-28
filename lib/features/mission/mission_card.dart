@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/widgets/glimga_confetti.dart';
+import '../../core/widgets/content_gate.dart';
 import '../../core/widgets/glimga_widgets.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
@@ -40,9 +42,16 @@ class _MissionCardState extends ConsumerState<MissionCard> {
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     final today = ref.watch(missionTodayProvider);
-    // Content is still loading or there are no missions: show nothing
-    // rather than an empty card (Today has plenty else to show).
-    if (today == null) return const SizedBox.shrink();
+    // Loading: skeleton. No missions at all, or a content error (the deck
+    // above already offers "Try again"): show nothing rather than an empty
+    // card – Today has plenty else to show.
+    if (today == null) {
+      return const ContentGate(
+        showError: false,
+        loading: SkeletonCard(key: Key('mission-loading'), lines: 2),
+        child: SizedBox.shrink(),
+      );
+    }
     final language = ref.watch(settingsProvider.select((st) => st.language));
 
     final streakText = today.streak > 0 ? s.missionStreak(today.streak) : s.missionHintFresh;

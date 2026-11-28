@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/content_gate.dart';
 import '../../core/widgets/glimga_pressable.dart';
 import '../../core/widgets/glimga_widgets.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../data/models/content_items.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
@@ -38,14 +40,37 @@ class BingoCardView extends ConsumerWidget {
           onTap: () => unawaited(toggle(item)),
         );
 
+    final grid = card.isEmpty
+        ? MessageView(icon: GlimgaIcons.grid, title: s.bingoEmpty, body: s.bingoEmptyBody)
+        : _grid(card, tile);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(s.bingoTitle),
         Text(s.bingoHint, style: GlimgaText.body.copyWith(color: GlimgaColors.inkSoft)),
         const SizedBox(height: GlimgaSpace.sm),
-        MetaRow(icon: GlimgaIcons.grid, text: s.bingoProgress(done, card.length), color: GlimgaColors.teal),
-        const SizedBox(height: GlimgaSpace.md),
+        ContentGate(
+          loading: const _BingoSkeleton(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (card.isNotEmpty) ...[
+                MetaRow(icon: GlimgaIcons.grid, text: s.bingoProgress(done, card.length), color: GlimgaColors.teal),
+                const SizedBox(height: GlimgaSpace.md),
+              ],
+              grid,
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _grid(List<BingoItem> card, Widget Function(BingoItem item, double textWidth) tile) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         // Measure once here (LayoutBuilder is not allowed inside the
         // IntrinsicHeight rows below).
         LayoutBuilder(
@@ -80,6 +105,30 @@ class BingoCardView extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _BingoSkeleton extends StatelessWidget {
+  const _BingoSkeleton();
+
+  @override
+  Widget build(BuildContext context) => Skeleton(
+        key: const Key('bingo-loading'),
+        child: Column(
+          children: [
+            for (var row = 0; row < 3; row++) ...[
+              if (row > 0) const SizedBox(height: GlimgaSpace.sm),
+              Row(
+                children: [
+                  for (var col = 0; col < 3; col++) ...[
+                    if (col > 0) const SizedBox(width: GlimgaSpace.sm),
+                    const Expanded(child: SkeletonBox(height: 88, radius: GlimgaRadius.md)),
+                  ],
+                ],
+              ),
+            ],
+          ],
+        ),
+      );
 }
 
 class _BingoTile extends StatelessWidget {

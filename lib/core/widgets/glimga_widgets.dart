@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
 import 'glimga_pressable.dart';
@@ -572,29 +571,6 @@ class GlimgaWordmark extends StatelessWidget {
         const SizedBox(width: GlimgaSpace.sm),
         Text('Glimga', style: (large ? GlimgaText.headline : GlimgaText.title).copyWith(fontWeight: FontWeight.w800)),
       ],
-    );
-  }
-}
-
-class LoadingView extends StatelessWidget {
-  const LoadingView({super.key, this.message});
-
-  final String? message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(GlimgaSpace.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const CupertinoActivityIndicator(radius: 16, color: GlimgaColors.ink),
-            const SizedBox(height: GlimgaSpace.lg),
-            Text(message ?? AppStrings.of(context).loading, textAlign: TextAlign.center, style: GlimgaText.body),
-          ],
-        ),
-      ),
     );
   }
 }
