@@ -6,10 +6,14 @@ import '../../data/models/place.dart';
 import '../../theme/glimga_theme.dart';
 import 'skeleton.dart';
 
+/// Wikimedia asks clients to identify themselves (requests without a
+/// User-Agent get HTTP 403).
+const _photoHeaders = {'User-Agent': 'Glimga/1.0 (hackaTUM 2026 Munich app; de.glimga.glimga)'};
+
 /// Builds the image for a photo URL. Network + disk cache in the app;
 /// overridden in tests (no platform plugins there).
 final photoImageProvider = Provider<ImageProvider Function(String url)>(
-  (ref) => (url) => CachedNetworkImageProvider(url),
+  (ref) => (url) => CachedNetworkImageProvider(url, headers: _photoHeaders),
 );
 
 /// A place photo with a shimmer while loading and a drawn fallback (theme

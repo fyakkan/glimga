@@ -141,7 +141,8 @@ class AppStrings {
       _t('Link konnte nicht geöffnet werden.', 'Could not open the link.');
   String get bavarianHint => _t('Bairisch für Anfänger', 'Bavarian for beginners');
   String get notVerified => _t('Termine noch ohne Gewähr', 'Dates not yet verified');
-  String get nextCard => _t('Nächster', 'Next');
+  // Short on purpose: "Nächster" broke mid-word on a 360 dp phone at 1.3x.
+  String get nextCard => _t('Weiter', 'Next');
   String get illDoIt => _t('Mach ich!', "I'll do it!");
   String get savedSnack => _t('Gemerkt! Viel Spaß.', 'Saved! Have fun.');
   String get stackEndTitle => _t("Das war's für jetzt!", "That's all for now!");

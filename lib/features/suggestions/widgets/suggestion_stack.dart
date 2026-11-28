@@ -103,7 +103,7 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
       _ => SkeletonCard(
           key: const Key('deck-loading'),
           height: widget.height,
-          imageHeight: (widget.height * 0.28).clamp(72.0, 170.0),
+          imageHeight: cardPhotoHeight(widget.height, hasPhoto: true),
         ),
     };
 

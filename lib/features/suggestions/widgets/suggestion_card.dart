@@ -88,7 +88,7 @@ class SuggestionCard extends StatelessWidget {
           _CardPhotoBand(
             suggestion: sug,
             language: language,
-            height: c.maxHeight.isFinite ? (c.maxHeight * 0.28).clamp(72.0, 170.0) : 120.0,
+            height: cardPhotoHeight(c.maxHeight, hasPhoto: !sug.photo.isEmpty),
           ),
           Expanded(
             child: Stack(
@@ -271,6 +271,16 @@ class _SuggestionDetailsSheet extends StatelessWidget {
   }
 }
 
+/// Height of the photo band for a card of [cardHeight]. Small cards (small
+/// phone at large text) get no band – the photo stays in "More info" – so
+/// the title and the "why now" box keep their room. Without a photo URL
+/// (e.g. events) only a slim drawn strip is shown.
+double cardPhotoHeight(double cardHeight, {required bool hasPhoto}) {
+  if (!cardHeight.isFinite || cardHeight < 340) return 0;
+  if (!hasPhoto) return 44;
+  return (cardHeight * 0.3).clamp(90.0, 170.0);
+}
+
 /// Photo band at the top of a card (fallback drawing when there is none).
 class _CardPhotoBand extends StatelessWidget {
   const _CardPhotoBand({required this.suggestion, required this.language, required this.height});
@@ -281,6 +291,7 @@ class _CardPhotoBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (height <= 0) return const SizedBox.shrink();
     final s = AppStrings(language);
     return PlacePhotoView(
       key: Key('card-photo-${suggestion.id}'),

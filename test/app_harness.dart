@@ -51,6 +51,7 @@ Future<ProviderContainer> pumpGlimga(
   Future<ContentBundle> Function()? loadContent,
   http.Client? weatherClient,
   bool settle = true,
+  ImageProvider Function(String url)? photos,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -78,7 +79,7 @@ Future<ProviderContainer> pumpGlimga(
           ),
         ),
         // No network/cache plugins in tests: photos are a 1x1 image.
-        photoImageProvider.overrideWithValue((_) => MemoryImage(transparentPng)),
+        photoImageProvider.overrideWithValue(photos ?? (_) => MemoryImage(transparentPng)),
         ...overrides,
       ],
       child: const GlimgaApp(),

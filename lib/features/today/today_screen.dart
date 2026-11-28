@@ -65,7 +65,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> with WidgetsBindingOb
           // column so the card can use almost the full height.
           final cardHeight = wide
               ? (viewHeight - 240).clamp(360.0, 640.0)
-              : (viewHeight - 380 * textScale.clamp(1.0, 1.3)).clamp(300.0, 520.0);
+              // Header + buttons need ~330 dp at 1.0x and ~490 dp at 1.3x.
+              : (viewHeight - (330 + 530 * (textScale.clamp(1.0, 1.3) - 1))).clamp(300.0, 540.0);
 
           final stack = SuggestionStack(height: cardHeight);
 
