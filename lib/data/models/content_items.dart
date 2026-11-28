@@ -1,0 +1,189 @@
+import '../../core/json.dart';
+import 'common.dart';
+
+/// A tiny daily mission, e.g. "Say Servus to your bus driver".
+class Mission {
+  const Mission({required this.id, required this.text, this.emoji = '✨'});
+
+  static Mission? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final text = LocalizedText.fromJson(json['text']);
+    if (id.isEmpty || text.isEmpty) return null;
+    return Mission(id: id, text: text, emoji: readString(json, 'emoji', fallback: '✨'));
+  }
+
+  final String id;
+  final LocalizedText text;
+  final String emoji;
+}
+
+/// One square on the Munich Bingo card.
+class BingoItem {
+  const BingoItem({
+    required this.id,
+    required this.text,
+    this.emoji = '👀',
+    this.seasons = const {},
+  });
+
+  static BingoItem? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final text = LocalizedText.fromJson(json['text']);
+    if (id.isEmpty || text.isEmpty) return null;
+    return BingoItem(
+      id: id,
+      text: text,
+      emoji: readString(json, 'emoji', fallback: '👀'),
+      seasons: readSeasons(json, 'seasons'),
+    );
+  }
+
+  final String id;
+  final LocalizedText text;
+  final String emoji;
+
+  /// Empty means all year.
+  final Set<Season> seasons;
+}
+
+/// A Bavarian phrase for non-locals.
+class Phrase {
+  const Phrase({
+    required this.id,
+    required this.phrase,
+    required this.meaning,
+    this.example = const LocalizedText(),
+  });
+
+  static Phrase? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final phrase = readString(json, 'phrase');
+    final meaning = LocalizedText.fromJson(json['meaning']);
+    if (id.isEmpty || phrase.isEmpty || meaning.isEmpty) return null;
+    return Phrase(
+      id: id,
+      phrase: phrase,
+      meaning: meaning,
+      example: LocalizedText.fromJson(json['example']),
+    );
+  }
+
+  final String id;
+  final String phrase;
+  final LocalizedText meaning;
+  final LocalizedText example;
+
+  PhraseHint get asHint => PhraseHint(phrase: phrase, meaning: meaning);
+}
+
+/// One stop of a Glimmer Walk.
+class WalkStop {
+  const WalkStop({
+    required this.name,
+    required this.lat,
+    required this.lon,
+    this.kind = 'sight',
+    this.note = const LocalizedText(),
+  });
+
+  /// Stops need coordinates to be shown on the map.
+  static WalkStop? fromJson(JsonMap json) {
+    final name = LocalizedText.fromJson(json['name']);
+    final lat = readLatitude(json, 'lat');
+    final lon = readLongitude(json, 'lon');
+    if (name.isEmpty || lat == null || lon == null) return null;
+    return WalkStop(
+      name: name,
+      lat: lat,
+      lon: lon,
+      kind: readString(json, 'kind', fallback: 'sight'),
+      note: LocalizedText.fromJson(json['note']),
+    );
+  }
+
+  final LocalizedText name;
+  final double lat;
+  final double lon;
+  final String kind;
+  final LocalizedText note;
+}
+
+/// A 3-stop mini walk.
+class GlimmerWalk {
+  const GlimmerWalk({
+    required this.id,
+    required this.title,
+    required this.stops,
+    this.intro = const LocalizedText(),
+    this.durationMinutes = 45,
+    this.area = '',
+  });
+
+  /// A walk needs at least two valid stops; bad stops are skipped.
+  static GlimmerWalk? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final title = LocalizedText.fromJson(json['title']);
+    final stops = parseItems(json['stops'], WalkStop.fromJson, label: 'walk $id stops');
+    if (id.isEmpty || title.isEmpty || stops.length < 2) return null;
+    final duration = readInt(json, 'duration_minutes', fallback: 45);
+    return GlimmerWalk(
+      id: id,
+      title: title,
+      stops: stops,
+      intro: LocalizedText.fromJson(json['intro']),
+      durationMinutes: duration > 0 ? duration : 45,
+      area: readString(json, 'area'),
+    );
+  }
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText intro;
+  final List<WalkStop> stops;
+  final int durationMinutes;
+  final String area;
+}
+
+/// A positive Munich news item, written in our own words by the offline
+/// pipeline. Only a short summary is ever shown, never the article text.
+class GoodNewsItem {
+  const GoodNewsItem({
+    required this.id,
+    required this.headline,
+    this.summary = const LocalizedText(),
+    this.source = '',
+    this.url = '',
+    this.date,
+    this.emoji = '🌟',
+    this.sample = false,
+  });
+
+  static GoodNewsItem? fromJson(JsonMap json) {
+    final id = readString(json, 'id');
+    final headline = LocalizedText.fromJson(json['headline']);
+    if (id.isEmpty || headline.isEmpty) return null;
+    final rawUrl = readString(json, 'url');
+    final uri = Uri.tryParse(rawUrl);
+    return GoodNewsItem(
+      id: id,
+      headline: headline,
+      summary: LocalizedText.fromJson(json['summary']),
+      source: readString(json, 'source'),
+      url: (uri != null && uri.scheme == 'https') ? rawUrl : '',
+      date: DateTime.tryParse(readString(json, 'date')),
+      emoji: readString(json, 'emoji', fallback: '🌟'),
+      sample: readBool(json, 'sample'),
+    );
+  }
+
+  final String id;
+  final LocalizedText headline;
+  final LocalizedText summary;
+  final String source;
+  final String url;
+  final DateTime? date;
+  final String emoji;
+
+  /// True for placeholder items shipped before the pipeline ran.
+  final bool sample;
+}

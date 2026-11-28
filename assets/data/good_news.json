@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "SAMPLE placeholders (sample: true) until tools/news_pipeline generates real items. Not real news.",
+  "generated_at": "",
+  "items": [
+    {
+      "id": "sample-1",
+      "emoji": "🌳",
+      "headline": { "de": "Beispiel: Neue Bäume für ein Viertel", "en": "Sample: New trees for a neighbourhood" },
+      "summary": { "de": "Platzhalter – hier steht später eine echte gute Nachricht in eigenen Worten.", "en": "Placeholder – a real good-news item in our own words will appear here." },
+      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+    },
+    {
+      "id": "sample-2",
+      "emoji": "📚",
+      "headline": { "de": "Beispiel: Vorlesestunde in der Stadtbibliothek", "en": "Sample: Story hour at the city library" },
+      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
+      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+    },
+    {
+      "id": "sample-3",
+      "emoji": "🚲",
+      "headline": { "de": "Beispiel: Ein neuer Radweg ist fertig", "en": "Sample: A new cycle path is finished" },
+      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
+      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+    },
+    {
+      "id": "sample-4",
+      "emoji": "🐾",
+      "headline": { "de": "Beispiel: Nachwuchs im Tierpark", "en": "Sample: A baby animal at the zoo" },
+      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
+      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+    },
+    {
+      "id": "sample-5",
+      "emoji": "🎶",
+      "headline": { "de": "Beispiel: Gratis-Konzert im Park", "en": "Sample: A free concert in the park" },
+      "summary": { "de": "Platzhalter für eine echte Meldung aus München.", "en": "Placeholder for a real Munich news item." },
+      "source": "Glimga sample", "url": "", "date": "2026-11-28", "sample": true
+    }
+  ]
+}

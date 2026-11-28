@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "note": "Opening hours are conservative approximations (so we never suggest a closed place). Verify before the demo. muenchen_de_url is intentionally empty until a human adds the official page.",
+  "items": [
+    {
+      "id": "eisbach-wave",
+      "name": { "de": "Surfer an der Eisbachwelle", "en": "Surfers at the Eisbach wave" },
+      "lat": 48.1434, "lon": 11.5878,
+      "category": "water", "area": "Lehel",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": ["spring", "summer", "autumn", "winter"],
+      "description": {
+        "de": "Mitten in der Stadt surfen Leute auf einer stehenden Welle – sogar im Winter im Neoprenanzug. Einfach von der Brücke aus zuschauen.",
+        "en": "Right in the city, people surf a standing river wave – even in winter, in wetsuits. Just watch from the bridge."
+      },
+      "phrase_hint": { "phrase": "Schau amoi!", "meaning": { "de": "Schau mal!", "en": "Look at that!" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "monopteros",
+      "name": { "de": "Monopteros im Englischen Garten", "en": "Monopteros in the English Garden" },
+      "lat": 48.1497, "lon": 11.5897,
+      "category": "view", "area": "Englischer Garten",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Ein kleiner griechischer Tempel auf einem Hügel. Oben siehst du die Türme der Altstadt über den Bäumen.",
+        "en": "A little Greek temple on a hill. From the top you see the old town's towers above the trees."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "chinesischer-turm",
+      "name": { "de": "Biergarten am Chinesischen Turm", "en": "Beer garden at the Chinese Tower" },
+      "lat": 48.1525, "lon": 11.5920,
+      "category": "beergarden", "area": "Englischer Garten",
+      "indoor": false, "free": false, "duration_minutes": 90,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": ["spring", "summer", "autumn"],
+      "description": {
+        "de": "Holzpagode, Blasmusik und lange Bänke unter Kastanien. Die eigene Brotzeit darf man in Münchner Biergärten mitbringen.",
+        "en": "A wooden pagoda, brass music and long benches under chestnut trees. In Munich beer gardens you may bring your own picnic."
+      },
+      "phrase_hint": { "phrase": "Brotzeit", "meaning": { "de": "Vesper, kleine Mahlzeit", "en": "a hearty snack / picnic" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "kleinhesseloher-see",
+      "name": { "de": "Ruderboot auf dem Kleinhesseloher See", "en": "Rowing boat on Kleinhesseloher See" },
+      "lat": 48.1556, "lon": 11.5946,
+      "category": "water", "area": "Englischer Garten",
+      "indoor": false, "free": false, "duration_minutes": 60,
+      "suitable_for": ["kids", "friends", "partner", "grandparents"],
+      "seasons": ["spring", "summer"],
+      "description": {
+        "de": "Ein Boot mieten, um die kleinen Inseln rudern und den Enten zuschauen. Ganz gemütlich.",
+        "en": "Rent a boat, row around the little islands and watch the ducks. Very relaxed."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "viktualienmarkt",
+      "name": { "de": "Bummel über den Viktualienmarkt", "en": "Stroll through Viktualienmarkt" },
+      "lat": 48.1351, "lon": 11.5763,
+      "category": "market", "area": "Altstadt",
+      "indoor": false, "free": true, "duration_minutes": 45,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "08:00", "closes_at": "18:00", "closed_weekdays": [7],
+      "description": {
+        "de": "Obst, Blumen, Käse und der blau-weiße Maibaum. Schauen kostet nichts – probieren ist erlaubt.",
+        "en": "Fruit, flowers, cheese and the blue-and-white maypole. Looking is free – tasting is encouraged."
+      },
+      "phrase_hint": { "phrase": "Grüß Gott", "meaning": { "de": "Guten Tag", "en": "hello (polite)" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "marienplatz-glockenspiel",
+      "name": { "de": "Glockenspiel am Marienplatz", "en": "Glockenspiel at Marienplatz" },
+      "lat": 48.1374, "lon": 11.5755,
+      "category": "square", "area": "Altstadt",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "good_after_dark": true,
+      "description": {
+        "de": "Im Rathausturm tanzen Figuren den Schäfflertanz – täglich um 11 und 12 Uhr, von März bis Oktober auch um 17 Uhr.",
+        "en": "Figures in the town hall tower dance the coopers' dance – daily at 11 and 12, and from March to October also at 5 pm."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "alter-peter",
+      "name": { "de": "Auf den Alten Peter steigen", "en": "Climb the Alter Peter tower" },
+      "lat": 48.1364, "lon": 11.5757,
+      "category": "view", "area": "Altstadt",
+      "indoor": false, "free": false, "duration_minutes": 45,
+      "suitable_for": ["alone", "kids", "friends", "partner"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "17:00",
+      "description": {
+        "de": "Rund 300 Stufen bis zur Aussicht über die Dächer. An klaren Tagen siehst du die Alpen.",
+        "en": "About 300 steps up to a view over the rooftops. On clear days you can see the Alps."
+      },
+      "phrase_hint": { "phrase": "Föhn", "meaning": { "de": "warmer Wind, Alpen ganz nah", "en": "warm wind – the Alps look close" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "frauenkirche-teufelstritt",
+      "name": { "de": "Den Teufelstritt in der Frauenkirche finden", "en": "Find the Devil's Footprint in the Frauenkirche" },
+      "lat": 48.1386, "lon": 11.5735,
+      "category": "church", "area": "Altstadt",
+      "indoor": true, "free": true, "duration_minutes": 20,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "08:00", "closes_at": "20:00",
+      "description": {
+        "de": "Im Eingang ist ein Fußabdruck im Boden. Die Legende sagt: Der Teufel hat hier vor Wut gestampft.",
+        "en": "There is a footprint in the floor at the entrance. Legend says the devil stamped here in anger."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "asamkirche",
+      "name": { "de": "Staunen in der Asamkirche", "en": "Be amazed in the Asamkirche" },
+      "lat": 48.1350, "lon": 11.5697,
+      "category": "church", "area": "Altstadt",
+      "indoor": true, "free": true, "duration_minutes": 20,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "09:00", "closes_at": "18:00",
+      "description": {
+        "de": "Winzig von außen, innen ein Feuerwerk aus Gold und Marmor. Die Brüder Asam bauten sie als eigene Kirche.",
+        "en": "Tiny from outside, a firework of gold and marble inside. The Asam brothers built it as their own church."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "deutsches-museum",
+      "name": { "de": "Deutsches Museum", "en": "Deutsches Museum" },
+      "lat": 48.1299, "lon": 11.5834,
+      "category": "museum", "area": "Museumsinsel",
+      "indoor": true, "free": false, "duration_minutes": 180,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "09:00", "closes_at": "17:00",
+      "description": {
+        "de": "Flugzeuge, Schiffe, Bergwerk und Experimente zum Anfassen – auf einer Insel in der Isar.",
+        "en": "Planes, ships, a mine and hands-on experiments – on an island in the Isar."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "pinakothek-der-moderne",
+      "name": { "de": "Pinakothek der Moderne", "en": "Pinakothek der Moderne" },
+      "lat": 48.1471, "lon": 11.5721,
+      "category": "museum", "area": "Maxvorstadt",
+      "indoor": true, "free": false, "duration_minutes": 120,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "description": {
+        "de": "Kunst, Design und Architektur unter einer riesigen Glaskuppel. Sonntags kostet der Eintritt nur 1 Euro.",
+        "en": "Art, design and architecture under a huge glass dome. On Sundays entry is just 1 euro."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "alte-pinakothek",
+      "name": { "de": "Alte Pinakothek", "en": "Alte Pinakothek" },
+      "lat": 48.1482, "lon": 11.5700,
+      "category": "museum", "area": "Maxvorstadt",
+      "indoor": true, "free": false, "duration_minutes": 120,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "description": {
+        "de": "Alte Meister wie Rubens und Dürer. Sonntags kostet der Eintritt nur 1 Euro.",
+        "en": "Old masters like Rubens and Dürer. On Sundays entry is just 1 euro."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "museum-brandhorst",
+      "name": { "de": "Museum Brandhorst", "en": "Museum Brandhorst" },
+      "lat": 48.1484, "lon": 11.5743,
+      "category": "museum", "area": "Maxvorstadt",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["alone", "friends", "partner"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "description": {
+        "de": "Moderne Kunst in einem Haus aus tausenden bunten Keramikstäben. Sonntags kostet der Eintritt nur 1 Euro.",
+        "en": "Modern art in a building covered in thousands of colourful ceramic rods. On Sundays entry is just 1 euro."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "lenbachhaus",
+      "name": { "de": "Lenbachhaus – Der Blaue Reiter", "en": "Lenbachhaus – The Blue Rider" },
+      "lat": 48.1468, "lon": 11.5637,
+      "category": "museum", "area": "Maxvorstadt",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "18:00", "closed_weekdays": [1],
+      "description": {
+        "de": "Blaue Pferde und leuchtende Farben von Franz Marc, Kandinsky und Gabriele Münter in einer gelben Villa.",
+        "en": "Blue horses and glowing colours by Franz Marc, Kandinsky and Gabriele Münter in a yellow villa."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "bmw-welt",
+      "name": { "de": "BMW Welt anschauen", "en": "Look around BMW Welt" },
+      "lat": 48.1772, "lon": 11.5562,
+      "category": "sight", "area": "Am Riesenfeld",
+      "indoor": true, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "09:00", "closes_at": "18:00",
+      "description": {
+        "de": "Ein wildes Glasdach, glänzende Autos und Motorräder – das Gebäude ist frei zugänglich, ideal bei Regen.",
+        "en": "A wild glass roof, shiny cars and motorbikes – the building is free to enter, ideal on rainy days."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "olympiaberg",
+      "name": { "de": "Aussicht vom Olympiaberg", "en": "View from the Olympiaberg" },
+      "lat": 48.1693, "lon": 11.5497,
+      "category": "view", "area": "Olympiapark",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Ein gemütlicher Hügel mit Blick über das Zeltdach, den Olympiasee und – bei Föhn – bis zu den Alpen.",
+        "en": "An easy hill with views over the tent roof, the Olympic lake and – on Föhn days – all the way to the Alps."
+      },
+      "phrase_hint": { "phrase": "Schee", "meaning": { "de": "schön", "en": "beautiful" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "sea-life",
+      "name": { "de": "SEA LIFE im Olympiapark", "en": "SEA LIFE in the Olympic Park" },
+      "lat": 48.1743, "lon": 11.5537,
+      "category": "animals", "area": "Olympiapark",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "17:00",
+      "description": {
+        "de": "Haie, Seepferdchen und ein Tunnel unter dem Wasser. Warm und trocken für kleine Entdecker.",
+        "en": "Sharks, seahorses and a tunnel under the water. Warm and dry for little explorers."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "hofgarten",
+      "name": { "de": "Musik im Hofgarten", "en": "Music in the Hofgarten" },
+      "lat": 48.1424, "lon": 11.5800,
+      "category": "garden", "area": "Altstadt",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Im kleinen Dianatempel in der Mitte spielen oft Straßenmusiker. Die Akustik ist wunderbar.",
+        "en": "Street musicians often play in the little Diana temple in the middle. The acoustics are wonderful."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "nymphenburg-park",
+      "name": { "de": "Schlosspark Nymphenburg", "en": "Nymphenburg Palace Park" },
+      "lat": 48.1580, "lon": 11.5030,
+      "category": "park", "area": "Nymphenburg",
+      "indoor": false, "free": true, "duration_minutes": 120,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Schwäne, Kanäle und kleine versteckte Schlösschen. Der Park selbst kostet keinen Eintritt.",
+        "en": "Swans, canals and little hidden pavilions. The park itself is free to enter."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "botanischer-garten",
+      "name": { "de": "Gewächshäuser im Botanischen Garten", "en": "Greenhouses at the Botanical Garden" },
+      "lat": 48.1636, "lon": 11.5013,
+      "category": "garden", "area": "Nymphenburg",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "09:00", "closes_at": "16:00",
+      "description": {
+        "de": "Tropische Wärme, Riesenseerosen und Kakteen – perfekt, wenn es draußen grau ist.",
+        "en": "Tropical warmth, giant water lilies and cacti – perfect when it's grey outside."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "museum-mensch-natur",
+      "name": { "de": "Museum Mensch und Natur", "en": "Museum of Man and Nature" },
+      "lat": 48.1585, "lon": 11.5038,
+      "category": "kids", "area": "Nymphenburg",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["kids", "grandparents", "partner", "alone"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "17:00", "closed_weekdays": [1],
+      "description": {
+        "de": "Dinosaurier, Kristalle und ein Mammutzahn im Nordflügel von Schloss Nymphenburg. Günstig und kinderfreundlich.",
+        "en": "Dinosaurs, crystals and a mammoth tooth in the north wing of Nymphenburg Palace. Cheap and kid-friendly."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "westpark",
+      "name": { "de": "Asiatische Gärten im Westpark", "en": "Asian gardens in Westpark" },
+      "lat": 48.1213, "lon": 11.5175,
+      "category": "park", "area": "Sendling-Westpark",
+      "indoor": false, "free": true, "duration_minutes": 90,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": ["spring", "summer", "autumn"],
+      "description": {
+        "de": "Ein japanischer Garten, eine thailändische Sala, eine nepalesische Pagode und ein Rosengarten – Weltreise zu Fuß.",
+        "en": "A Japanese garden, a Thai sala, a Nepalese pagoda and a rose garden – a world trip on foot."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "flaucher",
+      "name": { "de": "Kiesbänke am Flaucher", "en": "Gravel beaches at the Flaucher" },
+      "lat": 48.1095, "lon": 11.5560,
+      "category": "water", "area": "Thalkirchen",
+      "indoor": false, "free": true, "duration_minutes": 120,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": ["summer"],
+      "description": {
+        "de": "Die Isar wird zum Stadtstrand: Füße ins kalte Wasser, Picknick auf den Steinen, Sonnenuntergang.",
+        "en": "The Isar becomes a city beach: feet in the cold water, a picnic on the pebbles, sunset."
+      },
+      "phrase_hint": { "phrase": "Bassd scho", "meaning": { "de": "passt schon, alles gut", "en": "it's all good" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "muellersches-volksbad",
+      "name": { "de": "Schwimmen im Müller'schen Volksbad", "en": "Swim in the Müller'sches Volksbad" },
+      "lat": 48.1312, "lon": 11.5892,
+      "category": "swimming", "area": "Au-Haidhausen",
+      "indoor": true, "free": false, "duration_minutes": 120,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "08:00", "closes_at": "22:00",
+      "description": {
+        "de": "Ein Jugendstil-Hallenbad von 1901 direkt an der Isar – wie Schwimmen in einem Palast.",
+        "en": "An Art Nouveau swimming hall from 1901 right by the Isar – like swimming in a palace."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "tierpark-hellabrunn",
+      "name": { "de": "Tierpark Hellabrunn", "en": "Hellabrunn Zoo" },
+      "lat": 48.0980, "lon": 11.5550,
+      "category": "animals", "area": "Thalkirchen",
+      "indoor": false, "free": false, "duration_minutes": 180,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "09:00", "closes_at": "17:00",
+      "description": {
+        "de": "Eisbären, Elefanten und Pinguine an der Isar. Die Tiere leben nach Kontinenten sortiert.",
+        "en": "Polar bears, elephants and penguins by the Isar. The animals live sorted by continent."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "bavaria-theresienwiese",
+      "name": { "de": "Die Bavaria über der Theresienwiese", "en": "The Bavaria statue above the Theresienwiese" },
+      "lat": 48.1307, "lon": 11.5463,
+      "category": "sight", "area": "Schwanthalerhöhe",
+      "indoor": false, "free": true, "duration_minutes": 45,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Die riesige Bronzefrau mit Löwe wacht über die Wiesn. Außerhalb des Oktoberfests ist hier herrlich viel Platz.",
+        "en": "The giant bronze lady with her lion watches over the Wiesn. Outside Oktoberfest there is wonderful open space."
+      },
+      "phrase_hint": { "phrase": "Wiesn", "meaning": { "de": "das Oktoberfest", "en": "Oktoberfest" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "koenigsplatz",
+      "name": { "de": "Abendlicht am Königsplatz", "en": "Evening light at Königsplatz" },
+      "lat": 48.1458, "lon": 11.5655,
+      "category": "square", "area": "Maxvorstadt",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "good_after_dark": true,
+      "description": {
+        "de": "Säulen wie im alten Griechenland, weite Rasenflächen – abends wunderschön beleuchtet.",
+        "en": "Columns like ancient Greece and wide lawns – beautifully lit in the evening."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "gaertnerplatz",
+      "name": { "de": "Leute schauen am Gärtnerplatz", "en": "People-watching at Gärtnerplatz" },
+      "lat": 48.1313, "lon": 11.5762,
+      "category": "square", "area": "Isarvorstadt",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "friends", "partner"],
+      "seasons": [],
+      "good_after_dark": true,
+      "description": {
+        "de": "Ein runder Blumenplatz vor dem Theater. Hinsetzen, Leute beobachten, das Viertel genießen.",
+        "en": "A round flower square in front of the theatre. Sit down, watch people, enjoy the neighbourhood."
+      },
+      "phrase_hint": { "phrase": "Servus", "meaning": { "de": "Hallo / Tschüss", "en": "hello / bye" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "hirschgarten",
+      "name": { "de": "Hirsche im Hirschgarten", "en": "Deer at the Hirschgarten" },
+      "lat": 48.1474, "lon": 11.5135,
+      "category": "animals", "area": "Neuhausen-Nymphenburg",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Ein Gehege mit Hirschen direkt neben einem der größten Biergärten der Stadt. Kinder lieben es.",
+        "en": "A deer enclosure right next to one of the city's biggest beer gardens. Kids love it."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "luitpoldpark",
+      "name": { "de": "Auf den Luitpoldhügel", "en": "Up the Luitpold hill" },
+      "lat": 48.1717, "lon": 11.5694,
+      "category": "park", "area": "Schwabing-West",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "description": {
+        "de": "Der Hügel wurde aus Trümmern des Krieges aufgeschüttet – heute ein grüner Aussichtspunkt über Schwabing.",
+        "en": "The hill was built from wartime rubble – today it is a green viewpoint over Schwabing."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "hofbraeuhaus",
+      "name": { "de": "Blasmusik im Hofbräuhaus", "en": "Brass band at the Hofbräuhaus" },
+      "lat": 48.1376, "lon": 11.5797,
+      "category": "food", "area": "Altstadt",
+      "indoor": true, "free": false, "duration_minutes": 90,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "23:00",
+      "description": {
+        "de": "Holzbänke, Blasmusik und riesige Brezn. Touristisch? Ja. Gemütlich bei Regen? Auch ja.",
+        "en": "Wooden benches, brass music and huge pretzels. Touristy? Yes. Cosy on a rainy day? Also yes."
+      },
+      "phrase_hint": { "phrase": "A Mass", "meaning": { "de": "ein Liter Bier", "en": "a litre of beer" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "residenz",
+      "name": { "de": "Residenz München", "en": "Munich Residenz" },
+      "lat": 48.1410, "lon": 11.5785,
+      "category": "museum", "area": "Altstadt",
+      "indoor": true, "free": false, "duration_minutes": 120,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "opens_at": "10:00", "closes_at": "17:00",
+      "description": {
+        "de": "Das Stadtschloss der bayerischen Könige mit prunkvollen Sälen. Vorher den Löwen am Eingang für Glück über die Schilde streichen!",
+        "en": "The palace of Bavaria's kings with lavish halls. Rub the lions' shields at the entrance for luck first!"
+      },
+      "phrase_hint": { "phrase": "Kini", "meaning": { "de": "König (meist Ludwig II.)", "en": "king (usually Ludwig II)" } },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "karlsplatz-brunnen",
+      "name": { "de": "Füße kühlen am Stachus-Brunnen", "en": "Cool your feet at the Stachus fountain" },
+      "lat": 48.1390, "lon": 11.5655,
+      "category": "square", "area": "Altstadt",
+      "indoor": false, "free": true, "duration_minutes": 20,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": ["summer"],
+      "description": {
+        "de": "Am Karlsplatz sprudelt im Sommer ein großer Brunnen. Hinsetzen, Füße rein, durchatmen.",
+        "en": "In summer a big fountain bubbles at Karlsplatz. Sit down, dip your feet, breathe."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "maximilianeum",
+      "name": { "de": "Zum beleuchteten Maximilianeum", "en": "Walk to the lit-up Maximilianeum" },
+      "lat": 48.1365, "lon": 11.5945,
+      "category": "view", "area": "Haidhausen",
+      "indoor": false, "free": true, "duration_minutes": 30,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "good_after_dark": true,
+      "description": {
+        "de": "Über die Isarbrücke zum Sitz des Bayerischen Landtags. Abends leuchtet die Fassade golden.",
+        "en": "Cross the Isar bridge to the seat of the Bavarian parliament. In the evening the façade glows golden."
+      },
+      "muenchen_de_url": ""
+    },
+    {
+      "id": "friedensengel",
+      "name": { "de": "Goldener Friedensengel", "en": "The golden Angel of Peace" },
+      "lat": 48.1436, "lon": 11.5975,
+      "category": "view", "area": "Bogenhausen",
+      "indoor": false, "free": true, "duration_minutes": 20,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "seasons": [],
+      "good_after_dark": true,
+      "description": {
+        "de": "Ein goldener Engel auf einer hohen Säule über der Isar. Von den Stufen aus schaust du die Prinzregentenstraße hinunter.",
+        "en": "A golden angel on a tall column above the Isar. From the steps you look down Prinzregentenstraße."
+      },
+      "muenchen_de_url": ""
+    }
+  ]
+}

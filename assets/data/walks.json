@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": "Seed walks: 3 stops each, ordered for walking. Straight-line display only, no routing API.",
+  "items": [
+    {
+      "id": "altstadt-glimmers",
+      "title": { "de": "Altstadt-Glitzern", "en": "Old town glimmers" },
+      "intro": { "de": "Gold, Marmor und Marktduft – in einer halben Stunde.", "en": "Gold, marble and market smells – in half an hour." },
+      "area": "Altstadt",
+      "duration_minutes": 35,
+      "stops": [
+        { "name": { "de": "Asamkirche", "en": "Asamkirche" }, "lat": 48.1350, "lon": 11.5697, "kind": "church", "note": { "de": "Kurz rein und nach oben schauen.", "en": "Pop in and look up." } },
+        { "name": { "de": "Maibaum am Viktualienmarkt", "en": "Maypole at Viktualienmarkt" }, "lat": 48.1353, "lon": 11.5761, "kind": "market", "note": { "de": "Welche Handwerke zeigen die Figuren?", "en": "Which trades do the figures show?" } },
+        { "name": { "de": "Fischbrunnen am Marienplatz", "en": "Fish Fountain at Marienplatz" }, "lat": 48.1372, "lon": 11.5759, "kind": "fountain", "note": { "de": "Ein Münchner Treffpunkt seit Generationen.", "en": "A Munich meeting point for generations." } }
+      ]
+    },
+    {
+      "id": "english-garden",
+      "title": { "de": "Welle, Tempel, Turm", "en": "Wave, temple, tower" },
+      "intro": { "de": "Der Englische Garten in drei Stationen.", "en": "The English Garden in three stops." },
+      "area": "Englischer Garten",
+      "duration_minutes": 50,
+      "stops": [
+        { "name": { "de": "Eisbachwelle", "en": "Eisbach wave" }, "lat": 48.1434, "lon": 11.5878, "kind": "water", "note": { "de": "Wie lange schafft es ein Surfer?", "en": "How long can a surfer stay on?" } },
+        { "name": { "de": "Monopteros", "en": "Monopteros" }, "lat": 48.1497, "lon": 11.5897, "kind": "view", "note": { "de": "Oben: Blick auf die Türme der Stadt.", "en": "At the top: a view of the city's towers." } },
+        { "name": { "de": "Chinesischer Turm", "en": "Chinese Tower" }, "lat": 48.1525, "lon": 11.5920, "kind": "sight", "note": { "de": "Zähl die Stockwerke der Pagode.", "en": "Count the pagoda's storeys." } }
+      ]
+    },
+    {
+      "id": "isar-lights",
+      "title": { "de": "Isar-Lichter", "en": "Isar lights" },
+      "intro": { "de": "Am schönsten in der Dämmerung.", "en": "Loveliest at dusk." },
+      "area": "Lehel / Haidhausen",
+      "duration_minutes": 45,
+      "stops": [
+        { "name": { "de": "Müller'sches Volksbad", "en": "Müller'sches Volksbad" }, "lat": 48.1312, "lon": 11.5892, "kind": "sight", "note": { "de": "Jugendstil-Türmchen an der Isar.", "en": "Art Nouveau turrets by the Isar." } },
+        { "name": { "de": "Maximilianeum", "en": "Maximilianeum" }, "lat": 48.1365, "lon": 11.5945, "kind": "view", "note": { "de": "Abends leuchtet die Fassade golden.", "en": "In the evening the façade glows golden." } },
+        { "name": { "de": "Friedensengel", "en": "Angel of Peace" }, "lat": 48.1436, "lon": 11.5975, "kind": "view", "note": { "de": "Setz dich auf die Stufen und schau zur Stadt.", "en": "Sit on the steps and look back at the city." } }
+      ]
+    },
+    {
+      "id": "kunstareal",
+      "title": { "de": "Grüne Ecke im Kunstareal", "en": "Green corner of the art quarter" },
+      "intro": { "de": "Ein kleiner Park, ein griechischer Platz und eine gelbe Villa.", "en": "A little park, a Greek square and a yellow villa." },
+      "area": "Maxvorstadt",
+      "duration_minutes": 30,
+      "stops": [
+        { "name": { "de": "Alter Botanischer Garten", "en": "Old Botanical Garden" }, "lat": 48.1424, "lon": 11.5638, "kind": "park", "note": { "de": "Such den Neptunbrunnen.", "en": "Look for the Neptune fountain." } },
+        { "name": { "de": "Königsplatz", "en": "Königsplatz" }, "lat": 48.1458, "lon": 11.5655, "kind": "square", "note": { "de": "Säulen wie in Athen.", "en": "Columns like in Athens." } },
+        { "name": { "de": "Garten am Lenbachhaus", "en": "Lenbachhaus garden" }, "lat": 48.1468, "lon": 11.5637, "kind": "park", "note": { "de": "Ein ruhiger Garten vor der gelben Villa.", "en": "A quiet garden in front of the yellow villa." } }
+      ]
+    }
+  ]
+}

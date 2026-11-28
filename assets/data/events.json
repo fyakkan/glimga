@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "note": "ALL dates and hours are estimates based on previous years and MUST be verified for 2026 (set verified: true once checked). Hours are simplified to one daily window.",
+  "items": [
+    {
+      "id": "christkindlmarkt-marienplatz",
+      "name": { "de": "Christkindlmarkt am Marienplatz", "en": "Christmas market at Marienplatz" },
+      "category": "christmas_market", "area": "Altstadt",
+      "lat": 48.1372, "lon": 11.5757,
+      "start_date": "2026-11-23", "end_date": "2026-12-24",
+      "opens_at": "10:00", "closes_at": "21:00",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Der große Markt vor dem Rathaus: riesiger Christbaum, Krippen, gebrannte Mandeln und Glühwein.",
+        "en": "The big market in front of the town hall: a giant Christmas tree, nativity scenes, roasted almonds and mulled wine."
+      },
+      "phrase_hint": { "phrase": "Schmankerl", "meaning": { "de": "Leckerei", "en": "a tasty treat" } },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "weihnachtsdorf-residenz",
+      "name": { "de": "Weihnachtsdorf im Kaiserhof der Residenz", "en": "Christmas village in the Residenz courtyard" },
+      "category": "christmas_market", "area": "Altstadt",
+      "lat": 48.1413, "lon": 11.5788,
+      "start_date": "2026-11-23", "end_date": "2026-12-22",
+      "opens_at": "11:00", "closes_at": "21:00",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Kleine Holzhäuschen im Schlosshof, mit Märchenfiguren für Kinder. Ruhiger als der Marienplatz.",
+        "en": "Little wooden huts in the palace courtyard, with fairy-tale figures for kids. Calmer than Marienplatz."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "mittelaltermarkt-wittelsbacherplatz",
+      "name": { "de": "Mittelaltermarkt am Wittelsbacherplatz", "en": "Medieval market at Wittelsbacherplatz" },
+      "category": "christmas_market", "area": "Altstadt",
+      "lat": 48.1430, "lon": 11.5765,
+      "start_date": "2026-11-23", "end_date": "2026-12-23",
+      "opens_at": "11:00", "closes_at": "21:00",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Gaukler, Fackeln, Schmiede und Met – Weihnachtsmarkt wie vor 500 Jahren.",
+        "en": "Jugglers, torches, blacksmiths and mead – a Christmas market like 500 years ago."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "tollwood-winter",
+      "name": { "de": "Tollwood Winterfestival", "en": "Tollwood Winter Festival" },
+      "category": "christmas_market", "area": "Theresienwiese",
+      "lat": 48.1318, "lon": 11.5490,
+      "start_date": "2026-11-25", "end_date": "2026-12-31",
+      "opens_at": "14:00", "closes_at": "23:00",
+      "indoor": false, "free": true, "duration_minutes": 120,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Bunte Zelte auf der Theresienwiese: Essen aus aller Welt, Kunsthandwerk und Musik. Der Eintritt aufs Gelände ist frei.",
+        "en": "Colourful tents on the Theresienwiese: food from around the world, crafts and music. Entry to the grounds is free."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "christkindlmarkt-chinesischer-turm",
+      "name": { "de": "Christkindlmarkt am Chinesischen Turm", "en": "Christmas market at the Chinese Tower" },
+      "category": "christmas_market", "area": "Englischer Garten",
+      "lat": 48.1527, "lon": 11.5921,
+      "start_date": "2026-11-27", "end_date": "2026-12-23",
+      "opens_at": "12:00", "closes_at": "20:30",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Mitten im Englischen Garten, mit Kinderkarussell und Eisstockbahn unter der leuchtenden Pagode.",
+        "en": "In the middle of the English Garden, with a kids' carousel and curling lanes beneath the glowing pagoda."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "pink-christmas",
+      "name": { "de": "Pink Christmas am Stephansplatz", "en": "Pink Christmas at Stephansplatz" },
+      "category": "christmas_market", "area": "Altstadt",
+      "lat": 48.1335, "lon": 11.5670,
+      "start_date": "2026-11-23", "end_date": "2026-12-23",
+      "opens_at": "12:00", "closes_at": "22:00",
+      "indoor": false, "free": true, "duration_minutes": 60,
+      "suitable_for": ["alone", "friends", "partner"],
+      "description": {
+        "de": "Münchens queerer Weihnachtsmarkt: viel Pink, viel Glitzer, sehr herzlich.",
+        "en": "Munich's queer Christmas market: lots of pink, lots of glitter, very warm-hearted."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "weihnachtsmarkt-haidhausen",
+      "name": { "de": "Haidhauser Weihnachtsmarkt am Weißenburger Platz", "en": "Haidhausen Christmas market at Weißenburger Platz" },
+      "category": "christmas_market", "area": "Haidhausen",
+      "lat": 48.1285, "lon": 11.5960,
+      "start_date": "2026-11-23", "end_date": "2026-12-24",
+      "opens_at": "11:00", "closes_at": "20:30",
+      "indoor": false, "free": true, "duration_minutes": 45,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Ein kleiner Viertelmarkt rund um den Brunnen – hier treffen sich die Nachbarn.",
+        "en": "A small neighbourhood market around the fountain – this is where the neighbours meet."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "eiszauber-karlsplatz",
+      "name": { "de": "Eislaufen beim Münchner Eiszauber", "en": "Ice skating at Münchner Eiszauber" },
+      "category": "ice_skating", "area": "Karlsplatz",
+      "lat": 48.1392, "lon": 11.5658,
+      "start_date": "2026-11-20", "end_date": "2027-01-06",
+      "opens_at": "10:00", "closes_at": "22:00",
+      "indoor": false, "free": false, "duration_minutes": 60,
+      "suitable_for": ["alone", "kids", "friends", "partner"],
+      "description": {
+        "de": "Eislaufen mitten in der Stadt am Stachus, mit Musik und Lichtern. Schlittschuhe kann man leihen.",
+        "en": "Ice skating in the city centre at Stachus, with music and lights. You can rent skates."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "tollwood-sommer",
+      "name": { "de": "Tollwood Sommerfestival", "en": "Tollwood Summer Festival" },
+      "category": "festival", "area": "Olympiapark",
+      "lat": 48.1690, "lon": 11.5470,
+      "start_date": "2026-06-24", "end_date": "2026-07-19",
+      "opens_at": "14:00", "closes_at": "23:00",
+      "indoor": false, "free": true, "duration_minutes": 120,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Zelte, Musik und Essen aus aller Welt im Olympiapark Süd. Das Gelände ist frei zugänglich.",
+        "en": "Tents, music and food from around the world in the south of the Olympic Park. The grounds are free to enter."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "kocherlball",
+      "name": { "de": "Kocherlball am Chinesischen Turm", "en": "Kocherlball at the Chinese Tower" },
+      "category": "festival", "area": "Englischer Garten",
+      "lat": 48.1525, "lon": 11.5920,
+      "start_date": "2026-07-19", "end_date": "2026-07-19",
+      "opens_at": "06:00", "closes_at": "10:00",
+      "indoor": false, "free": true, "duration_minutes": 120,
+      "suitable_for": ["alone", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Früh um sechs wird im Biergarten getanzt – wie früher, als Köchinnen und Diener vor der Arbeit feierten.",
+        "en": "At six in the morning people dance in the beer garden – like the cooks and servants who partied before work long ago."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "jakobidult",
+      "name": { "de": "Jakobidult am Mariahilfplatz", "en": "Jakobidult fair at Mariahilfplatz" },
+      "category": "market", "area": "Au",
+      "lat": 48.1270, "lon": 11.5810,
+      "start_date": "2026-07-25", "end_date": "2026-08-02",
+      "opens_at": "10:00", "closes_at": "20:00",
+      "indoor": false, "free": true, "duration_minutes": 90,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Der Sommer-Jahrmarkt in der Au: Töpfe, Trödel, Karussells und Steckerlfisch.",
+        "en": "The summer fair in the Au: pots and pans, flea market finds, carousels and grilled fish on a stick."
+      },
+      "muenchen_de_url": "",
+      "verified": false
+    },
+    {
+      "id": "oktoberfest",
+      "name": { "de": "Oktoberfest", "en": "Oktoberfest" },
+      "category": "festival", "area": "Theresienwiese",
+      "lat": 48.1316, "lon": 11.5497,
+      "start_date": "2026-09-19", "end_date": "2026-10-04",
+      "opens_at": "10:00", "closes_at": "23:00",
+      "indoor": false, "free": true, "duration_minutes": 180,
+      "suitable_for": ["alone", "kids", "friends", "partner", "grandparents"],
+      "description": {
+        "de": "Fahrgeschäfte, Lebkuchenherzen und Blasmusik. Unter der Woche vormittags ist es am entspanntesten.",
+        "en": "Rides, gingerbread hearts and brass bands. Weekday mornings are the most relaxed."
+      },
+      "phrase_hint": { "phrase": "O'zapft is!", "meaning": { "de": "Es ist angezapft!", "en": "The keg is tapped!" } },
+      "muenchen_de_url": "",
+      "verified": false
+    }
+  ]
+}

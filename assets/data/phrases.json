@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "items": [
+    { "id": "servus", "phrase": "Servus", "meaning": { "de": "Hallo / Tschüss", "en": "hello / bye" }, "example": { "de": "Servus, wie geht's?", "en": "Servus, how are you?" } },
+    { "id": "gruess-gott", "phrase": "Grüß Gott", "meaning": { "de": "Guten Tag (höflich)", "en": "hello (polite)" } },
+    { "id": "griass-di", "phrase": "Griaß di", "meaning": { "de": "Hallo (zu einer Person)", "en": "hi (to one person)" } },
+    { "id": "pfiat-di", "phrase": "Pfiat di", "meaning": { "de": "Tschüss (zu einer Person)", "en": "bye (to one person)" } },
+    { "id": "habedere", "phrase": "Habe d'Ehre", "meaning": { "de": "herzlicher Gruß, Hallo/Tschüss", "en": "a warm hello / goodbye" } },
+    { "id": "a-mass", "phrase": "A Mass", "meaning": { "de": "ein Liter Bier", "en": "a litre of beer" } },
+    { "id": "brezn", "phrase": "Brezn", "meaning": { "de": "Brezel", "en": "pretzel" } },
+    { "id": "semmel", "phrase": "Semmel", "meaning": { "de": "Brötchen", "en": "bread roll" } },
+    { "id": "obatzda", "phrase": "Obatzda", "meaning": { "de": "Käsecreme mit Paprika", "en": "spiced cheese spread" } },
+    { "id": "oachkatzlschwoaf", "phrase": "Oachkatzlschwoaf", "meaning": { "de": "Eichhörnchenschwanz – der Zungenbrecher!", "en": "squirrel's tail – the famous tongue twister!" } },
+    { "id": "fei", "phrase": "fei", "meaning": { "de": "wirklich, aber (Verstärkung)", "en": "really, you know (for emphasis)" }, "example": { "de": "Des is fei guad!", "en": "That's really good!" } },
+    { "id": "gaudi", "phrase": "a Gaudi", "meaning": { "de": "ein großer Spaß", "en": "great fun" } },
+    { "id": "schmankerl", "phrase": "Schmankerl", "meaning": { "de": "Leckerei", "en": "a tasty treat" } },
+    { "id": "dahoam", "phrase": "dahoam", "meaning": { "de": "zu Hause", "en": "at home" } },
+    { "id": "bassd-scho", "phrase": "Bassd scho", "meaning": { "de": "passt schon, alles gut", "en": "it's all good" } },
+    { "id": "gell", "phrase": "gell?", "meaning": { "de": "oder? / nicht wahr?", "en": "right?" } },
+    { "id": "minga", "phrase": "Minga", "meaning": { "de": "München", "en": "Munich" } },
+    { "id": "grantig", "phrase": "grantig", "meaning": { "de": "schlecht gelaunt", "en": "grumpy" } },
+    { "id": "schee", "phrase": "schee", "meaning": { "de": "schön", "en": "beautiful" } },
+    { "id": "kini", "phrase": "Kini", "meaning": { "de": "König (meist Ludwig II.)", "en": "king (usually Ludwig II)" } },
+    { "id": "radl", "phrase": "Radl", "meaning": { "de": "Fahrrad", "en": "bicycle" } }
+  ]
+}

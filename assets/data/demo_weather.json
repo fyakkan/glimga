@@ -1,0 +1,8 @@
+{
+  "note": "Offline fallback used only when Open-Meteo is unreachable and nothing is cached.",
+  "condition": "partly_cloudy",
+  "weather_code": 2,
+  "temperature_c": 4.0,
+  "is_day": true,
+  "wind_kmh": 8
+}
