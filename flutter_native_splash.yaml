@@ -1,17 +1,20 @@
-# Launch screen: cream background with the icon centred (Android incl. the
-# Android 12+ splash API, and iOS). Generate with:
-#   dart run flutter_native_splash:create
-# If assets/branding/splash.png exists, replace icon.png below with it.
+# Launch screen: cream background, Glimga logo centred, no text.
+# Regenerate with: dart run flutter_native_splash:create
+# The native splash is removed automatically when Flutter draws its first
+# frame (no preserve()), and the Android window behind Flutter is cream too.
 flutter_native_splash:
   color: "#FBF6EE"
-  image: assets/branding/icon.png
+  image: assets/branding/splash.png
+  # We have no dark theme: keep the same cream look in dark mode.
+  color_dark: "#FBF6EE"
+  image_dark: assets/branding/splash.png
   android_12:
-    # Android 12+ shows the icon in a circle: keep important parts in the
-    # middle two thirds of the image.
-    image: assets/branding/icon.png
+    # 1152 px canvas, logo inside the 768 px circle that Android 12+ shows.
+    image: assets/branding/splash_android12.png
     color: "#FBF6EE"
-    icon_background_color: "#FBF6EE"
-  ios: true
+    image_dark: assets/branding/splash_android12.png
+    color_dark: "#FBF6EE"
   android: true
+  ios: true
   web: false
   fullscreen: false

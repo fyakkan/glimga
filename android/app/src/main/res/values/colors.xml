@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FBF6EE</color>
+    <!-- Window behind Flutter: same cream as the splash and the app, so no white/black flash. -->
+    <color name="glimga_cream">#FBF6EE</color>
+</resources>

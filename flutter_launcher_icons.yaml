@@ -1,15 +1,20 @@
-# App icon for Android (incl. adaptive icon) and iOS.
-# Source: assets/branding/icon.png (1024x1024, PNG). Generate with:
-#   dart run flutter_launcher_icons
+# App icon for Android (legacy + adaptive) and iOS from the Glimga logo.
+# Regenerate with: dart run flutter_launcher_icons
+# assets/branding/icon_foreground.png is the logo on a transparent 1024 px
+# canvas, scaled to fit the adaptive-icon safe zone (66 dp circle of 108 dp),
+# made from icon.png (white background removed).
 flutter_launcher_icons:
   image_path: "assets/branding/icon.png"
-  android: "launcher_icon"
+  # true = overwrite the default ic_launcher, so no Flutter icon is left.
+  android: true
   ios: true
-  # App Store icons must not have transparency.
+  # The logo has no alpha channel; keep the flag so iOS never gets one.
   remove_alpha_ios: true
+  background_color_ios: "#FBF6EE"
   min_sdk_android: 24
-  # Adaptive icon (Android 8+): cream background (GlimgaColors.background),
-  # the icon as foreground, inset so launcher masks never cut it.
   adaptive_icon_background: "#FBF6EE"
-  adaptive_icon_foreground: "assets/branding/icon.png"
-  adaptive_icon_foreground_inset: 16
+  adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+  # Padding is already in icon_foreground.png.
+  adaptive_icon_foreground_inset: 0
+  # No monochrome (themed) icon: the logo relies on colour (face, trims,
+  # ticket, pin) and does not read as a one-colour silhouette.
