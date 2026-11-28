@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 19:45 (Phase 4 final build: photo cards, real data, real news, Maps names; QA on emulators).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (UI feedback round: 14 changes in 10 steps; QA on the Android emulators + iOS simulator, real phones not connected).
 
 ## Checklist
 
@@ -14,7 +14,7 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 19:45 (Pha
 - [x] Swipe made obvious (deck, one-time peek, first-use hint)
 - [x] Smile unlock (camera + ML Kit + Skip path) – needs a real device test
 - [x] Bingo of the day
-- [x] Event of the day
+- [x] ~~Event of the day~~ replaced by Munich secret of the day (UI feedback round)
 - [x] Tiny mission (streak, demo controls)
 - [x] Good news card: 4 real items (Rathaus Umschau, 27 Nov 2026), own wording, no samples
 - [x] Glimmer Walk "Surprise me" (OSM map, Open in Maps)
@@ -39,6 +39,10 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 19:45 (Pha
 - [ ] Release APK installed on the real demo phone (built; phone not connected during Phase 4)
 - [ ] iOS on the real iPhone: release build compiles + signs (Personal Team) and installs; launch blocked until the developer profile is trusted on the phone; full iOS QA not done
 - [ ] Backup demo video
+- [x] UI feedback round steps 1-9 (removals + Photo credits, swipe feel + Skip, filter sheet, secret
+      of the day, generic fallbacks, Me menu, fonts, Phosphor icons, Christmas look)
+- [x] UI feedback round step 10 on emulators/simulator (EN, DE 1.3x, tablet, iOS sim)
+- [ ] UI feedback round on the real Android phone and the real iPhone (not connected)
 
 ## Done (Phase 1)
 
@@ -291,9 +295,80 @@ Debug APK on `emulator-5554` (Medium Phone, API 36, 1080x2400, DE) and `emulator
 - Pink Christmas / Haidhausen / Adventsspektakel "free" status: not stated on the pages (public
   markets, kept free). Viktualienmarkt hours are the city's minimum selling hours.
 
+## UI feedback round (Sat 28 Nov, 14 changes in 10 steps)
+
+**What changed** (one commit per step)
+1. Removals: no wordmark/logo in the Today top bar or the tablet rail (demo switch: long-press the
+   greeting); card without why-now chip, save button and More info (tap opens the sheet); sheet
+   without photo credit and category row, with a Save / Saved action; Me without licence text.
+   Licence compliance: a **Photo credits** page lists every bundled photo (author, licence, source
+   link; a test checks every jpg in assets/images is listed). OSM attribution stays on the map.
+   Onboarding keeps its wordmark on purpose (it introduces the app; it is not an app bar).
+2. Swipe: flutter_card_swiper treated its "threshold" as **pixels** (cards flew after 50 px, ~14 %
+   of the width), ignored fling speed and used a pan recogniser (36 px slop), so the page stole
+   diagonal swipes steeper than 30 degrees. Replaced by a small `SwipeDeck`: horizontal-drag
+   recogniser (card vs page decided at 45 degrees after the touch slop, then axis-locked), a card
+   goes at **38 % of its width** or a fling **>= 800 dp/s** (after >= 32 dp), otherwise it springs
+   back. "Next" -> **Skip** (DE "Weiter": "Überspringen" needs ~150 px, the button has ~110 px on a
+   360 dp phone even at 1.0x), no arrow. The drag label is plain white text with a soft shadow that
+   fades in with the distance (picked over "nothing": it says what letting go will do).
+   BouncingScrollPhysics on Android left as is (project rule: iOS feel on both platforms); with the
+   new recogniser the page and the card no longer fight over diagonal drags.
+3. Filters live in a sheet behind a 56 dp button top right (amber dot when any filter is set);
+   changes re-rank the deck immediately; persisted in shared_preferences; onboarding company is
+   only the starting value; company setting removed from Me.
+4. Surprise tab: smile/Skip reveals the **Munich secret of the day** (17 secrets, DE + EN, own
+   words, each checked against its source text, all source URLs HTTP 200, one per day,
+   deterministic). Show on map = Google Maps "<place>, München". Event of the day removed (events
+   still rank on Today). Bingo moved to Today under "3 good things".
+5. Fallback photos: 8 generic distant Munich views (skyline with Frauenkirche, city with the Alps,
+   Olympiaberg and Alter Peter views, Isar), CC BY / CC BY-SA, source pages 200, max 1000 px,
+   JPEG 80, **1.5 MB** in total (all bundled images 7.6 MB). Per card id, never the same view on two
+   cards in a row (tested over 40 days x every time filter).
+6. Me = grouped menu (56+ dp rows): Saved ideas, Filters, Language, Are you from Munich?, Photo
+   credits, About & privacy (what Glimga is, camera on the phone only, nothing stored or sent,
+   data sources, Open-Meteo attribution, open-source licences, show the welcome again).
+7. Fonts: platform font for text (Roboto / SF Pro); **Fraunces** (SIL OFL, static SemiBold + Bold,
+   72 KB each, bundled) for large titles. "Agrave Pro" does exist on Google Fonts (added Oct 2026)
+   but it is a handwriting sans, not a serif, so Fraunces was used. Figtree + google_fonts removed.
+   Tests load real Roboto + Fraunces (`test/flutter_test_config.dart`).
+8. Icons: Phosphor (MIT) everywhere, regular; fill for the selected tab (sun, gift, footprints,
+   user). Walk: path, map pin (start), compass (directions), checkered flag (destination).
+9. Christmas look 20 Nov - 6 Jan (demo switch: Auto / on / off): twinkling fairy lights along the
+   top edge of every page, pale firs in the bottom corners, three baubles on Today (own band above
+   the greeting), lights along the bottom bar. Drawn in code, behind content, IgnorePointer, no
+   animation with reduce motion; tree opacity keeps every text colour AA (tested).
+10. QA fixes: German 1.3x with Roboto broke long words in bingo tiles ("Lebkuchenh|erz") and
+   "Zurücksetzen" in the filter sheet. Bingo tiles got narrower side padding and 12 items were
+   reworded (e.g. "Lebkuchen-Herz", "Musik auf der Straße"); a test measures every bingo word with
+   real Roboto at 360 dp / 1.3x. Filter buttons are stacked. Deck back cards peek slimly again.
+
+**Verified**
+- `flutter analyze` clean, **232 tests** pass (new: filter persistence, secret of the day
+  deterministic + sources, no repeated fallback in a row, Christmas date range + AA + reduce motion,
+  Photo credits lists every bundled photo, swipe thresholds/axis, bingo words fit, fonts, icons).
+- Android phone **emulator** (API 36, release APK), EN: onboarding, Today, card sheet (Save), filter
+  sheet (dot badge, persistence across restart), Bingo on Today, Surprise -> Skip -> secret ->
+  Show on map (Google Maps opened on "Mariensäule, München"), Walk "Surprise me" map, Me menu,
+  Photo credits, About. DE + 1.3x: every screen, no overflow, no word broken mid-word (after fixes).
+- Swipe feel probes with real input events (release): 25 % drag springs back, 45 % drag swipes,
+  a quick 57 dp flick swipes, a steep diagonal drag on the card scrolls the page and leaves the card.
+- Tablet emulator (landscape): Christmas lights/baubles right of the rail, no overlap.
+- **iOS simulator** (iPhone 16, iOS 18.3, debug): onboarding, Today EN and DE at the largest
+  test text size (XXXL): SF Pro body, Fraunces titles, lights clear of the Dynamic Island, no
+  overflow. (No tap automation on the simulator, so only the first screens.)
+- Screenshots: `docs/screenshots/` (11 phone, 1 tablet, 1 iOS simulator).
+
+**Not verified**
+- Real Android phone and real iPhone: neither was connected. The swipe/scroll feel by hand (incl.
+  whether bouncing feels too loose on Android) still needs a real finger.
+- iOS beyond the Today screen (sheets, camera prompt, Maps) only via widget tests.
+- The secret "Eisbach wave": the story is historical (1970s, legal since 2010); whether the wave is
+  up right now was not checked (it was gone for a while in late 2025).
+
 ## In progress
 
-- Nothing. Phase 4 stopped for review.
+- Nothing. UI feedback round stopped for review.
 
 ## Next
 

@@ -6,14 +6,17 @@ A hackaTUM 2026 project for the City of Munich challenge "Happy vibes Munich". G
 nice thing to do in Munich right now – based on the live weather, the season, the time of day and
 who you are with – and adds a bit of everyday joy around it:
 
-- **Today:** a swipeable deck of full-photo cards ("I'll do it" / "Next"), each with a short
-  "why now" ("Dry, -1 °C → perfect weather for mulled wine & lights"), a tiny mission of the day
-  with a streak, filters, and "3 good things in Munich today".
-- **Surprise:** smile at the front camera to unlock today's Munich Bingo and the event of the day.
-  A Skip button is always there.
+- **Today:** a swipeable deck of full-photo cards ("I'll do it" / "Skip"); tap a card for the
+  details and a short "why now" ("Dry, -1 °C → perfect weather for mulled wine & lights"). Filters
+  (time, company, free) in a sheet, a tiny mission with a streak, "3 good things in Munich today"
+  and the Munich Bingo of the day.
+- **Surprise:** smile at the front camera to unlock the Munich secret of the day (a little-known
+  fact or hidden spot, checked against a source, with "Show on map"). A Skip button is always there.
 - **Walk:** a 3-stop Glimmer Walk on a map ("Surprise me"), or a nicer way to a destination. Start
   the whole route in Google Maps, or follow the in-app step-by-step guide.
-- **Me:** glimmers this week, saved ideas, language and company settings.
+- **Me:** glimmers this week, then a menu: saved ideas, filters, language, "Are you from Munich?",
+  photo credits, about & privacy.
+- **Christmas look** from 20 Nov to 6 Jan: fairy lights, firs and baubles, all drawn in code.
 
 For all ages: big text, high contrast, large tap targets, no login, no typing, German and English.
 Android + iOS, phones and tablets. The AI is invisible – there is no chatbot.
@@ -48,11 +51,14 @@ App icon and launch screen: put `assets/branding/icon.png` in place and run the 
   the offline fallback. Sunset is computed on the device.
 - **Maps:** © OpenStreetMap contributors (tiles); walks open in Google Maps via public URLs (no key).
 - **Photos:** Wikimedia Commons, free licences only, bundled in the app; author, licence and source
-  page are shown under "More info" for every photo.
+  page are listed for every photo on the Photo credits page (Me menu).
 - **Good news:** picked by hand from the city's press service (Rathaus Umschau), headlines and
   summaries in our own words with a link to the source. Next step: an offline pipeline in
   `tools/news_pipeline/`.
-- **Font:** Figtree (SIL Open Font License), bundled.
+- **Secrets of the day:** checked against Wikipedia, told in our own words (sources in
+  [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)).
+- **Fonts and icons:** Fraunces (SIL Open Font License, bundled) for titles, the platform font for
+  text; Phosphor Icons (MIT).
 
 ## Privacy
 
@@ -65,7 +71,8 @@ App icon and launch screen: put `assets/branding/icon.png` in place and run the 
 
 ## Screenshots
 
-Phone: onboarding, Today card, Surprise unlocked, Bingo, walk map, Me; tablet: Today – in
+Phone: onboarding, Today card, card details, filters, Bingo, Surprise, secret of the day, walk
+map, Me, Photo credits, About; tablet and iOS simulator: Today – in
 [docs/screenshots/](docs/screenshots/).
 
 Developer notes: [CLAUDE.md](CLAUDE.md) and [docs/PROGRESS.md](docs/PROGRESS.md).

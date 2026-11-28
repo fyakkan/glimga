@@ -60,7 +60,7 @@ Winter hours and free/paid status. `muenchen_de_url` is only set where a real mu
 
 ## Photos
 
-Every photo comes from Wikimedia Commons with a free licence; author, licence and file page are stored next to the image (`photo` in the JSON, `lib/data/fallback_photos.dart` for the general Munich photos) and shown in "More info". Picked by `tools/place_photos/fetch_place_photos.dart`, reviewed by a human; rejected files are listed in the tool.
+Every photo comes from Wikimedia Commons with a free licence; author, licence and file page are stored next to the image (`photo` in the JSON, `lib/data/fallback_photos.dart` for the general Munich views) and listed on the Photo credits page (Me menu). Picked by `tools/place_photos/fetch_place_photos.dart`, reviewed by a human; rejected files are listed in the tool.
 
 ## Munich secrets (assets/data/secrets.json)
 

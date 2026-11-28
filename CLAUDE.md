@@ -11,7 +11,7 @@ targets, no login, no typing, one main action per screen. **AI is invisible – 
 
 Home ("Today"): greeting + weather, a swipeable stack of ONE-AT-A-TIME suggestion cards (what to do
 today in Munich, based on weather, date/season, time of day and filters), a "Smile for today's
-surprise" button (on-device smile detection unlocks Bingo of the day + Event of the day), a Tiny
+surprise" tab (on-device smile detection unlocks the Munich secret of the day), Bingo of the day, a Tiny
 mission of the day, a Glimmer Walk (3-stop mini walk on a map) and a small "3 good things in Munich
 today" card read from cached JSON. Cards link to the official muenchen.de page where one matches
 ("More on muenchen.de") – we **complement** the city's tips, we don't copy them.
@@ -53,8 +53,8 @@ overflow. Primary demo device: a real Android phone.
    `Co-Authored-By: Claude` trailer or any "Generated with Claude Code" line to commits or PRs.
    `.claude/settings.json` sets `{"includeCoAuthoredBy": false}`. After committing, check with
    `git log -1 --format=%B`.
-7. **No emoji anywhere in the app or data.** Meaning is carried by icons (Material Symbols
-   Rounded via `lib/theme/glimga_icons.dart`, one set only) or plain words.
+7. **No emoji anywhere in the app or data.** Meaning is carried by icons (Phosphor Icons, MIT,
+   via `lib/theme/glimga_icons.dart`, one set only) or plain words.
    `test/no_emoji_test.dart` scans `lib/` and `assets/` and fails on any emoji.
 8. **UI only through theme tokens** (`lib/theme/glimga_theme.dart`): colours, text styles, spacing,
    radii. No hard-coded colours or sizes in screens. Keep AA contrast (4.5:1 text, 3:1 large
@@ -87,7 +87,7 @@ lib/
   l10n/app_strings.dart     # all UI strings, de + en (hand-written, no codegen)
 assets/data/*.json          # places, events, missions, bingo_items, phrases, walks,
                             # demo_weather, good_news
-assets/google_fonts/        # bundled Figtree TTFs (+ OFL) – no runtime font fetching
+assets/fonts/               # bundled Fraunces title font (+ OFL) – no runtime font fetching
 tools/news_pipeline/        # Python, offline, NOT part of the app
 test/                       # unit + widget tests
 docs/PROGRESS.md            # handoff status
@@ -110,8 +110,9 @@ docs/PROGRESS.md            # handoff status
   accepted by the parser). Place opening hours are conservative approximations.
 - **Strings:** add new UI text to `lib/l10n/app_strings.dart` in both languages.
 - **Design:** structure (spacing scale, radii, type hierarchy, flat bordered cards, dark info box,
-  underlined tabs) follows a community UI kit; colours, wordmark and copy are Glimga's own. Font is
-  Figtree (OFL), an open stand-in for the kit's commercial Apercu. No kit logos or illustrations.
+  underlined tabs) follows a community UI kit; colours, wordmark and copy are Glimga's own. Text uses
+  the platform font (Roboto / SF Pro), large titles Fraunces (OFL, bundled). No kit logos or
+  illustrations.
 
 ## How to run
 
@@ -124,7 +125,7 @@ flutter build apk --release
 ```
 
 Pinned for compatibility with the local Flutter 3.41.5 / Dart 3.11 SDK: `google_mlkit_face_detection
-0.14.x`, `camera 0.12.0`, `google_fonts 8.x`, `permission_handler 12.x` (13.x needs AGP 9 / Kotlin
+0.14.x`, `camera 0.12.0`, `permission_handler 12.x` (13.x needs AGP 9 / Kotlin
 2.3 / compileSdk 37), `intl 0.20.2` (pinned by flutter_localizations).
 
 ## Handoff protocol
