@@ -1,6 +1,6 @@
 # Glimga – Progress
 
-Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: navigation, swipe hints, Surprise tab).
+Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 3: mission, good news, walks, photos, states).
 
 ## Checklist
 
@@ -15,9 +15,13 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: 
 - [x] Smile unlock (camera + ML Kit + Skip path) – needs a real device test
 - [x] Bingo of the day
 - [x] Event of the day
-- [ ] Tiny mission
-- [ ] Glimmer Walk map
-- [ ] Good news card
+- [x] Tiny mission (streak, demo controls)
+- [x] Good news card (sample items labelled)
+- [x] Glimmer Walk "Surprise me" (OSM map, Open in Maps)
+- [x] Place photos (Wikimedia Commons script + app)
+- [x] Skeletons + loading/empty/error states everywhere
+- [x] Walk mode A "I want to go somewhere" (3 destinations)
+- [ ] Phase 3 on a real Android phone (map tiles, photos, Open in Maps, haptics)
 - [ ] News pipeline (tools/news_pipeline, Python, offline)
 - [ ] Real data verification (event dates 2026, place hours, muenchen.de URLs, open data exports)
 - [ ] Responsive check on devices (small phone / large phone / tablet portrait + landscape)
@@ -85,13 +89,70 @@ Feature freeze: **Sunday 06:00 Berlin**. Last update: Sat 28 Nov 2026 (Phase 2: 
   two columns only >= 840 dp and shrinks long words (max 20 %) instead of breaking them mid-word.
 - 116 tests.
 
+## Done (Phase 3)
+
+- **Tiny mission** (`features/mission/`): one per day, deterministic by date + season, outdoor missions
+  (`"outdoor": true` in missions.json) skipped on rain/snow. Done is stored per date
+  (`mission_done_v1`, "date=id"); once done the mission is kept even if the weather changes. Calm
+  streak ("3-day streak"; streak survives until the day is over; no guilt wording). Done missions
+  count toward "glimmers this week" on Me. Confetti + haptic. Demo: "Reset mission", "Set streak to
+  5" (the 5 days before today; tap Done to see 6).
+- **3 good things** (`features/good_news/`): newest 3 from good_news.json, headline + our summary +
+  source + "Read" (only when an https URL exists). All shipped items are `"sample": true` and show a
+  visible "Sample" label plus a note "Samples, not real news". Skeleton / empty / error states.
+- **Glimmer Walk "Surprise me"** (`features/glimmer_walk/`): flutter_map + OSM tiles
+  (`userAgentPackageName: de.glimga.glimga`, visible "© OpenStreetMap contributors"), numbered markers,
+  dashed straight lines, "Straight lines show direction, not the exact path.", stop list with walking
+  minutes and "Open in Maps" (geo: on Android, Apple Maps on iOS, Google Maps web fallback). Walk of
+  the day by date; rain/snow -> shortest walk. 3+ tile errors -> calm offline message + Try again;
+  the stop list keeps working. Tablet landscape: map left, list right.
+- **Walk data:** stops reference `places.json` via `place_id` (one source of coordinates). Checked
+  against de.wikipedia coordinates: fixed Friedensengel (~250 m off), Monopteros (~85 m),
+  Olympiaberg (~140 m, now the summit). Kunstareal walk: Alter Botanischer Garten is not in
+  places.json, so that stop was replaced by the Alte Pinakothek lawn. A walk with an unknown place or
+  a stop outside Munich is dropped, never guessed.
+- **Walk mode A**: destination picker (Marienplatz, Englischer Garten, Olympiapark) -> one curated
+  route each in `assets/data/routes.json` (3-4 waypoints, last = destination), same map view.
+  Waypoints are places.json places; the only extra point (Olympiaturm) carries Wikipedia-checked
+  coordinates.
+- **Place photos:** `dart run tools/place_photos/fetch_place_photos.dart [ids]` (Dart, dart:io only;
+  python on this Mac has no CA certs). Article lead image (or Commons search for a few places),
+  licence must be CC0/PD/CC BY/CC BY-SA, people-category filter, JPEG only, thumbnail must return
+  200. Stored as `"photo": {image_url, author, licence, source_url}`. 31/35 places have a photo;
+  eisbach-wave and botanischer-garten were reviewed by eye and left empty (surfer as main subject /
+  only plant close-ups); flaucher + karlsplatz via search. App: `cached_network_image` with an
+  identifying User-Agent (Wikimedia returns 403 without one), shimmer while loading, drawn fallback on
+  error, attribution "Photo: author, licence, Wikimedia Commons" (links to the source page) in More
+  info. Card photo band ~30 % of the card; slim drawn strip when there is no photo (events); no band
+  on cards < 340 dp (small phone at 1.3x) so title + "why now" keep their room.
+- **States:** `Skeleton` (theme shimmer, rests after ~8 s, static with reduce-motion), `SkeletonCard`,
+  `ContentGate` (loading / error with Try again). Skeletons for weather, deck, mission, news, map,
+  bingo, event, saved ideas, route picker. The centred `LoadingView` spinner is gone.
+- Fixes: swipe peek controller was created lazily inside dispose() (assertion when no card was ever
+  shown); German "Nächster" -> "Weiter" (broke mid-word at 1.3x); phone card taller at 1.0x.
+- 168 tests (mission, streak, good news states, walk choice/rain/offline, routes, photos, states).
+
+## Verification (Phase 3)
+
+- No Android SDK / Xcode on the Mac used for Phase 3 -> **no phone or emulator run**.
+- Instead: real screens rendered to PNG inside `flutter test` with the real fonts + icon font
+  (temporary test, not committed): Today on 390x844 EN, 360x740 DE @1.3x, tablet 1280x800 and
+  800x1280; Walk "Surprise me" phone; route tablet landscape; route picker DE @1.3x; More info sheet.
+  Found and fixed the card layout issues listed above.
+- NOT verified: real OSM tiles rendering (flutter_map's tile cache needs path_provider, absent in
+  tests), photos actually displaying (URLs return 200 with the app's User-Agent, checked with curl),
+  offline map on a device, "Open in Maps" intents, haptics, iOS anything.
+
 ## In progress
 
-- Nothing.
+- Nothing. Phase 3 stopped for review.
 
-## Next (Phase 2)
+## Next
 
-Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summary / below).
+- Run Phase 3 on the real Android phone: map tiles + offline (airplane mode), photos, Open in Maps
+  (geo:), mission confetti/haptic, tablet if available.
+- Real data verification (events, place hours, muenchen.de URLs), news pipeline (Phase 4 replaces
+  the sample news).
 
 ## Backlog / future phases (not built)
 
@@ -112,13 +173,15 @@ Smile unlock + Bingo of the day + Event of the day (see plan in the Phase 1 summ
 
 - Event dates/hours are **estimates** from previous years → verify (set `verified: true`).
 - Place opening hours are conservative approximations → verify for demo-relevant places.
-- Tiny mission and "3 good things" are not on Today yet (Phase 3).
+- Map tiles come from tile.openstreetmap.org (fine for a demo; heavy use needs another tile
+  provider per the OSM tile policy).
+- The "photo" fields of eisbach-wave and botanischer-garten are deliberately empty (see above).
 - Newer package majors (ML Kit 1.x, camera 0.12.2, google_fonts 9, permission_handler 13) need a
   newer Flutter/Dart SDK or AGP 9 – deliberately not upgraded mid-hackathon.
 - Sunset is computed for Munich assuming the device runs on Berlin time.
 - Not yet tested on a real Android phone (none connected during Phase 1) or on an iOS simulator/device.
 - Default Flutter launcher icon + splash screen still in place (polish pass).
-- Reskin deviations from the kit (intentional): no bottom nav / tabs (features don't exist yet), no
+- Reskin deviations from the kit (intentional): no
   avatar illustration on Settings, both Today action buttons use radius 12 (kit mixes pill and 12),
   body text min 16 instead of the kit's 12–14 px labels, display title 40 instead of 56 (1.3x text).
 - Smile detection itself (ML Kit on a real face) is NOT verified: the emulator camera shows a
