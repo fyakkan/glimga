@@ -5,12 +5,10 @@ import 'package:glimga/data/models/common.dart';
 import 'package:glimga/data/models/content_items.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:glimga/features/good_news/good_news_card.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Future<void> showNews(WidgetTester tester) async {
     await tester.scrollUntilVisible(

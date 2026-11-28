@@ -197,8 +197,8 @@ class _SwipeDeckState extends State<SwipeDeck> with SingleTickerProviderStateMix
                 child: Transform.translate(
                   offset: Offset(0, widget.backCardOffset * depth),
                   child: Transform.scale(
+                    // Scaled around the centre: only a slim edge peeks out.
                     scale: 1 - (1 - widget.backCardScale) * depth,
-                    alignment: Alignment.bottomCenter,
                     child: widget.builder(context, i, 0),
                   ),
                 ),

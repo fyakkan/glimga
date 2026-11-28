@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
@@ -16,11 +15,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _installErrorHandlers();
 
-  // Fonts are bundled in assets/google_fonts/ - never fetch at runtime.
-  GoogleFonts.config.allowRuntimeFetching = false;
+  // The title font is bundled (assets/fonts/), never fetched at runtime.
   LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/google_fonts/OFL.txt');
-    yield LicenseEntryWithLineBreaks(const ['Figtree (google_fonts)'], license);
+    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Fraunces'], license);
   });
 
   try {

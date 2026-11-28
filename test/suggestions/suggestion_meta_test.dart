@@ -5,11 +5,9 @@ import 'package:glimga/features/suggestions/engine/suggestion_models.dart';
 import 'package:glimga/features/suggestions/widgets/suggestion_card.dart';
 import 'package:glimga/l10n/app_strings.dart';
 import 'package:glimga/theme/glimga_theme.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
 
   Suggestion event({required bool verified}) => Suggestion(

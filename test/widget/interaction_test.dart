@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/core/widgets/glimga_pressable.dart';
 import 'package:glimga/theme/glimga_theme.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   testWidgets('scroll behaviour: bouncing physics and no overscroll indicator on Android', (tester) async {
     late BuildContext ctx;

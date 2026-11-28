@@ -5,12 +5,10 @@ import 'package:glimga/features/settings/me_screen.dart';
 import 'package:glimga/features/settings/settings_controller.dart';
 import 'package:glimga/features/suggestions/suggestions_controller.dart';
 import 'package:glimga/features/suggestions/widgets/filters_panel.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Future<void> openMe(WidgetTester tester) async {
     await tester.tap(find.text('Me'));
@@ -46,6 +44,8 @@ void main() {
     await tester.tap(find.byKey(const Key('me-filters')));
     await tester.pumpAndSettle();
     expect(find.byType(FiltersPanel), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('filters-apply')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('filters-apply')));
     await tester.pumpAndSettle();
 

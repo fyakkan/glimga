@@ -16,7 +16,6 @@ import 'package:glimga/features/suggestions/widgets/suggestion_card.dart';
 import 'package:glimga/l10n/app_strings.dart';
 import 'package:glimga/theme/glimga_icons.dart';
 import 'package:glimga/theme/glimga_theme.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
 
@@ -36,7 +35,6 @@ double _whiteContrastOn(double r, double g, double b, double alpha) {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   final content = realContent();
 

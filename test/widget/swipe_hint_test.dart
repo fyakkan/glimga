@@ -2,12 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/features/suggestions/swipe_hints.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   const hint = 'Swipe or tap the buttons';
   const size = Size(390, 844);

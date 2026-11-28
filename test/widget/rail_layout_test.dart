@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/features/shell/glimga_nav.dart';
 import 'package:glimga/features/today/today_screen.dart';
 import 'package:glimga/features/today/widgets/weather_header.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
   for (final size in const [Size(800, 1280), Size(1280, 800)]) {
     testWidgets('page content starts right of the rail at $size', (tester) async {
       await pumpGlimga(tester, size: size);

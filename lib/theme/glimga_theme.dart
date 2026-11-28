@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Glimga design tokens.
 ///
@@ -123,12 +122,17 @@ abstract final class GlimgaMotion {
 }
 
 // ---------------------------------------------------------------------------
-// Type (Figtree, bundled in assets/google_fonts/, open font licence)
+// Type: the platform font (Roboto on Android, SF Pro on iOS) for body,
+// buttons and labels; Fraunces (warm serif, SIL OFL, bundled in
+// assets/fonts/) for large titles only.
 // ---------------------------------------------------------------------------
 
 abstract final class GlimgaText {
-  static TextStyle _f(double size, FontWeight weight, {double height = 1.3, double spacing = 0}) =>
-      GoogleFonts.figtree(
+  /// Bundled serif for large titles (see pubspec.yaml `fonts:`).
+  static const serif = 'Fraunces';
+
+  /// System font: no fontFamily, so each platform uses its own.
+  static TextStyle _f(double size, FontWeight weight, {double height = 1.3, double spacing = 0}) => TextStyle(
         fontSize: size,
         fontWeight: weight,
         height: height,
@@ -136,23 +140,26 @@ abstract final class GlimgaText {
         color: GlimgaColors.ink,
       );
 
+  static TextStyle _serif(double size, FontWeight weight, {double height = 1.15, double spacing = 0}) =>
+      _f(size, weight, height: height, spacing: spacing).copyWith(fontFamily: serif);
+
   /// Onboarding hero title.
-  static final display = _f(40, FontWeight.w800, height: 1.05, spacing: -1);
+  static final display = _serif(40, FontWeight.w600, height: 1.08, spacing: -0.5);
 
-  /// Greeting.
-  static final headline = _f(32, FontWeight.w800, height: 1.1, spacing: -0.75);
+  /// Page titles, greeting, secret title.
+  static final headline = _serif(32, FontWeight.w600, height: 1.12, spacing: -0.4);
 
-  /// Section titles.
-  static final title = _f(24, FontWeight.w700, height: 1.15, spacing: -0.5);
+  /// Section and sheet titles.
+  static final title = _serif(24, FontWeight.w600, height: 1.18, spacing: -0.2);
 
   /// Titles on a photo card (white on the scrim).
-  static final photoTitle = _f(26, FontWeight.w800, height: 1.15, spacing: -0.5).copyWith(color: GlimgaColors.onPhoto);
+  static final photoTitle = _serif(26, FontWeight.w700, height: 1.15, spacing: -0.2).copyWith(color: GlimgaColors.onPhoto);
 
   /// Meta text on a photo card (white on the scrim).
   static final photoMeta = _f(16, FontWeight.w600, height: 1.3).copyWith(color: GlimgaColors.onPhoto);
 
   /// Card titles.
-  static final cardTitle = _f(22, FontWeight.w700, height: 1.2, spacing: -0.25);
+  static final cardTitle = _serif(22, FontWeight.w600, height: 1.2);
 
   /// Top bar titles, sub-sections.
   static final navTitle = _f(20, FontWeight.w700, height: 1.2);
@@ -230,7 +237,6 @@ ThemeData buildGlimgaTheme() {
     scaffoldBackgroundColor: GlimgaColors.background,
     canvasColor: GlimgaColors.background,
     textTheme: text,
-    fontFamily: GlimgaText.body.fontFamily,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,
     // No ripple, splash or hover highlight anywhere.

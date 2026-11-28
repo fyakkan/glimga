@@ -5,12 +5,10 @@ import 'package:glimga/features/onboarding/onboarding_screen.dart';
 import 'package:glimga/features/suggestions/suggestions_controller.dart';
 import 'package:glimga/features/suggestions/widgets/suggestion_card.dart';
 import 'package:glimga/features/today/today_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   const sizes = <String, Size>{
     'phone': Size(390, 844),

@@ -8,13 +8,11 @@ import 'package:glimga/data/providers.dart';
 import 'package:glimga/features/glimmer_walk/walk_progress.dart';
 import 'package:glimga/features/glimmer_walk/walk_state.dart';
 import 'package:glimga/features/suggestions/glimmer_log.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   group('Google Maps walking route URL', () {
     const a = LatLng(48.13512, 11.56972);

@@ -7,12 +7,10 @@ import 'package:glimga/data/models/weather.dart';
 import 'package:glimga/features/mission/mission_card.dart';
 import 'package:glimga/features/mission/mission_state.dart';
 import 'package:glimga/features/suggestions/glimmer_log.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   final missions = realContent().missions;
   const rain = Weather(condition: WeatherCondition.rain, temperatureC: 9);

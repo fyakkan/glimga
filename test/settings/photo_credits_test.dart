@@ -4,12 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/models/common.dart';
 import 'package:glimga/features/settings/photo_credits_page.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Set<String> bundledJpgs() => {
         for (final dir in ['places', 'events', 'fallback'])

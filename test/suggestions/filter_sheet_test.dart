@@ -7,12 +7,10 @@ import 'package:glimga/data/providers.dart';
 import 'package:glimga/features/suggestions/engine/suggestion_models.dart';
 import 'package:glimga/features/suggestions/suggestions_controller.dart';
 import 'package:glimga/features/suggestions/widgets/filters_panel.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   ProviderContainer containerWith(AppPrefs prefs) {
     final c = ProviderContainer(overrides: [

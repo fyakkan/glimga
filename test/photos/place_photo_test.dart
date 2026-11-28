@@ -8,12 +8,10 @@ import 'package:glimga/core/widgets/place_photo.dart';
 import 'package:glimga/data/content_repository.dart';
 import 'package:glimga/data/models/place.dart';
 import 'package:glimga/theme/glimga_icons.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   const photo = PlacePhoto(
     imageAsset: 'assets/images/places/monopteros.jpg',

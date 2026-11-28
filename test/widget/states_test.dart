@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/content_repository.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -14,7 +13,6 @@ import '../app_harness.dart';
 /// Loading, empty and error states: skeletons, never a lone spinner, never
 /// a blank screen.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Finder key(String k) => find.byKey(Key(k));
 

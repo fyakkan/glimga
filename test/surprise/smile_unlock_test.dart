@@ -4,7 +4,6 @@ import 'package:glimga/data/app_prefs.dart';
 import 'package:glimga/data/models/common.dart';
 import 'package:glimga/features/smile_unlock/smile_service.dart';
 import 'package:glimga/features/smile_unlock/surprise_state.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
@@ -32,7 +31,6 @@ class FakeSmileService implements SmileService {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   const size = Size(390, 844);
   late List<FakeSmileService> created;

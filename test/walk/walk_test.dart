@@ -9,13 +9,11 @@ import 'package:glimga/data/models/content_items.dart';
 import 'package:glimga/data/models/weather.dart';
 import 'package:glimga/features/glimmer_walk/glimmer_walk_page.dart';
 import 'package:glimga/features/glimmer_walk/walk_state.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   final content = realContent();
   final walks = resolveWalks(content);
@@ -145,6 +143,8 @@ void main() {
     testWidgets('German at 1.3x on a small phone: picker has no overflow', (tester) async {
       await pumpGlimga(tester, size: const Size(360, 740), textScale: 1.3, language: AppLanguage.de);
       await tester.tap(find.text('Bummel'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('walk-go-somewhere')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('walk-go-somewhere')));
       await tester.pumpAndSettle();

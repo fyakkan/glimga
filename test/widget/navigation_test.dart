@@ -7,12 +7,10 @@ import 'package:glimga/features/shell/glimga_nav.dart';
 import 'package:glimga/features/smile_unlock/surprise_screen.dart';
 import 'package:glimga/features/suggestions/glimmer_log.dart';
 import 'package:glimga/features/today/today_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Finder visible(Type t) => find.byType(t).hitTestable();
 

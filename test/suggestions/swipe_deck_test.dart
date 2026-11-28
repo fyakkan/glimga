@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glimga/features/suggestions/suggestions_controller.dart';
 import 'package:glimga/features/suggestions/widgets/swipe_deck.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_harness.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   Future<void> pumpDeck(WidgetTester tester, List<(int, SwipeDirection)> swiped, {Widget? below}) async {
     final controller = SwipeDeckController();
