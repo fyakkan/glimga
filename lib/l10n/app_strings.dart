@@ -519,4 +519,52 @@ class AppStrings {
   String routeMeta(int minutes, int stops) =>
       _t('Etwa $minutes Min. · $stops Stationen', 'About $minutes min · $stops stops');
   String get routesNone => _t('Gerade gibt es keine Wege.', 'No routes right now.');
+
+  // ---------- Any destination (runtime scenic routing) ----------
+  String get destHint => _t(
+        'Tippe auf die Karte, wohin du willst – oder wähle unten einen Ort.',
+        'Tap the map where you want to go – or pick a place below.',
+      );
+  String get locating => _t('Wir suchen deinen Standort …', 'Finding your location …');
+  String get locationWhy => _t(
+        'Dein Standort ist nur der Startpunkt des Wegs.',
+        'We use your location only as the start of the route.',
+      );
+  String get noLocation => _t(
+        'Wir wissen nicht, wo du bist. Setz deinen Start auf der Karte – oder nimm den Demo-Standort.',
+        "We don't know where you are. Set your start on the map – or use the demo location.",
+      );
+  String get setStart => _t('Start auf der Karte setzen', 'Set start on the map');
+  String get tapForStart => _t('Tippe jetzt auf die Karte, wo du bist.', 'Now tap the map where you are.');
+  String get useDemoLocation => _t('Demo-Standort (Marienplatz)', 'Use demo location (Marienplatz)');
+  String get demoLocationOn => _t('Demo: Du startest am Marienplatz.', 'Demo: you start at Marienplatz.');
+  String get goHere => _t('Hierhin gehen', 'Go here');
+  String get yourPin => _t('Deine Markierung', 'Your pin');
+  String get yourStart => _t('Dein Start', 'Your start');
+  String get readyRoutes => _t('Fertige schöne Wege', 'Ready-made beautiful routes');
+  String get pickPlace => _t('Oder wähle einen Ort', 'Or pick a place');
+  String get filterPlaces => _t('Orte filtern', 'Filter places');
+  String beautifulWay(String names) => _t('Der schöne Weg: über $names', 'The beautiful way: via $names');
+  String get noGreenDetour => _t(
+        'Hier gibt es keinen grünen Umweg – das ist der direkte Weg.',
+        "No green detour on this one, here's the direct way.",
+      );
+  String longWalk(String hours) => _t(
+        'Das ist ein langer Weg – etwa $hours Std. Vielleicht ein Stück mit der U-Bahn?',
+        "That's a long walk – about $hours h. Maybe take the U-Bahn part of the way?",
+      );
+  String get findingRoute => _t('Wir suchen den schönen Weg …', 'Finding the beautiful way …');
+  String get routeFailed => _t(
+        'Gerade finden wir keinen Weg (kein Internet?).',
+        "We couldn't find a route right now (no internet?).",
+      );
+  String get openMapsDirect => _t('Direkt in Google Maps öffnen', 'Open in Google Maps directly');
+  String get pickInMunich => _t('Bitte wähle einen Punkt in München.', 'Please pick a point in Munich.');
+  String get demoLocation => _t('Standort', 'Location');
+  String get demoRealLocation => _t('Echter Standort', 'Use real location');
+  String get demoAtMarienplatz => _t('Ich bin am Marienplatz', "Pretend I'm at Marienplatz");
+  String get privacyRouting => _t(
+        'Wenn du einen Weg zu einem frei gewählten Ziel suchst, gehen nur Start und Ziel an den Routing-Dienst routing.openstreetmap.de (OSRM).',
+        'When you ask for a route to a destination of your choice, only the start and destination go to the routing service routing.openstreetmap.de (OSRM).',
+      );
 }

@@ -94,6 +94,10 @@ class DemoSheet extends ConsumerWidget {
             chip<TimePreset>(s.demoNow, GlimgaIcons.clock, null, demo.time, demoCtl.setTime),
             chip(s.demoEvening, GlimgaIcons.evening, TimePreset.evening, demo.time, demoCtl.setTime),
           ]),
+          group(s.demoLocation, [
+            chip<LocationPreset>(s.demoRealLocation, GlimgaIcons.location, null, demo.location, demoCtl.setLocation),
+            chip(s.demoAtMarienplatz, GlimgaIcons.local, LocationPreset.marienplatz, demo.location, demoCtl.setLocation),
+          ]),
           group(s.demoTheme, [
             chip<ThemePreset>(s.demoThemeAuto, GlimgaIcons.calendar, null, demo.theme, demoCtl.setTheme),
             chip(s.demoThemeOn, GlimgaIcons.christmas, ThemePreset.christmasOn, demo.theme, demoCtl.setTheme),

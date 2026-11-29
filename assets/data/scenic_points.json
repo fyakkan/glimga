@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "note": "Scenic waypoint pool for runtime routes (I want to go somewhere) and popular destinations. Coordinates checked on 2026-11-29 against de.wikipedia.org ('wikipedia') or OpenStreetMap Nominatim ('osm'). Park points are inside the park; OSRM snaps them to the nearest path.",
+  "points": [
+    {
+      "id": "hofgarten",
+      "name": {
+        "de": "Hofgarten (Dianatempel)",
+        "en": "Hofgarten (Diana Temple)"
+      },
+      "via": {
+        "de": "Hofgarten",
+        "en": "Hofgarten"
+      },
+      "type": "nature",
+      "lat": 48.14292,
+      "lon": 11.58006,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "kabinettsgarten",
+      "name": {
+        "de": "Kabinettsgarten der Residenz",
+        "en": "Residenz garden court"
+      },
+      "via": {
+        "de": "Residenzgarten",
+        "en": "Residenz garden"
+      },
+      "type": "nature",
+      "lat": 48.14074,
+      "lon": 11.57995,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "eg-eisbach",
+      "name": {
+        "de": "Englischer Garten am Eisbach",
+        "en": "English Garden by the Eisbach"
+      },
+      "via": {
+        "de": "Englischen Garten",
+        "en": "English Garden"
+      },
+      "type": "river",
+      "lat": 48.14349,
+      "lon": 11.58776,
+      "checked": "osm"
+    },
+    {
+      "id": "eg-teehaus",
+      "name": {
+        "de": "Japanisches Teehaus",
+        "en": "Japanese Tea House"
+      },
+      "via": {
+        "de": "Englischen Garten",
+        "en": "English Garden"
+      },
+      "type": "nature",
+      "lat": 48.14536,
+      "lon": 11.58588,
+      "checked": "osm"
+    },
+    {
+      "id": "eg-monopteros",
+      "name": {
+        "de": "Monopteros",
+        "en": "Monopteros"
+      },
+      "via": {
+        "de": "Englischen Garten",
+        "en": "English Garden"
+      },
+      "type": "view",
+      "lat": 48.14988,
+      "lon": 11.59092,
+      "checked": "osm"
+    },
+    {
+      "id": "eg-chinaturm",
+      "name": {
+        "de": "Chinesischer Turm",
+        "en": "Chinese Tower"
+      },
+      "via": {
+        "de": "Englischen Garten",
+        "en": "English Garden"
+      },
+      "type": "nature",
+      "lat": 48.1525,
+      "lon": 11.5921,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "eg-kleinhesseloher-see",
+      "name": {
+        "de": "Kleinhesseloher See",
+        "en": "Kleinhesseloher See"
+      },
+      "via": {
+        "de": "Englischen Garten",
+        "en": "English Garden"
+      },
+      "type": "nature",
+      "lat": 48.15972,
+      "lon": 11.59583,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "alter-botanischer-garten",
+      "name": {
+        "de": "Alter Botanischer Garten",
+        "en": "Old Botanical Garden"
+      },
+      "via": {
+        "de": "Alten Botanischen Garten",
+        "en": "Old Botanical Garden"
+      },
+      "type": "nature",
+      "lat": 48.14157,
+      "lon": 11.5641,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "koenigsplatz",
+      "name": {
+        "de": "Königsplatz",
+        "en": "Königsplatz"
+      },
+      "via": {
+        "de": "Königsplatz",
+        "en": "Königsplatz"
+      },
+      "type": "nature",
+      "lat": 48.14575,
+      "lon": 11.56538,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "alter-nordfriedhof",
+      "name": {
+        "de": "Alter Nordfriedhof",
+        "en": "Old North Cemetery"
+      },
+      "via": {
+        "de": "Alten Nordfriedhof",
+        "en": "Old North Cemetery"
+      },
+      "type": "nature",
+      "lat": 48.15366,
+      "lon": 11.57022,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "luitpoldpark",
+      "name": {
+        "de": "Luitpoldpark",
+        "en": "Luitpold Park"
+      },
+      "via": {
+        "de": "Luitpoldpark",
+        "en": "Luitpold Park"
+      },
+      "type": "nature",
+      "lat": 48.16944,
+      "lon": 11.56917,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "luitpoldhuegel",
+      "name": {
+        "de": "Luitpoldhügel",
+        "en": "Luitpold hill"
+      },
+      "via": {
+        "de": "Luitpoldhügel",
+        "en": "Luitpold hill"
+      },
+      "type": "view",
+      "lat": 48.17222,
+      "lon": 11.57056,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "petuelpark",
+      "name": {
+        "de": "Petuelpark",
+        "en": "Petuelpark"
+      },
+      "via": {
+        "de": "Petuelpark",
+        "en": "Petuelpark"
+      },
+      "type": "nature",
+      "lat": 48.17768,
+      "lon": 11.57926,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "olympiasee",
+      "name": {
+        "de": "Olympiasee (Theatron)",
+        "en": "Olympic lake (Theatron)"
+      },
+      "via": {
+        "de": "Olympiapark",
+        "en": "Olympic Park"
+      },
+      "type": "nature",
+      "lat": 48.17307,
+      "lon": 11.55058,
+      "checked": "osm"
+    },
+    {
+      "id": "olympiaberg",
+      "name": {
+        "de": "Olympiaberg",
+        "en": "Olympiaberg"
+      },
+      "via": {
+        "de": "Olympiaberg",
+        "en": "Olympiaberg"
+      },
+      "type": "view",
+      "lat": 48.16988,
+      "lon": 11.55157,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "hirschgarten",
+      "name": {
+        "de": "Hirschgarten",
+        "en": "Hirschgarten"
+      },
+      "via": {
+        "de": "Hirschgarten",
+        "en": "Hirschgarten"
+      },
+      "type": "nature",
+      "lat": 48.14861,
+      "lon": 11.5125,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "schlosspark-nymphenburg",
+      "name": {
+        "de": "Schlosspark Nymphenburg",
+        "en": "Nymphenburg Palace Park"
+      },
+      "via": {
+        "de": "Schlosspark Nymphenburg",
+        "en": "Nymphenburg park"
+      },
+      "type": "nature",
+      "lat": 48.15778,
+      "lon": 11.49278,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "westpark",
+      "name": {
+        "de": "Westpark",
+        "en": "Westpark"
+      },
+      "via": {
+        "de": "Westpark",
+        "en": "Westpark"
+      },
+      "type": "nature",
+      "lat": 48.1225,
+      "lon": 11.5225,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "bavariapark",
+      "name": {
+        "de": "Bavariapark",
+        "en": "Bavariapark"
+      },
+      "via": {
+        "de": "Bavariapark",
+        "en": "Bavariapark"
+      },
+      "type": "nature",
+      "lat": 48.13114,
+      "lon": 11.5427,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "bavaria",
+      "name": {
+        "de": "Bavaria über der Theresienwiese",
+        "en": "Bavaria above the Theresienwiese"
+      },
+      "via": {
+        "de": "Bavaria",
+        "en": "Bavaria statue"
+      },
+      "type": "view",
+      "lat": 48.13066,
+      "lon": 11.54599,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "ostpark",
+      "name": {
+        "de": "Ostpark",
+        "en": "Ostpark"
+      },
+      "via": {
+        "de": "Ostpark",
+        "en": "Ostpark"
+      },
+      "type": "nature",
+      "lat": 48.11361,
+      "lon": 11.63806,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "gaertnerplatz",
+      "name": {
+        "de": "Gärtnerplatz",
+        "en": "Gärtnerplatz"
+      },
+      "via": {
+        "de": "Gärtnerplatz",
+        "en": "Gärtnerplatz"
+      },
+      "type": "nature",
+      "lat": 48.1317,
+      "lon": 11.576,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "weissenburger-platz",
+      "name": {
+        "de": "Weißenburger Platz",
+        "en": "Weißenburger Platz"
+      },
+      "via": {
+        "de": "Weißenburger Platz",
+        "en": "Weißenburger Platz"
+      },
+      "type": "nature",
+      "lat": 48.12855,
+      "lon": 11.59617,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "wiener-platz",
+      "name": {
+        "de": "Wiener Platz",
+        "en": "Wiener Platz"
+      },
+      "via": {
+        "de": "Wiener Platz",
+        "en": "Wiener Platz"
+      },
+      "type": "nature",
+      "lat": 48.13427,
+      "lon": 11.59592,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "maximiliansanlagen",
+      "name": {
+        "de": "Maximiliansanlagen",
+        "en": "Maximilian gardens"
+      },
+      "via": {
+        "de": "Maximiliansanlagen",
+        "en": "Maximilian gardens"
+      },
+      "type": "nature",
+      "lat": 48.13904,
+      "lon": 11.59549,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "friedensengel",
+      "name": {
+        "de": "Friedensengel",
+        "en": "Angel of Peace"
+      },
+      "via": {
+        "de": "Friedensengel",
+        "en": "Angel of Peace"
+      },
+      "type": "view",
+      "lat": 48.14139,
+      "lon": 11.59694,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "maximilianeum",
+      "name": {
+        "de": "Maximilianeum",
+        "en": "Maximilianeum"
+      },
+      "via": {
+        "de": "Maximilianeum",
+        "en": "Maximilianeum"
+      },
+      "type": "view",
+      "lat": 48.13639,
+      "lon": 11.59417,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "praterinsel",
+      "name": {
+        "de": "Praterinsel",
+        "en": "Praterinsel"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.13625,
+      "lon": 11.59053,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "muffatwerk",
+      "name": {
+        "de": "Isarufer am Muffatwerk",
+        "en": "Isar bank at the Muffatwerk"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.13278,
+      "lon": 11.58944,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "ludwigsbruecke",
+      "name": {
+        "de": "Ludwigsbrücke (Blick auf die Isar)",
+        "en": "Ludwig Bridge (Isar view)"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.13194,
+      "lon": 11.58556,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "corneliusbruecke",
+      "name": {
+        "de": "Corneliusbrücke",
+        "en": "Cornelius Bridge"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.12861,
+      "lon": 11.58,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "reichenbachbruecke",
+      "name": {
+        "de": "Reichenbachbrücke",
+        "en": "Reichenbach Bridge"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.12722,
+      "lon": 11.57722,
+      "checked": "wikipedia"
+    },
+    {
+      "id": "wittelsbacherbruecke",
+      "name": {
+        "de": "Wittelsbacherbrücke",
+        "en": "Wittelsbacher Bridge"
+      },
+      "via": {
+        "de": "Isar",
+        "en": "Isar"
+      },
+      "type": "river",
+      "lat": 48.12248,
+      "lon": 11.56823,
+      "checked": "osm"
+    },
+    {
+      "id": "flaucher",
+      "name": {
+        "de": "Flaucher",
+        "en": "Flaucher"
+      },
+      "via": {
+        "de": "Flaucher an der Isar",
+        "en": "Flaucher on the Isar"
+      },
+      "type": "river",
+      "lat": 48.1075,
+      "lon": 11.5575,
+      "checked": "wikipedia"
+    }
+  ],
+  "popular": [
+    {
+      "id": "marienplatz",
+      "name": {
+        "de": "Marienplatz",
+        "en": "Marienplatz"
+      },
+      "lat": 48.13739,
+      "lon": 11.57497
+    },
+    {
+      "id": "hauptbahnhof",
+      "name": {
+        "de": "Hauptbahnhof",
+        "en": "Main station"
+      },
+      "lat": 48.14044,
+      "lon": 11.55772
+    },
+    {
+      "id": "odeonsplatz",
+      "name": {
+        "de": "Odeonsplatz",
+        "en": "Odeonsplatz"
+      },
+      "lat": 48.14357,
+      "lon": 11.57803
+    },
+    {
+      "id": "chinesischer-turm",
+      "name": {
+        "de": "Chinesischer Turm",
+        "en": "Chinese Tower"
+      },
+      "lat": 48.1525,
+      "lon": 11.5921
+    },
+    {
+      "id": "deutsches-museum",
+      "name": {
+        "de": "Deutsches Museum",
+        "en": "Deutsches Museum"
+      },
+      "lat": 48.1301,
+      "lon": 11.5838
+    },
+    {
+      "id": "olympiapark",
+      "name": {
+        "de": "Olympiapark",
+        "en": "Olympiapark"
+      },
+      "lat": 48.17442,
+      "lon": 11.55374
+    },
+    {
+      "id": "sendlinger-tor",
+      "name": {
+        "de": "Sendlinger Tor",
+        "en": "Sendlinger Tor"
+      },
+      "lat": 48.13397,
+      "lon": 11.56762
+    },
+    {
+      "id": "isartor",
+      "name": {
+        "de": "Isartor",
+        "en": "Isartor"
+      },
+      "lat": 48.1351,
+      "lon": 11.5817
+    }
+  ]
+}

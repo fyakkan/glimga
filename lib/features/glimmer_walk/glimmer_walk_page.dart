@@ -772,7 +772,7 @@ class _WalkMapState extends ConsumerState<WalkMap> {
                     Positioned(
                       right: 0,
                       bottom: 0,
-                      child: _OsmAttribution(text: s.osmAttribution),
+                      child: OsmAttribution(text: s.osmAttribution),
                     ),
                   ],
                 ),
@@ -783,8 +783,8 @@ class _WalkMapState extends ConsumerState<WalkMap> {
 }
 
 /// Always-visible OSM attribution (required by the OSM tile policy).
-class _OsmAttribution extends StatelessWidget {
-  const _OsmAttribution({required this.text});
+class OsmAttribution extends StatelessWidget {
+  const OsmAttribution({super.key, required this.text});
 
   final String text;
 

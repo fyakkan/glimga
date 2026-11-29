@@ -74,13 +74,17 @@ enum TimePreset { evening }
 /// Christmas look: null = automatic by date.
 enum ThemePreset { christmasOn, christmasOff }
 
+/// Start point for routes: null = the real location.
+enum LocationPreset { marienplatz }
+
 class DemoState {
-  const DemoState({this.weather, this.date, this.time, this.theme});
+  const DemoState({this.weather, this.date, this.time, this.theme, this.location});
 
   final WeatherPreset? weather;
   final DatePreset? date;
   final TimePreset? time;
   final ThemePreset? theme;
+  final LocationPreset? location;
 
   /// Data presets only (the look alone does not show the demo banner).
   bool get isActive => weather != null || date != null || time != null;
@@ -91,16 +95,24 @@ class DemoController extends Notifier<DemoState> {
   DemoState build() => const DemoState();
 
   void setWeather(WeatherPreset? preset) =>
-      state = DemoState(weather: preset, date: state.date, time: state.time, theme: state.theme);
+      state = DemoState(weather: preset, date: state.date, time: state.time, theme: state.theme, location: state.location);
 
   void setDate(DatePreset? preset) =>
-      state = DemoState(weather: state.weather, date: preset, time: state.time, theme: state.theme);
+      state = DemoState(weather: state.weather, date: preset, time: state.time, theme: state.theme, location: state.location);
 
   void setTime(TimePreset? preset) =>
-      state = DemoState(weather: state.weather, date: state.date, time: preset, theme: state.theme);
+      state = DemoState(weather: state.weather, date: state.date, time: preset, theme: state.theme, location: state.location);
+
+  void setLocation(LocationPreset? preset) => state = DemoState(
+        weather: state.weather,
+        date: state.date,
+        time: state.time,
+        theme: state.theme,
+        location: preset,
+      );
 
   void setTheme(ThemePreset? preset) =>
-      state = DemoState(weather: state.weather, date: state.date, time: state.time, theme: preset);
+      state = DemoState(weather: state.weather, date: state.date, time: state.time, theme: preset, location: state.location);
 
   void reset() => state = const DemoState();
 }

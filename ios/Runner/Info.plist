@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Glimga uses the camera only on your device to detect a smile. No image is saved or sent.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Glimga uses your location only as the start of a walking route. It is not stored or tracked.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleLocalizations</key>

@@ -49,8 +49,9 @@ class ResolvedWalk {
 }
 
 /// Decodes a Google/OSRM encoded polyline (precision 5). Returns an empty
-/// list (never throws) on malformed input.
-List<LatLng> decodePolyline(String encoded) {
+/// list (never throws) on malformed input, or (with [munichOnly]) when a
+/// point lies outside Munich.
+List<LatLng> decodePolyline(String encoded, {bool munichOnly = true}) {
   final points = <LatLng>[];
   var index = 0;
   var lat = 0;
@@ -74,7 +75,7 @@ List<LatLng> decodePolyline(String encoded) {
       lon += deltas[1];
       final la = lat / 1e5;
       final lo = lon / 1e5;
-      if (!MunichBounds.contains(la, lo)) return const [];
+      if (munichOnly && !MunichBounds.contains(la, lo)) return const [];
       points.add(LatLng(la, lo));
     }
   } on Object {

@@ -2,6 +2,9 @@
     <!-- Weather (Open-Meteo) and map tiles. Needed for release builds. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Smile unlock: front camera, processed on device only. -->
+    <!-- Only to start a route where you are (never stored or tracked). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.front" android:required="false"/>

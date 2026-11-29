@@ -273,6 +273,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('walk-go-somewhere')));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('route-to-olympiapark')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('route-to-olympiapark')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));

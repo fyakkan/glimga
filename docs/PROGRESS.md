@@ -405,6 +405,24 @@ Routes (I want to go somewhere):
   - `to-olympiapark` (view): 1.4 km, ~19 min – Olympiaberg (view) → Theatron by the Olympic lake → Olympic Tower
   - `to-deutsches-museum` (river): 1.5 km, ~20 min – Gärtnerplatz → Reichenbach Bridge → Deutsches Museum
 
+## Any destination with scenic runtime routing (Sun 29 Nov)
+
+- "I want to go somewhere": tap the map (pin can be dragged) or pick a place (popular spots + places.json,
+  optional local filter); ready-made routes stay. Start = your location (geolocator, permission asked
+  with a friendly line) or a start tapped on the map, or the demo switch "Pretend I'm at Marienplatz".
+- Scenic route at runtime: up to 3 points from assets/data/scenic_points.json (34 points, coordinates
+  checked against Wikipedia / OpenStreetMap) inside a 30 % detour ellipse, nature/river preferred, then ONE
+  request to OSRM routed-foot (routing.openstreetmap.de), cached in memory. **Route data © OpenStreetMap
+  contributors, routed with OSRM. Production: own routing server.** Start and destination are sent to the
+  routing service only when a route is asked for (About & privacy says so).
+- Errors: calm message, Try again, "Open in Google Maps directly". Routes > 8 km get a U-Bahn hint.
+- Verified on the Android emulator (release): Marienplatz -> Chinese Tower via Residenz garden / Hofgarten,
+  Japanese Tea House, Monopteros (real park paths); -> Deutsches Museum via the Isar (Ludwigsbrücke);
+  tapped pin -> direct route with the "no green detour" note; Google Maps opened in walking mode with
+  the same 3 waypoints (coordinates) and the destination.
+- Note: the destination map takes drag gestures, so scrolling the page over it pans the map.
+- iOS: NSLocationWhenInUseUsageDescription added (only that key committed, local plist edits kept out).
+
 ## In progress
 
 - Nothing. UI feedback round stopped for review.

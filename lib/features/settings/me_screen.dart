@@ -357,6 +357,8 @@ class AboutPage extends ConsumerWidget {
         InfoTip(icon: GlimgaIcons.camera, text: s.privacyCamera),
         const SizedBox(height: GlimgaSpace.md),
         Text(s.privacyNothingSent, style: GlimgaText.body),
+        const SizedBox(height: GlimgaSpace.md),
+        Text(s.privacyRouting, style: GlimgaText.body),
         const Separator(),
         SectionTitle(s.dataSourcesTitle, style: title),
         Text(s.dataSourcesBody, style: GlimgaText.body),
