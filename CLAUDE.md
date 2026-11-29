@@ -87,7 +87,7 @@ lib/
   l10n/app_strings.dart     # all UI strings, de + en (hand-written, no codegen)
 assets/data/*.json          # places, events, missions, bingo_items, phrases, walks,
                             # demo_weather, good_news
-assets/fonts/               # bundled Fraunces title font (+ OFL) – no runtime font fetching
+assets/google_fonts/        # bundled Figtree TTFs (+ OFL) – no runtime font fetching
 tools/news_pipeline/        # Python, offline, NOT part of the app
 test/                       # unit + widget tests
 docs/PROGRESS.md            # handoff status
@@ -110,8 +110,8 @@ docs/PROGRESS.md            # handoff status
   accepted by the parser). Place opening hours are conservative approximations.
 - **Strings:** add new UI text to `lib/l10n/app_strings.dart` in both languages.
 - **Design:** structure (spacing scale, radii, type hierarchy, flat bordered cards, dark info box,
-  underlined tabs) follows a community UI kit; colours, wordmark and copy are Glimga's own. Text uses
-  the platform font (Roboto / SF Pro), large titles Fraunces (OFL, bundled). No kit logos or
+  underlined tabs) follows a community UI kit; colours, wordmark and copy are Glimga's own. Font is
+  Figtree (OFL, bundled), an open stand-in for the kit's commercial Apercu. No kit logos or
   illustrations.
 
 ## How to run

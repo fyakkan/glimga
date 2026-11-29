@@ -46,10 +46,21 @@ app.*.map.json
 
 # ---- Glimga: secrets & local config (never commit) ----
 .env
+.env.*
 *.env
 **/.env
+**/.env.*
 !.env.example
 !**/.env.example
+local.properties
+**/local.properties
+service-account*.json
+id_rsa*
+*.pem
+*.p12
+*.p8
+*.cer
+*.mobileprovision
 google-services.json
 GoogleService-Info.plist
 key.properties
@@ -57,6 +68,15 @@ key.properties
 *.jks
 *.keystore
 .claude/settings.local.json
+
+# Build output and tool caches (any folder)
+build/
+ios/Pods/
+**/ios/Pods/
+.gradle/
+**/.gradle/
+.cxx/
+.flutter-plugins
 
 # Python (tools/news_pipeline)
 __pycache__/
