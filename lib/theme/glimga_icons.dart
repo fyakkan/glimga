@@ -63,6 +63,7 @@ abstract final class GlimgaIcons {
   static const IconData filters = PhosphorIconsRegular.slidersHorizontal;
   static const IconData chevron = PhosphorIconsRegular.caretRight;
   static const IconData privacy = PhosphorIconsRegular.shieldCheck;
+  static const IconData freshStart = PhosphorIconsRegular.arrowsClockwise;
 
   // Navigation: regular when unselected, fill when selected.
   // Surprise = smiley (smile to unlock).

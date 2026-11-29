@@ -89,6 +89,10 @@ class WalkProgressController extends Notifier<WalkProgress> {
 
   /// Back to stop 1. A walk finished earlier today still counts.
   Future<void> restart(String walkId) => _saveSteps({...state.steps}..remove(walkId));
+
+  /// "Start today fresh": every walk back to stop 1 (finished walks still
+  /// count for the glimmers).
+  Future<void> restartAll() => _saveSteps(const {});
 }
 
 final walkProgressProvider = NotifierProvider<WalkProgressController, WalkProgress>(WalkProgressController.new);

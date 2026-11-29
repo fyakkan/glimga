@@ -60,6 +60,7 @@ class _AppShellState extends State<AppShell> {
 
     return ShellTabScope(
       current: _tab,
+      onSelect: (tab) => _select(tab.index),
       child: Scaffold(
         // Same structure in both layouts (only the rail comes and goes), so
         // the pages are never re-created when the width changes, e.g. on

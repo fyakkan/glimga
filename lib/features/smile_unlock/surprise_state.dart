@@ -116,6 +116,12 @@ class BingoController extends Notifier<Set<String>> {
     if (card.length == 9 && card.every((i) => next.contains(i.id))) return BingoCelebration.fullCard;
     return after > before ? BingoCelebration.line : BingoCelebration.none;
   }
+
+  /// "Start today fresh": no ticks on today's card.
+  Future<void> clearToday() async {
+    state = const {};
+    await ref.read(appPrefsProvider).setStringList(_key, const []);
+  }
 }
 
 final bingoCheckedProvider = NotifierProvider<BingoController, Set<String>>(BingoController.new);

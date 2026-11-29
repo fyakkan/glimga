@@ -264,6 +264,14 @@ class AppStrings {
   String get remove => _t('Entfernen', 'Remove');
   String get showIntroAgain => _t('Begrüßung nochmal zeigen', 'Show the welcome again');
   String get aboutTitle => _t('Über Glimga', 'About Glimga');
+  String get freshStart => _t('Heute neu starten', 'Start today fresh');
+  String get freshStartQuestion => _t(
+        'Überraschung, Bingo, Mission, Spaziergang und Karten von heute zurücksetzen?',
+        "Reset today's surprise, bingo, mission, walk and cards?",
+      );
+  String get freshStartConfirm => _t('Zurücksetzen', 'Reset');
+  String get cancel => _t('Abbrechen', 'Cancel');
+  String get freshStartDone => _t('Neu gestartet', 'Fresh start');
   String get aboutPrivacy => _t('Über Glimga & Datenschutz', 'About & privacy');
   String get aboutWhat => _t(
         'Glimga schlägt dir eine schöne Sache vor, die du jetzt in München machen kannst – '

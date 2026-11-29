@@ -227,6 +227,16 @@ final suggestionsProvider = Provider<AsyncValue<SuggestionResult>>((ref) {
   };
 });
 
+/// Bumped by "Start today fresh": the Today deck starts again at card 1.
+class DeckReset extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void reset() => state++;
+}
+
+final deckResetProvider = NotifierProvider<DeckReset, int>(DeckReset.new);
+
 // ---------------------------------------------------------------------------
 // Saved ("I'll do it")
 // ---------------------------------------------------------------------------

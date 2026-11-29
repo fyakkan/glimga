@@ -16,6 +16,11 @@ import '../../data/providers.dart';
 import '../../l10n/app_strings.dart';
 import '../../theme/glimga_icons.dart';
 import '../../theme/glimga_theme.dart';
+import '../glimmer_walk/walk_progress.dart';
+import '../mission/mission_state.dart';
+import '../shell/shell_scope.dart';
+import '../smile_unlock/surprise_state.dart';
+import '../suggestions/swipe_hints.dart';
 import '../suggestions/glimmer_log.dart';
 import '../suggestions/suggestions_controller.dart';
 import '../suggestions/widgets/filters_panel.dart';
@@ -108,12 +113,59 @@ class MeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: GlimgaSpace.xl),
+              GlimgaMenuGroup(
+                children: [
+                  GlimgaMenuRow(
+                    key: const Key('me-fresh-start'),
+                    icon: GlimgaIcons.freshStart,
+                    label: s.freshStart,
+                    onTap: () => unawaited(_confirmFreshStart(context, ref)),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+/// "Start today fresh": clears ONLY today's surprise, bingo, mission, walk
+/// progress and deck position (settings, filters, saved ideas and other
+/// days stay), then jumps to Today.
+Future<void> _confirmFreshStart(BuildContext context, WidgetRef ref) async {
+  final s = AppStrings.of(context);
+  final ok = await showCupertinoDialog<bool>(
+    context: context,
+    builder: (dialogContext) => CupertinoAlertDialog(
+      title: Text(s.freshStart),
+      content: Text(s.freshStartQuestion),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(s.cancel),
+        ),
+        CupertinoDialogAction(
+          key: const Key('fresh-start-confirm'),
+          isDestructiveAction: true,
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(s.freshStartConfirm),
+        ),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return;
+  await ref.read(surpriseUnlockProvider.notifier).lock();
+  await ref.read(bingoCheckedProvider.notifier).clearToday();
+  await ref.read(missionLogProvider.notifier).resetToday();
+  await ref.read(walkProgressProvider.notifier).restartAll();
+  await ref.read(swipeHintsProvider.notifier).reset();
+  ref.read(deckResetProvider.notifier).reset();
+  if (!context.mounted) return;
+  ShellTabScope.select(context, ShellTab.today);
+  showGlimgaToast(context, s.freshStartDone, icon: GlimgaIcons.freshStart);
 }
 
 Future<void> _push(BuildContext context, Widget page) =>

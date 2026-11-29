@@ -145,7 +145,7 @@ class _SuggestionStackState extends ConsumerState<SuggestionStack> with SingleTi
   Widget _buildStack(BuildContext context, AppStrings s, SuggestionResult result) {
     final suggestions = result.suggestions;
     // New filters/weather/date -> new deck.
-    final signature = suggestions.map((e) => e.id).join('|');
+    final signature = '${suggestions.map((e) => e.id).join('|')}#${ref.watch(deckResetProvider)}';
     if (signature != _signature) {
       _signature = signature;
       _finished = false;
