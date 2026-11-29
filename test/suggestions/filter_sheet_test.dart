@@ -48,7 +48,7 @@ void main() {
     expect(containerWith(prefs).read(filtersProvider).company, Company.partner);
   });
 
-  testWidgets('Today: no filter row; the button opens the sheet, re-ranks live, shows a dot', (tester) async {
+  testWidgets('Today: no filter row; the button opens the sheet, re-ranks live, no dot', (tester) async {
     final container = await pumpGlimga(tester, size: const Size(390, 844));
     expect(find.byType(FiltersPanel), findsNothing);
     final button = find.byKey(const Key('filters-button'));
@@ -70,7 +70,8 @@ void main() {
     await tester.tap(find.byKey(const Key('filters-apply')));
     await tester.pumpAndSettle();
     expect(find.byType(FiltersPanel), findsNothing);
-    expect(find.byKey(const Key('filters-badge')), findsOneWidget);
+    // The dot badge was removed on request.
+    expect(find.byKey(const Key('filters-badge')), findsNothing);
 
     await tester.tap(button);
     await tester.pumpAndSettle();

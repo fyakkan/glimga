@@ -1,0 +1,4 @@
+GitHub repo: https://github.com/fyakkan/glimga
+Android APK (release v1.0-hackatum): https://github.com/fyakkan/glimga/releases/tag/v1.0-hackatum
+  - glimga-arm64.apk: 64-bit Android phones (most phones)
+  - glimga-universal.apk: every Android device (larger download)
